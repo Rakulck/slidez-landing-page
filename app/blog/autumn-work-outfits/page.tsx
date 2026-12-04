@@ -3,6 +3,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "Autumn Work Outfits: What to Wear to the Office This Fall | Slidez",
@@ -184,7 +185,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#why-autumn-is-a-great-time-to-refresh-your-workwear" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why Refresh Your Workwear</a>
                 <a href="#essential-clothing-pieces-for-autumn-work-outfits" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Essential Pieces for Autumn Work</a>
@@ -221,7 +222,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Build autumn work outfits around a desk-appropriate core plus a removable warmth layer and real outerwear for the commute. Most offices are business casual, so the standard is polished rather than formal. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try work looks on virtually to check how layers sit before buying.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Build autumn work outfits around a desk-appropriate core plus a removable warmth layer and real outerwear for the commute. Most offices are business casual, so the standard is polished rather than formal. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try work looks on virtually to check how layers sit before buying.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -376,8 +377,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Autumn office dressing works when you stop trying to make one layer do two jobs. Build a complete outfit for the desk, then handle the commute with a coat and scarf that come off entirely at the door.</p>
             <p className="mb-6">Keep the layer under your tailoring thin, let texture carry the formality instead of a suit, and spend on the coat, since it is the most visible thing you wear to work.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps with the part that is hardest to predict. Try work layers on virtually, check whether a knit works under your blazer, and confirm a coat suits your wardrobe before buying. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to plan your work week?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps with the part that is hardest to predict. Try work layers on virtually, check whether a knit works under your blazer, and confirm a coat suits your wardrobe before buying. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to plan your work week?</strong> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -409,11 +410,11 @@ export default function BlogPost() {
 
             <h3 id="can-ai-help-me-create-stylish-autumn-work-outfits" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me create stylish autumn work outfits?</h3>
             <p className="mb-6">Yes, and work outfits are a good use case because planning ahead removes the morning decision entirely.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered work looks on virtually and factors your body type into recommendations automatically, so you can check whether a knit fits under your blazer before buying either piece.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered work looks on virtually and factors your body type into recommendations automatically, so you can check whether a knit fits under your blazer before buying either piece.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see your work layers on yourself first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see your work layers on yourself first?</em> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "How to Style New Clothes Before You Buy Them Online | Slidez",
@@ -178,7 +179,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3 text-sm font-medium">
                 <a href="#intro" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">
                   1. Introduction &amp; TL;DR
@@ -243,7 +244,7 @@ export default function BlogPost() {
                 <p className="text-[17px] text-black/80 m-0 leading-relaxed">
                   Style new clothes before buying by checking coordination with your wardrobe, testing the fit and color on your own body through virtual try-on, and picturing a specific occasion for the piece.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href={BLOG_DOWNLOAD_URL}
                     className="text-black font-semibold underline underline-offset-4 decoration-black/30 hover:decoration-black transition-all"
                   >
                     Slidez
@@ -254,7 +255,7 @@ export default function BlogPost() {
 
               <div className="text-center my-10">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
                 >
                   Download Slidez Free
@@ -710,7 +711,7 @@ export default function BlogPost() {
               <p className="mb-6">
                 <strong className="text-black">
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href={BLOG_DOWNLOAD_URL}
                     className="underline decoration-black/20 hover:decoration-black transition-all"
                   >
                     Slidez
@@ -730,7 +731,7 @@ export default function BlogPost() {
                     Experience virtual try-on from any store with Slidez. Zero guesswork, zero regret.
                   </p>
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href={BLOG_DOWNLOAD_URL}
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]"
                   >
                     Download Slidez Free
@@ -750,7 +751,7 @@ export default function BlogPost() {
                   <p className="text-black/70">
                     Check whether the piece coordinates with at least three things you already own, name a specific occasion for it, and use virtual try-on to see it on your actual body before adding it to cart. Tools like{" "}
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href={BLOG_DOWNLOAD_URL}
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       Slidez
@@ -801,14 +802,14 @@ export default function BlogPost() {
                   </h4>
                   <p className="text-black/70">
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href={BLOG_DOWNLOAD_URL}
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       Slidez
                     </a>{" "}
                     is a strong choice for this specifically, since it combines AI-generated style recommendations, automatic body-aware styling, and virtual try-on that works across any online store through its Chrome extension. For a broader comparison, see our guide to the{" "}
                     <Link
-                      href="/blog/best-ai-stylist-apps-2026"
+                      href="/blog/best-ai-stylist-apps"
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       best AI stylist apps in 2026

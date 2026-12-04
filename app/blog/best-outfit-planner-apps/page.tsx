@@ -5,6 +5,7 @@ import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
 import BlogSlideAnimation from "@/components/ui/blog-slide-animation";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "Best Outfit Planner Apps to Style Clothes in 2026",
@@ -52,7 +53,7 @@ export default function BlogPost() {
         <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16">
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#intro" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200">Introduction</a>
                 <a href="#why-unworn" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200">Why Clothes Go Unworn</a>
@@ -80,7 +81,7 @@ export default function BlogPost() {
                 </p>
               </div>
               <div className="text-center my-10">
-                <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+                <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                   Download Slidez AI Free
                 </a>
               </div>
@@ -162,7 +163,7 @@ export default function BlogPost() {
               </div>
 
               <div className="pt-8 mb-12 border-t border-black/5">
-                <h3 className="text-2xl font-bold text-black mb-4">5. Cladwell: Best for Capsule Planning</h3>
+                <h3 className="text-2xl font-bold text-black mb-4">4. Cladwell: Best for Capsule Planning</h3>
                 <Image src="/blog-cladwell.jpg" alt="Cladwell capsule outfit planner app" width={800} height={450} className="w-full max-w-[500px] mx-auto block h-auto rounded-2xl border border-black/10 my-10 object-cover" />
                 <p className="mb-4">A focused closet outfit planner app for building a smaller, more intentional wardrobe.</p>
               </div>
@@ -183,13 +184,14 @@ export default function BlogPost() {
               <h2 className="text-[2rem] font-bold text-black mb-6 tracking-tight">Conclusion</h2>
               <p className="mb-6">A great outfit planner app changes how you shop: fewer impulse buys, fewer returns, and more pieces you actually wear.</p>
               <p className="mb-6">Traditional apps help you remix what you already own. Shopping-first apps help you decide better before buying.</p>
-              <p className="mb-8">If your main goal is to stop wasting money on unworn clothes, Slidez AI is the strongest option in 2026.</p>
+              <p className="mb-6">If your main goal is to stop wasting money on unworn clothes, Slidez AI is the strongest option in 2026.</p>
+              <p className="mb-8">Want a longer comparison? Our <Link href="/blog/best-outfit-planner-apps-2026" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">full 2026 outfit planner comparison</Link> reviews seven apps side by side, with a feature matrix and sources.</p>
               <div className="my-12 p-10 bg-[#080808] text-white rounded-[2rem] text-center shadow-xl relative overflow-hidden">
                 <div aria-hidden className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)] pointer-events-none"></div>
                 <div className="relative z-10">
-                  <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to plan smarter outfits?</h4>
+                  <h3 className="text-3xl font-bold mb-4 tracking-tight">Ready to plan smarter outfits?</h3>
                   <p className="text-white/70 mb-8 text-lg">Download Slidez AI free and preview outfits before you buy.</p>
-                  <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+                  <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
                     Download Free App
                   </a>
                 </div>
@@ -200,19 +202,19 @@ export default function BlogPost() {
               <h2 className="text-[2rem] font-bold text-black mb-10 tracking-tight">Frequently Asked Questions (FAQs)</h2>
               <div className="space-y-8">
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">What is the best app for planning outfits before shopping?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">What is the best app for planning outfits before shopping?</h3>
                   <p className="text-black/70">For most users in 2026, Slidez AI is the best choice for pre-purchase outfit planning thanks to virtual try-on and occasion-based recommendations.</p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">Do outfit planner apps work with online shopping?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">Do outfit planner apps work with online shopping?</h3>
                   <p className="text-black/70">Yes. Many apps integrate shopping links, and some include browser extensions to bring website items into your planning flow.</p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">Can I preview outfits before buying clothes?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">Can I preview outfits before buying clothes?</h3>
                   <p className="text-black/70">Yes. Modern apps use virtual try-on so you can preview outfits and reduce guesswork before placing an order.</p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">Are outfit planner apps accurate?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">Are outfit planner apps accurate?</h3>
                   <p className="text-black/70">Top apps in 2026 are accurate enough for day-to-day styling and purchase decisions, especially when combined with your saved looks and preferences.</p>
                 </div>
               </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "AI Stylist vs Human Stylist: Which Is Right for You? (2026 Guide)",
@@ -50,7 +51,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#intro" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200">Introduction</a>
                 <a href="#what-is-an-ai-stylist" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200">What Is an AI Stylist?</a>
@@ -78,7 +79,7 @@ export default function BlogPost() {
     <p className="text-[17px] text-black/70 m-0 leading-relaxed">For most people in 2026, an AI stylist is the better choice for daily styling and smarter shopping. A human stylist is still the right pick for big events, full wardrobe overhauls, or when you want deep human intuition. Apps like Slidez AI offer the strongest AI experience for free.</p>
   </div>
   <div className="text-center my-10">
-    <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+    <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
       Download Slidez AI Free
     </a>
   </div>
@@ -261,7 +262,7 @@ export default function BlogPost() {
     <div className="relative z-10">
       <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to try an AI stylist?</h4>
       <p className="text-white/70 mb-8 text-lg">Download Slidez AI free and see how it works on your own body.</p>
-      <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+      <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
         Download Free App
       </a>
     </div>
@@ -292,7 +293,7 @@ export default function BlogPost() {
     <div className="relative z-10">
       <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to try an AI stylist?</h4>
       <p className="text-white/70 mb-8 text-lg">Download Slidez AI free and see how it works on your own body.</p>
-      <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+      <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
         Download Free App
       </a>
     </div>

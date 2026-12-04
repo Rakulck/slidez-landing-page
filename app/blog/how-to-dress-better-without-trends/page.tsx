@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "How to Dress Better Without Chasing Every Trend | Slidez",
@@ -181,7 +182,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm max-h-[calc(100vh-8rem)] overflow-y-auto">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3 text-sm font-medium">
                 <a href="#why-trends-fail" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">
                   1. Why Trends Don&apos;t Work
@@ -246,7 +247,7 @@ export default function BlogPost() {
               <p className="text-[17px] text-black/70 m-0 leading-relaxed">
                 Dressing better does not require chasing trends. It requires knowing your personal style, investing in fit and quality basics, and building a wardrobe where everything coordinates.{" "}
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -260,7 +261,7 @@ export default function BlogPost() {
             {/* CTA Button */}
             <div className="text-center my-10">
               <a
-                href="https://hoihf7.short.gy/slidez-ai"
+                href={BLOG_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
@@ -669,7 +670,7 @@ export default function BlogPost() {
             </p>
             <p className="mb-6">
               <a
-                href="https://hoihf7.short.gy/slidez-ai"
+                href={BLOG_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -694,7 +695,7 @@ export default function BlogPost() {
                   Stop second-guessing your outfits. Let Slidez learn your taste and try on looks virtually before you buy or style.
                 </p>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-xl"
@@ -733,7 +734,7 @@ export default function BlogPost() {
                   <p className="text-black/70 leading-relaxed">
                     Tools like{" "}
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href={BLOG_DOWNLOAD_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold text-black underline hover:text-black/70"
@@ -778,7 +779,7 @@ export default function BlogPost() {
                   <h4 className="text-xl font-bold text-black mb-3">What is the best AI fashion stylist app?</h4>
                   <p className="text-black/70 mb-3 leading-relaxed">
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href={BLOG_DOWNLOAD_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold text-black underline hover:text-black/70"
@@ -789,7 +790,7 @@ export default function BlogPost() {
                   </p>
                   <p className="text-black/70 leading-relaxed">
                     For a full comparison, see our guide to the{" "}
-                    <Link href="/blog/best-ai-stylist-apps-2026" className="text-black font-semibold underline underline-offset-4 hover:text-black/60 transition-colors">
+                    <Link href="/blog/best-ai-stylist-apps" className="text-black font-semibold underline underline-offset-4 hover:text-black/60 transition-colors">
                       best AI stylist apps in 2026
                     </Link>
                     .

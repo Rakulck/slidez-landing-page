@@ -18,6 +18,8 @@ export type StylistToolHeroSectionProps = {
   titleRef?: RefObject<HTMLHeadingElement | null>;
   sectionRef?: RefObject<HTMLElement | null>;
   maxWidthClassName?: string;
+  /** Optional content rendered right under the prompt input/chips, only while the input screen is showing. */
+  belowPrompt?: ReactNode;
 };
 
 /** Primary hero: light UI, model picker, cinematic loading + result flow. */
@@ -34,6 +36,7 @@ export default function StylistToolHeroSection({
   titleRef,
   sectionRef,
   maxWidthClassName = "max-w-[720px]",
+  belowPrompt,
 }: StylistToolHeroSectionProps) {
   const [flowScreen, setFlowScreen] = useState<WtwFlowScreen>("input");
 
@@ -121,6 +124,7 @@ export default function StylistToolHeroSection({
           lightTheme
           alwaysShowPicker
           onFlowScreenChange={setFlowScreen}
+          belowPrompt={belowPrompt}
         />
       </div>
     </section>

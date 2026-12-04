@@ -161,7 +161,7 @@ const RELATED = [
 
 const RECOMMENDED_READING = [
   { label: "What is an AI Fashion Stylist?", href: "/blog/what-is-ai-fashion-stylist", desc: "Learn how AI is changing the way we dress and plan outfits." },
-  { label: "Best AI Stylist Apps in 2026", href: "/blog/best-ai-stylist-apps-2026", desc: "Compare the top AI styling apps available today." },
+  { label: "Best AI Stylist Apps in 2026", href: "/blog/best-ai-stylist-apps", desc: "Compare the top AI styling apps available today." },
   { label: "Virtual Try-On vs Online Shopping", href: "/blog/virtual-try-on-vs-online-shopping", desc: "Why trying on clothes virtually is the future of fashion." },
   { label: "AI vs Human Stylist", href: "/blog/ai-stylist-vs-human-stylist", desc: "Which one is right for your wardrobe and budget?" },
 ];

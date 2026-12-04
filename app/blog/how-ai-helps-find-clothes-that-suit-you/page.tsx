@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "How AI Helps You Find Clothes That Actually Suit You",
@@ -52,7 +53,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#why-finding-clothes-that-suit-you-is-so-difficult" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why It Is So Difficult</a>
                 <a href="#what-is-an-ai-fashion-stylist" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Is an AI Fashion Stylist?</a>
@@ -83,7 +84,7 @@ export default function BlogPost() {
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
               <p className="text-[17px] text-black/70 m-0 leading-relaxed">
-                AI finds clothes that suit you by analyzing your body proportions, color preferences, and style patterns together, then showing the result on your body through virtual try-on. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> analyzes your body type automatically from your photo during styling, so every recommendation accounts for how a piece will actually look on you.
+                AI finds clothes that suit you by analyzing your body proportions, color preferences, and style patterns together, then showing the result on your body through virtual try-on. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> analyzes your body type automatically from your photo during styling, so every recommendation accounts for how a piece will actually look on you.
               </p>
             </div>
 
@@ -129,7 +130,7 @@ export default function BlogPost() {
             <p className="mb-6">Computer vision models can estimate proportions from a photograph, identifying the relationships between shoulders, waist, and hips that determine how clothing hangs.</p>
             <p className="mb-6"><a href="https://arxiv.org/abs/2404.09301" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Research published on arXiv</a> demonstrates that advanced algorithms can now accurately estimate 3D body dimensions from standard images, even when the body is only partially visible in the frame.</p>
             <p className="mb-6">This is the piece that size charts cannot capture. A garment&apos;s fit depends on the interaction between its cut and your specific proportions, not on a single number.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this automatically. It analyzes your body type from your photo as part of the styling process, then factors those proportions into every recommendation. There are no measurements to take and no quiz to fill out.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this automatically. It analyzes your body type from your photo as part of the styling process, then factors those proportions into every recommendation. There are no measurements to take and no quiz to fill out.</p>
             <p className="mb-6">Importantly, this happens quietly. You are never handed a label like &quot;you are a rectangle.&quot; The analysis informs the recommendations rather than categorizing you.</p>
             <p className="mb-6">
               <em>For more on how cuts interact with proportions, see our guide on <Link href="/blog/clothing-styles-for-body-types" className="text-black underline decoration-black/20 hover:decoration-black transition-all">clothing styles for every body type</Link>.</em>
@@ -241,13 +242,13 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Clothes that do not suit you are usually a matching failure, not a taste failure. Fit, proportion, color, and style all have to align, and product pages give you almost no way to check.</p>
             <p className="mb-6"><strong>AI fashion</strong> tools solve this by analyzing those factors together and then showing you the result on your own body. Prediction plus verification is what makes the difference.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> brings both together. It analyzes your body type from your photo during styling, learns your taste from what you save and dismiss, and shows every recommendation through realistic virtual try-on. Its Chrome extension works across any online store, and you can import inspiration from Pinterest, TikTok, and Instagram.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> brings both together. It analyzes your body type from your photo during styling, learns your taste from what you save and dismiss, and shows every recommendation through realistic virtual try-on. Its Chrome extension works across any online store, and you can import inspiration from Pinterest, TikTok, and Instagram.</p>
             <p className="mb-6">The free version includes all core features, with a Pro tier for unlimited try-ons.</p>
             <p className="mb-6">Stop guessing whether something will suit you. See it on yourself first.</p>
 
             <div className="text-center my-8">
               <p className="mb-6"><strong>Ready to try it?</strong></p>
-              <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+              <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                 Download Slidez Free
               </a>
             </div>
@@ -262,7 +263,7 @@ export default function BlogPost() {
 
             <h3 id="can-ai-recommend-clothes-based-on-my-body-shape" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI recommend clothes based on my body shape?</h3>
             <p className="mb-6">Yes. Computer vision models can estimate your proportions from a photograph and factor them into recommendations, predicting how a garment&apos;s cut will sit on you.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this automatically during styling, with no measurements or quiz required. You are never given a shape label; the analysis simply informs the recommendations.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this automatically during styling, with no measurements or quiz required. You are never given a shape label; the analysis simply informs the recommendations.</p>
 
             <h3 id="does-ai-consider-my-personal-style-preferences" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Does AI consider my personal style preferences?</h3>
             <p className="mb-6">Yes, and it learns them from behavior rather than self-description. Every look you save, wear, or dismiss teaches the system what you actually like.</p>
@@ -277,7 +278,7 @@ export default function BlogPost() {
             <p className="mb-6">It is weaker on highly specific cultural dress and very unusual personal styles. Virtual try-on covers most of the remaining gap, since you verify visually rather than trusting the prediction.</p>
 
             <h3 id="what-is-the-best-ai-fashion-stylist-app" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What is the best AI fashion stylist app?</h3>
-            <p className="mb-6">It depends what you need. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is strongest for finding clothes that suit you before you buy them, combining automatic body analysis, occasion-based styling, virtual try-on, and a Chrome extension that works on any store.</p>
+            <p className="mb-6">It depends what you need. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is strongest for finding clothes that suit you before you buy them, combining automatic body analysis, occasion-based styling, virtual try-on, and a Chrome extension that works on any store.</p>
             <p className="mb-6">Apps like Acloset, Whering, and Cladwell are better suited to styling clothes you already own and have logged in the app.</p>
 
             <h3 id="does-virtual-try-on-improve-clothing-recommendations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Does virtual try-on improve clothing recommendations?</h3>
@@ -290,7 +291,7 @@ export default function BlogPost() {
 
             <div className="text-center my-8">
               <p className="mb-6"><em>Want to know whether something suits you before you buy it?</em></p>
-              <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+              <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                 Download Slidez Free
               </a>
               <p className="mt-6">See every recommendation on yourself first.</p>

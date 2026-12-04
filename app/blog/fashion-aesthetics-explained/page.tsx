@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "Fashion Aesthetics Explained: Find Your Style | Slidez",
@@ -251,7 +252,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3 text-sm font-medium">
                 <a href="#intro" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">
                   1. Introduction &amp; TL;DR
@@ -321,7 +322,7 @@ export default function BlogPost() {
                   A fashion aesthetic is a specific, named visual theme, like cottagecore or dark academia, built around consistent colours, textures, and references. It is narrower and more explicitly named than personal style. Find yours by noticing which named aesthetics you are drawn to, then build outfits by borrowing elements rather than copying wholesale.{" "}
                   <strong>
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href={BLOG_DOWNLOAD_URL}
                       className="text-black underline decoration-black/20 hover:decoration-black transition-all"
                     >
                       Slidez
@@ -728,7 +729,7 @@ export default function BlogPost() {
                     <strong className="text-white">Slidez</strong> makes testing an aesthetic low-risk. Import inspiration from Pinterest, TikTok, or Instagram, then try it on virtually to see whether a look genuinely works on you before buying anything. The free version includes all core features.
                   </p>
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href={BLOG_DOWNLOAD_URL}
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-black font-bold text-base rounded-full hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg"
                   >
                     Download Slidez Free →
@@ -798,7 +799,7 @@ export default function BlogPost() {
                   <p className="text-black/70 m-0 leading-relaxed">
                     Yes. AI styling tools let you import outfits and inspiration you are drawn to, then learn from what you save and dismiss to build a picture of your actual preferences over time.{" "}
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href={BLOG_DOWNLOAD_URL}
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       Slidez

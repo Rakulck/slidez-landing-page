@@ -1,10 +1,10 @@
 import { MetadataRoute } from "next";
 
+import { lastModifiedFor } from "@/lib/sitemap-lastmod";
+
 const CANONICAL = "https://www.slidez.social";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date();
-
   const blogRoutes = [
     { path: "/blog", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/blog/capsule-wardrobe-ai-styling-tools", priority: 0.7, changeFrequency: "monthly" as const },
@@ -59,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return blogRoutes.map((route) => ({
     url: `${CANONICAL}${route.path}`,
-    lastModified: currentDate,
+    lastModified: lastModifiedFor(route.path),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

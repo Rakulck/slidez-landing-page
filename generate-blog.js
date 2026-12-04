@@ -57,6 +57,21 @@ let toc = [];
 
 const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
+// Download links render as {BLOG_DOWNLOAD_URL} (shared constant in lib/blog-links.ts).
+// Only two things qualify: the explicit BLOG_DOWNLOAD_URL marker, or an exact match of a known
+// Slidez download URL. Any other linkly.link / short.gy URL (tracking, citations) is left untouched.
+const KNOWN_DOWNLOAD_URLS = new Set([
+  'https://hoihf7.short.gy/slidez-ai', // legacy blog download link
+  'https://linkly.link/2FWYm',         // site header/footer download link
+  (fs.readFileSync(path.join(__dirname, 'lib', 'blog-links.ts'), 'utf8')
+    .match(/BLOG_DOWNLOAD_URL\s*=\s*"([^"]+)"/) || [])[1], // current shared URL
+].filter(Boolean));
+
+const isDownloadLink = (url) => {
+  const u = url.trim();
+  return u === 'BLOG_DOWNLOAD_URL' || KNOWN_DOWNLOAD_URLS.has(u);
+};
+
 const escapeJsx = (text) => {
   return text
     .replace(/&/g, '&amp;')
@@ -71,7 +86,11 @@ const escapeJsx = (text) => {
     // Italic
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     // Links
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" className="text-black underline decoration-black/20 hover:decoration-black transition-all">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, url) => {
+      // Download links all share one URL from lib/blog-links.ts (never hard-code it in a page).
+      const href = isDownloadLink(url) ? '{BLOG_DOWNLOAD_URL}' : `"${url}"`;
+      return `<a href=${href} className="text-black underline decoration-black/20 hover:decoration-black transition-all">${label}</a>`;
+    });
 };
 
 let i = 0;
@@ -171,12 +190,14 @@ toc.forEach(item => {
   }
 });
 
+const usesDownloadUrl = jsxBody.includes('{BLOG_DOWNLOAD_URL}');
+
 const pageContent = `import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
-import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import BlogProductLinks from "@/components/sections/BlogProductLinks";${usesDownloadUrl ? '\nimport { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";' : ''}
 
 export const metadata: Metadata = {
   title: "${title}",
@@ -220,7 +241,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 ${tocJsx}
               </nav>

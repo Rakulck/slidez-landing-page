@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "What Colors Go Together in an Outfit? Color Guide | Slidez",
@@ -178,7 +179,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#what-colors-go-together-in-an-outfit" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Colors Go Together in an Outfit?</a>
 <a href="#how-to-use-the-color-wheel-for-clothing" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">How to Use the Color Wheel for Clothing</a>
@@ -213,7 +214,7 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Colors that go together fall into a few reliable categories: analogous (neighbors on the wheel), complementary (opposites), and neutral-anchored combinations. Most outfits work best limited to two or three colors total. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try any color combination on your own body through virtual try-on, so you can confirm it works before committing.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Colors that go together fall into a few reliable categories: analogous (neighbors on the wheel), complementary (opposites), and neutral-anchored combinations. Most outfits work best limited to two or three colors total. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try any color combination on your own body through virtual try-on, so you can confirm it works before committing.</p>
 </div>
 <hr className="my-12 border-black/10" />
 <h2 id="what-colors-go-together-in-an-outfit" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">What Colors Go Together in an Outfit?</h2>
@@ -272,8 +273,8 @@ export default function BlogPost() {
 <hr className="my-12 border-black/10" />
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">Colors that go together in an outfit follow a small number of reliable relationships: analogous neighbors, complementary opposites, and neutral-anchored pairings, generally kept to two or three colors total. Once those patterns are familiar, color stops being a guessing game.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes testing a combination effortless. Try any pairing on your own body through virtual try-on before committing to it, whether it is a new purchase or a combination of pieces you already own. The free version includes all core features.</p>
-<p className="mb-6"><strong>Ready to see your color combinations on yourself?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes testing a combination effortless. Try any pairing on your own body through virtual try-on before committing to it, whether it is a new purchase or a combination of pieces you already own. The free version includes all core features.</p>
+<p className="mb-6"><strong>Ready to see your color combinations on yourself?</strong> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="frequently-asked-questions-faqs" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Frequently Asked Questions (FAQs)</h2>
 <h3 id="what-are-the-best-color-combinations-for-clothes" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What are the best color combinations for clothes?</h3>
@@ -293,9 +294,9 @@ export default function BlogPost() {
 <p className="mb-6">Because not all neutrals share the same undertone, pairing a warm neutral with warm colors and a cool neutral with cool colors produces a more polished result than mixing them.</p>
 <h3 id="can-ai-help-me-choose-outfit-color-combinations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me choose outfit color combinations?</h3>
 <p className="mb-6">Yes. AI styling tools can evaluate color relationships automatically and factor in your existing wardrobe, so recommendations tend toward combinations that genuinely coordinate.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> also lets you try color combinations on your own body through virtual try-on, which is the most reliable way to confirm a pairing works before committing to it.</p>
+<p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> also lets you try color combinations on your own body through virtual try-on, which is the most reliable way to confirm a pairing works before committing to it.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Want to see a color combination on yourself before you commit?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><em>Want to see a color combination on yourself before you commit?</em> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

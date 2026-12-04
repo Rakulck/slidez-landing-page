@@ -3,6 +3,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "How to Layer Clothes for Fall: Outfit Ideas for Cooler Weather | Slidez",
@@ -183,7 +184,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#why-layering-is-essential-for-fall-weather" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why Layering Is Essential for Fall Weather</a>
                 <a href="#the-essential-clothing-pieces-for-fall-layering" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">The Essential Pieces for Fall Layering</a>
@@ -220,7 +221,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Layer in three functional stages, base, mid, and outer, going thin to thick from the inside out. Warmth comes largely from still air trapped within and between layers, so avoid compressing them. Vary your hem lengths and keep one layer fitted to avoid looking bulky. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered looks on virtually to check how they sit on your own body.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Layer in three functional stages, base, mid, and outer, going thin to thick from the inside out. Warmth comes largely from still air trapped within and between layers, so avoid compressing them. Vary your hem lengths and keep one layer fitted to avoid looking bulky. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered looks on virtually to check how they sit on your own body.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -397,8 +398,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Layering is a system, not a pile. Base layer for moisture, mid layer for warmth, outer layer for wind, each thin enough that the next one fits over it cleanly.</p>
             <p className="mb-6">The bulk problem is almost always solved by better fabric rather than fewer layers. Choose warmth-per-thickness, keep one layer fitted, stagger your hems, and define the waist.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> handles the part that is hardest to predict. Try layered looks on virtually, see how the stack sits on your own body, and check a new piece against your existing layers before buying. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to build better fall layers?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> handles the part that is hardest to predict. Try layered looks on virtually, see how the stack sits on your own body, and check a new piece against your existing layers before buying. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to build better fall layers?</strong> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -430,11 +431,11 @@ export default function BlogPost() {
 
             <h3 id="can-ai-help-me-create-stylish-layered-outfits-for-fall" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me create stylish layered outfits for fall?</h3>
             <p className="mb-6">Yes, and layering is where it helps most, since bulk and proportion are difficult to judge until every layer is on at once.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered fall looks on virtually and factors your body type into recommendations automatically, so you can check whether a knit works under a jacket before buying either piece.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered fall looks on virtually and factors your body type into recommendations automatically, so you can check whether a knit works under a jacket before buying either piece.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see your layers on yourself first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see your layers on yourself first?</em> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

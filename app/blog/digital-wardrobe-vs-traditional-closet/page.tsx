@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "Digital Wardrobe vs Traditional Closet: Which Wins?",
@@ -52,7 +53,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#what-is-a-digital-wardrobe" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Is a Digital Wardrobe?</a>
                 <a href="#what-is-a-traditional-closet" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Is a Traditional Closet?</a>
@@ -84,7 +85,7 @@ export default function BlogPost() {
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
               <p className="text-[17px] text-black/70 m-0 leading-relaxed">
-                A traditional closet stores clothes. A digital wardrobe makes them visible, searchable, and easier to combine into outfits. Digital wins on planning and shopping decisions; physical wins on fabric, fit, and immediacy. Most people benefit from both. Apps like <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> add the shopping-decision layer, letting you try pieces on virtually before they ever reach your physical closet.
+                A traditional closet stores clothes. A digital wardrobe makes them visible, searchable, and easier to combine into outfits. Digital wins on planning and shopping decisions; physical wins on fabric, fit, and immediacy. Most people benefit from both. Apps like <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> add the shopping-decision layer, letting you try pieces on virtually before they ever reach your physical closet.
               </p>
             </div>
 
@@ -209,7 +210,7 @@ export default function BlogPost() {
               A digital record fixes the memory problem. The strongest tools go further and let you try a piece on before buying it. <a href="https://corporate.zalando.com/en/fashion/rewriting-rules-fit-europe-3-key-takeaways-cphfw-aw26" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Zalando&apos;s fit technology data</a> shows virtual try-on can reduce return rates by up to 40% in categories like denim, by resolving fit uncertainty before checkout.
             </p>
             <p className="mb-6">
-              <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is built specifically for this half of the problem. Its Chrome extension lets you try on clothes from any online store while you browse, and you can import outfits from Pinterest, TikTok, and Instagram to test before buying.
+              <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is built specifically for this half of the problem. Its Chrome extension lets you try on clothes from any online store while you browse, and you can import outfits from Pinterest, TikTok, and Instagram to test before buying.
             </p>
             <p className="mb-6">
               <em>For more on avoiding wasted purchases, see our guide on <Link href="/blog/how-to-stop-buying-clothes-you-never-wear" className="text-black underline decoration-black/20 hover:decoration-black transition-all">how to stop buying clothes you never wear</Link>.</em>
@@ -314,12 +315,12 @@ export default function BlogPost() {
             <p className="mb-6">The honest answer to <strong>digital wardrobe vs traditional closet</strong> is that they solve different problems.</p>
             <p className="mb-6">A traditional closet is irreplaceable for fabric, fit, and true color. A digital wardrobe is far better at visibility, outfit planning, and shopping decisions. Choosing one means giving up something the other does well.</p>
             <p className="mb-6">Most people should use both. Keep the closet for what only physical clothes can offer, and add a digital layer to fix the parts a closet was never designed to solve.</p>
-            <p className="mb-6">If the part you want fixed is buying better, <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> works at that stage specifically.</p>
+            <p className="mb-6">If the part you want fixed is buying better, <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> works at that stage specifically.</p>
             <p className="mb-6">It recommends outfits for any occasion, analyzes your body during styling, and lets you try clothes on virtually from any online store before they reach your closet. The free version includes all core features.</p>
 
             <div className="text-center my-8">
               <p className="mb-6"><strong>Ready to try it?</strong></p>
-              <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+              <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                 Download Slidez Free
               </a>
             </div>
@@ -342,7 +343,7 @@ export default function BlogPost() {
 
             <h3 id="can-a-digital-wardrobe-help-me-plan-outfits" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can a digital wardrobe help me plan outfits?</h3>
             <p className="mb-6">Yes, and this is its strongest advantage. Testing combinations on screen takes seconds compared to physically pulling pieces out and putting them back.</p>
-            <p className="mb-6">The best tools generate outfits for you. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> recommends complete looks for any occasion and shows each one on your body through virtual try-on, so you can judge it before wearing it.</p>
+            <p className="mb-6">The best tools generate outfits for you. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> recommends complete looks for any occasion and shows each one on your body through virtual try-on, so you can judge it before wearing it.</p>
 
             <h3 id="does-a-digital-wardrobe-make-shopping-easier" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Does a digital wardrobe make shopping easier?</h3>
             <p className="mb-6">Yes. It solves the memory problem that causes most bad purchases: not remembering what you already own while standing in a store or scrolling online.</p>
@@ -358,14 +359,14 @@ export default function BlogPost() {
 
             <h3 id="what-is-the-best-digital-wardrobe-app" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What is the best digital wardrobe app?</h3>
             <p className="mb-6">It depends which problem you want solved. Acloset, Whering, and Stylebook are the strongest for digitizing and tracking clothes you already own.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest for the shopping side, letting you try clothes on virtually before buying and building your saved looks from there. Many people use one of each.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest for the shopping side, letting you try clothes on virtually before buying and building your saved looks from there. Many people use one of each.</p>
             <p className="mb-6">
               <em>For a full comparison, see our guide to the <Link href="/blog/best-virtual-closet-apps" className="text-black underline decoration-black/20 hover:decoration-black transition-all">best virtual closet apps</Link>.</em>
             </p>
 
             <div className="text-center my-8">
               <p className="mb-6"><em>Want to fix the shopping half of the wardrobe problem?</em></p>
-              <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+              <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                 Download Slidez Free
               </a>
               <p className="mt-6">Try clothes on before they reach your closet.</p>

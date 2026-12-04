@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "What Is Personal Style? A Beginner's Guide | Slidez",
@@ -180,7 +181,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3 text-sm font-medium">
                 <a href="#intro" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">
                   1. Introduction &amp; TL;DR
@@ -254,7 +255,7 @@ export default function BlogPost() {
                 <p className="text-[17px] text-black/80 m-0 leading-relaxed">
                   Personal style is the consistent, recognisable way you express yourself through clothing. You find it by studying what you already wear and love, identifying the patterns, and building outfits around those patterns.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href={BLOG_DOWNLOAD_URL}
                     className="text-black font-semibold underline underline-offset-4 decoration-black/30 hover:decoration-black transition-all"
                   >
                     Slidez
@@ -265,7 +266,7 @@ export default function BlogPost() {
 
               <div className="text-center my-10">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
                 >
                   Download Slidez Free
@@ -810,7 +811,7 @@ export default function BlogPost() {
               </p>
               <p className="mb-8">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   className="text-black font-semibold underline underline-offset-4 decoration-black/30 hover:decoration-black"
                 >
                   Slidez
@@ -824,7 +825,7 @@ export default function BlogPost() {
                   Import looks from social media, see them on your body with virtual try-on, and let AI discover your aesthetic.
                 </p>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
                 >
                   Download Slidez Free
@@ -893,7 +894,7 @@ export default function BlogPost() {
                   <p className="text-black/70 m-0 leading-relaxed">
                     Yes, mainly by speeding up the pattern-recognition part. AI styling tools learn your preferences from what you save and dismiss, often surfacing consistencies in your taste before you have consciously noticed them yourself.{" "}
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href={BLOG_DOWNLOAD_URL}
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       Slidez

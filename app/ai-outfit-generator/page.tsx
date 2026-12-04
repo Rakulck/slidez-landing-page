@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
-import StylistToolHeroSection from "@/components/features/ai-stylist/StylistToolHeroSection";
+import GeneratorHeroWithExamples from "@/components/features/ai-stylist/GeneratorHeroWithExamples";
 import { ArrowRight, Sparkles, Wand2, Camera, Eye, Layers, ShieldCheck, CheckCircle2, ShoppingBag } from "lucide-react";
 import { CANONICAL_BASE, ASSETS_BASE_URL } from "@/lib/outfit-pages";
 
@@ -353,7 +353,7 @@ export default function Page() {
         <Navbar />
 
         {/* ── Fold 1: Hero Section with Interactive Stylist Tool ── */}
-        <StylistToolHeroSection
+        <GeneratorHeroWithExamples
           ariaLabel="Free AI outfit generator"
           eyebrow="AI Outfit Generator · Smart Style Creator"
           title="Free AI Outfit Generator"

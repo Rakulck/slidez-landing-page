@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 // Hero Image Licence Record (per Slidez Blog Image Sourcing Guide):
 // Image: /how-to-choose-accessories-for-an-outfit.jpg (and /how-to-choose-accessories-for-an-outfit.webp), 1200x630px, <100KB
@@ -201,7 +202,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#why-accessories-matter-in-completing-an-outfit" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why Accessories Matter</a>
                 <a href="#different-types-of-fashion-accessories-and-how-to-style-them" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Types of Accessories</a>
@@ -238,7 +239,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Let one accessory lead and keep the rest quiet. Match your metals to each other and your leathers to each other, scale pieces to your frame, and add accessories to fill a gap rather than to fill space. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you test accessory combinations on virtually before committing.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Let one accessory lead and keep the rest quiet. Match your metals to each other and your leathers to each other, scale pieces to your frame, and add accessories to fill a gap rather than to fill space. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you test accessory combinations on virtually before committing.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -433,8 +434,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Accessorizing is mostly a question of restraint applied with intent. Let one piece lead, keep your metals consistent and your leathers in the same family, scale pieces to your frame, and add things to solve a specific problem rather than to fill space.</p>
             <p className="mb-6">The old mirror test still works. Put on what you want, look once, and take one thing off.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes the testing part easy. Try accessories on virtually, check the scale against your own frame, and confirm the balance before buying. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to get your accessories right?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes the testing part easy. Try accessories on virtually, check the scale against your own frame, and confirm the balance before buying. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to get your accessories right?</strong> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -470,11 +471,11 @@ export default function BlogPost() {
 
             <h3 id="can-ai-help-me-find-accessories-that-match-my-outfit" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me find accessories that match my outfit?</h3>
             <p className="mb-6">Yes, and accessories are a good use case because small pieces change the balance in ways that are hard to picture from separate product photos.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try accessories on virtually, including shoes, sunglasses, and jewelry, and factors your body type into recommendations automatically, which is particularly useful for judging scale.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try accessories on virtually, including shoes, sunglasses, and jewelry, and factors your body type into recommendations automatically, which is particularly useful for judging scale.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to test your accessories first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to test your accessories first?</em> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

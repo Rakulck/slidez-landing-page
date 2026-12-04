@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 // Hero Image Licence Record (per Slidez Blog Image Sourcing Guide):
 // Image: /how-to-style-a-white-shirt.jpg (and /how-to-style-a-white-shirt.webp), 1200x630px, <100KB
@@ -200,7 +201,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#why-a-white-shirt-is-a-must-have-in-every-wardrobe" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why It's a Must-Have</a>
                 <a href="#different-ways-to-style-a-white-shirt" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Different Ways to Style It</a>
@@ -238,7 +239,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">A white shirt spans more formality levels than any other garment, and the configuration does the work: tucking, buttoning, fabric, and layering decide where it lands. Buy for opacity and fit. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try white shirt combinations on virtually to see how each version reads on you.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">A white shirt spans more formality levels than any other garment, and the configuration does the work: tucking, buttoning, fabric, and layering decide where it lands. Buy for opacity and fit. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try white shirt combinations on virtually to see how each version reads on you.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -443,8 +444,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">A white shirt is worth owning because it spans more ground than anything else in a wardrobe, and the configuration is what moves it. Tuck it for formality, open it over something for casual, put it under a knit for the office, belt it if it is oversized.</p>
             <p className="mb-6">Buy for weave density rather than price, keep the newest one for occasions that matter, and let the shirt be the clean background that lets one other piece be interesting.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes the configurations easy to compare. Try each version on virtually, see which proportions suit you, and confirm the pairing works before buying. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to get more from one white shirt?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes the configurations easy to compare. Try each version on virtually, see which proportions suit you, and confirm the pairing works before buying. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to get more from one white shirt?</strong> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -480,11 +481,11 @@ export default function BlogPost() {
 
             <h3 id="how-can-ai-help-me-create-white-shirt-outfit-combinations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How can AI help me create white shirt outfit combinations?</h3>
             <p className="mb-6">One shirt produces many configurations, and seeing which suits your proportions is hard to judge from a closet.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try the versions on virtually, tucked, belted, open, layered, and factors your body type into recommendations automatically, which is especially useful for oversized fits.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try the versions on virtually, tucked, belted, open, layered, and factors your body type into recommendations automatically, which is especially useful for oversized fits.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see your white shirt styled every way?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see your white shirt styled every way?</em> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

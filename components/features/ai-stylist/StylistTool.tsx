@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, type ReactNode } from "react";
 import { Sparkles, ArrowRight, ArrowUp, ArrowUpRight, Check, X, Upload } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
@@ -39,6 +39,7 @@ import { trackWebEvent, webDevice } from "@/lib/webAnalytics";
 import { auth, firestoreDb } from "@/lib/firebaseClient";
 import { addDoc, arrayUnion, collection, doc, increment, serverTimestamp, setDoc } from "firebase/firestore";
 import AuthGate from "@/components/features/ai-stylist/AuthGate";
+import { createOutcomeGuard, parseTryOnResponse, recordTryOnOutcome } from "@/lib/tryOnOutcome";
 
 /* ── Typewriter ───────────────────────────────────────────────── */
 
@@ -603,6 +604,8 @@ type StylistToolProps = {
   alwaysShowPicker?: boolean;
   /** Notifies parent of WTW light-flow screen changes (input / loading / result). */
   onFlowScreenChange?: (screen: WtwFlowScreen) => void;
+  /** Optional content rendered right under the prompt chips (only while choosing a prompt/model, not during loading/results). */
+  belowPrompt?: ReactNode;
 };
 
 /* ── Page Reload Persistence ────────────────────────────────────── */
@@ -674,6 +677,7 @@ export default function StylistTool({
   lightTheme = false,
   alwaysShowPicker = false,
   onFlowScreenChange,
+  belowPrompt,
 }: StylistToolProps = {}) {
   const [gender, setGender] = useState<Gender>("Women");
   const [input, setInput] = useState("");
@@ -714,6 +718,8 @@ export default function StylistTool({
   const photoFileRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const tryOnRunSeqRef = useRef(0);
+  // Ensures each generation run records exactly one outcome (completed / empty / failed).
+  const outcomeGuardRef = useRef(createOutcomeGuard());
   const [pickerSelectedId, setPickerSelectedId] = useState<string | null>(
     alwaysShowPicker ? "model-brown-w" : null
   );
@@ -1161,36 +1167,38 @@ export default function StylistTool({
 
       if (runSeq !== tryOnRunSeqRef.current) return;
 
-      const finalImageUrl = typeof tryOn.finalImageUrl === "string" ? tryOn.finalImageUrl : null;
-
-      const itemResults: unknown[] = Array.isArray(tryOn.itemResults) ? tryOn.itemResults : [];
-
-      const cards: TryOnCard[] = itemResults
-        .map((it) => {
-          const itObj = it as Record<string, unknown>;
-          const resultImageUrl =
-            typeof itObj?.resultImageUrl === "string" ? itObj.resultImageUrl : null;
-          if (!resultImageUrl) return null;
-          return {
-            category: typeof itObj?.category === "string" ? itObj.category : "Outfit",
-            resultImageUrl,
-          } satisfies TryOnCard;
-        })
-        .filter(Boolean) as TryOnCard[];
+      const { finalImageUrl, cards } = parseTryOnResponse(tryOn);
 
       setTryOnFinalImageUrl(finalImageUrl);
       setTryOnItems(cards);
-      // Log the run (the run happened regardless of gating).
-      trackWebTryOn(userId, {
-        itemCount: cards.length,
-        prompt: (query || input).trim(),
-        userImageSrc: pickerSelectedSrc ?? selectedModelSrc,
-        resultImageUrl: finalImageUrl,
-        products: productInfos,
+      // Record the outcome once. Only a response with a usable output image (what the
+      // result renderer can show) counts as a completed generation; anything else
+      // logs a non-counting web_events signal instead.
+      recordTryOnOutcome(outcomeGuardRef.current, runSeq, { response: tryOn }, {
+        completed: () =>
+          trackWebTryOn(userId, {
+            itemCount: cards.length,
+            prompt: (query || input).trim(),
+            userImageSrc: pickerSelectedSrc ?? selectedModelSrc,
+            resultImageUrl: finalImageUrl,
+            products: productInfos,
+          }),
+        empty: (parsed) =>
+          trackWebEvent("try_on_empty_result", {
+            hasFinalImageUrl: Boolean(parsed.finalImageUrl),
+            itemCount: parsed.cards.length,
+          }),
+        failed: () => {},
       });
       // Gate anonymous users behind Google sign-in before revealing.
       revealTryOnResults(finalImageUrl, cards, productInfos);
     } catch (err) {
+      // No-op if this run already recorded an outcome (e.g. a throw after completion).
+      recordTryOnOutcome(outcomeGuardRef.current, runSeq, { error: err }, {
+        completed: () => {},
+        empty: () => {},
+        failed: (msg) => trackWebEvent("try_on_failed", { message: msg }),
+      });
       const message = err instanceof Error ? err.message : "Failed to generate your try-on. Please try again.";
       setTryOnError(message);
       setTryOnStage(null);
@@ -1635,6 +1643,8 @@ export default function StylistTool({
         })}
       </div>
 
+      {belowPrompt && alwaysShowPicker && !loading && !results && tryOnItems.length === 0 && belowPrompt}
+
       {/* ── Light model picker (swipable carousel) ── */}
       {alwaysShowPicker && !loading && !results && tryOnItems.length === 0 && (
         <div className="mt-5 sm:mt-6 w-full max-w-[620px] mx-auto text-left">
@@ -1643,9 +1653,10 @@ export default function StylistTool({
           {/* Header Row: Title on left, Gender Toggle Pill on right */}
           <div className="flex items-end justify-between mb-3 sm:mb-4 px-1">
             <div>
-              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 tracking-tight leading-tight">
+              {/* UI control label, not a content heading: an <h3> here put H1 -> H3 before the first H2 on every tool page. */}
+              <p className="text-lg sm:text-xl font-bold text-neutral-900 tracking-tight leading-tight">
                 Choose a model
-              </h3>
+              </p>
               <p className="text-xs sm:text-sm text-neutral-400 font-normal mt-0.5">
                 Or upload your own photo
               </p>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "Benefits of Using an AI Fashion Stylist Daily",
@@ -47,7 +48,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#what-is-an-ai-fashion-stylist" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Is an AI Fashion Stylist?</a>
 <a href="#why-everyday-outfit-planning-can-be-challenging" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why Everyday Outfit Planning Can Be Challenging</a>
@@ -82,10 +83,10 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> An AI fashion stylist saves time, reduces decision fatigue, personalizes recommendations to your taste and body, and helps you shop more intentionally. Apps like <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> combine outfit recommendations with virtual try-on, so you see every look on you before you wear or buy it.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> An AI fashion stylist saves time, reduces decision fatigue, personalizes recommendations to your taste and body, and helps you shop more intentionally. Apps like <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> combine outfit recommendations with virtual try-on, so you see every look on you before you wear or buy it.</p>
 </div>
 <div className="text-center my-10">
-  <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+  <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
     Download Slidez AI Free
   </a>
 </div>
@@ -207,16 +208,16 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">An <strong>AI fashion stylist</strong> turns one of the most repetitive daily decisions into something effortless. It saves time, reduces mental load, personalizes to your taste, and helps you both use your wardrobe better and shop smarter.</p>
 <p className="mb-6">The benefits are practical and immediate. Most people notice the time savings within a day and the personalization within a couple of weeks.</p>
-<p className="mb-6">If you want to try one, <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is one of the strongest options in 2026.</p>
+<p className="mb-6">If you want to try one, <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is one of the strongest options in 2026.</p>
 <p className="mb-6">It recommends outfits for any occasion, shows each look on you through virtual try-on, imports inspiration from Pinterest, TikTok, and Instagram, and includes a Chrome extension that works across any online store. The free version includes all core features.</p>
 <p className="mb-6">Everyday outfit planning does not have to be a daily struggle. Let AI handle it.</p>
-<p className="mb-6"><strong>Ready to simplify your mornings?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong>Ready to simplify your mornings?</strong> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <div className="my-12 p-10 bg-[#080808] text-white rounded-[2rem] text-center shadow-xl relative overflow-hidden">
   <div aria-hidden className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)] pointer-events-none"></div>
   <div className="relative z-10">
     <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to simplify your mornings?</h4>
     <p className="text-white/70 mb-8 text-lg">Download Slidez AI free and get your first outfit recommendation in seconds.</p>
-    <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+    <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
       Download Free App
     </a>
   </div>
@@ -231,7 +232,7 @@ export default function BlogPost() {
 <p className="mb-6">The best apps also let you try the outfit on virtually, so you can see it on your body before wearing or buying it.</p>
 <h3 id="can-an-ai-fashion-stylist-create-daily-outfit-recommendations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can an AI fashion stylist create daily outfit recommendations?</h3>
 <p className="mb-6">Yes. Daily outfit recommendations are a core feature. Many AI stylists push fresh suggestions every day, factoring in weather, your calendar, and your personal style.</p>
-<p className="mb-6">Apps like <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> refresh daily outfit ideas and pair each with a virtual try-on, so getting dressed takes seconds.</p>
+<p className="mb-6">Apps like <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> refresh daily outfit ideas and pair each with a virtual try-on, so getting dressed takes seconds.</p>
 <h3 id="does-an-ai-fashion-stylist-use-my-personal-style-preferences" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Does an AI fashion stylist use my personal style preferences?</h3>
 <p className="mb-6">Yes. A good AI fashion stylist learns your preferences from the outfits you save, wear, and dismiss. Over time, its recommendations reflect your actual taste rather than generic advice.</p>
 <p className="mb-6">Most people find the recommendations feel genuinely personal after a week or two of regular use.</p>
@@ -248,7 +249,7 @@ export default function BlogPost() {
 <p className="mb-6">For everyday efficiency, yes. An AI fashion stylist is faster, more personalized, and available 24/7. It also surfaces forgotten pieces and new combinations you would not think of yourself.</p>
 <p className="mb-6">Manual planning still appeals to people who enjoy the creative process, but for saving time and reducing decision fatigue, AI has the clear edge.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Ready to make everyday outfit planning effortless?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong> and get your first outfit recommendation in seconds.</p>
+<p className="mb-6"><em>Ready to make everyday outfit planning effortless?</em> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong> and get your first outfit recommendation in seconds.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

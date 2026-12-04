@@ -5,6 +5,7 @@ import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
 import BlogSlideAnimation from "@/components/ui/blog-slide-animation";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "Best Outfit Planner Apps to Style Before You Buy (2026)",
@@ -163,7 +164,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm max-h-[calc(100vh-8rem)] overflow-y-auto">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#intro" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Introduction</a>
                 <a href="#why-unworn" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why Clothes Go Unworn</a>
@@ -205,13 +206,13 @@ export default function BlogPost() {
                 <div className="absolute top-0 left-0 w-1 h-full bg-black/80" />
                 <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
                 <p className="text-[17px] text-black/70 m-0 leading-relaxed">
-                  Outfit planner apps let you build and test looks digitally, so you buy pieces that actually work with your wardrobe. <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> leads for pre-purchase planning thanks to virtual try-on and a Chrome extension that works on any store. Alta, Fitted, Style DNA, Ensemble, Acloset, and Whering each solve a different part of the problem.
+                  Outfit planner apps let you build and test looks digitally, so you buy pieces that actually work with your wardrobe. <strong><a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> leads for pre-purchase planning thanks to virtual try-on and a Chrome extension that works on any store. Alta, Fitted, Style DNA, Ensemble, Acloset, and Whering each solve a different part of the problem.
                 </p>
               </div>
 
               <div className="text-center my-10">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
@@ -230,28 +231,28 @@ export default function BlogPost() {
 
               <div className="space-y-6 text-black/80 mb-8">
                 <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                  <h4 className="font-bold text-black mb-2 text-lg">1. You cannot see what you already own</h4>
+                  <h3 className="font-bold text-black mb-2 text-lg">1. You cannot see what you already own</h3>
                   <p className="text-[16px] text-black/70 leading-relaxed">
                     Standing in a shop or scrolling a site, memory of your closet is unreliable. <a href="http://trustmerchants.org.uk/wp-content/uploads/2023/09/Citizen-Insights-Clothing-Longevity-and-CBM-Receptivity-in-the-UK.pdf" target="_blank" rel="noopener noreferrer" className="text-black font-medium underline decoration-black/20 hover:decoration-black">WRAP&apos;s survey of UK adults</a> found the average person owns 118 garments, with around <strong>26% going entirely unworn</strong> across a full year.
                   </p>
                 </div>
 
                 <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                  <h4 className="font-bold text-black mb-2 text-lg">2. You buy items, not outfits</h4>
+                  <h3 className="font-bold text-black mb-2 text-lg">2. You buy items, not outfits</h3>
                   <p className="text-[16px] text-black/70 leading-relaxed">
                     A piece evaluated alone can look excellent and still have nowhere to go once it gets home. Without matching bottoms, layers, or shoes, it turns into an expensive closet orphan.
                   </p>
                 </div>
 
                 <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                  <h4 className="font-bold text-black mb-2 text-lg">3. Fit is a guess</h4>
+                  <h3 className="font-bold text-black mb-2 text-lg">3. Fit is a guess</h3>
                   <p className="text-[16px] text-black/70 leading-relaxed">
                     Sizing varies wildly between brands, and product photos are shot on styled professional models. <a href="https://coresight.com/research/the-true-cost-of-apparel-returns-alarming-return-rates-require-loss-minimization-solutions/" target="_blank" rel="noopener noreferrer" className="text-black font-medium underline decoration-black/20 hover:decoration-black">Coresight Research</a> found that <strong>53% of online clothing returns</strong> come down to size and fit issues.
                   </p>
                 </div>
 
                 <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                  <h4 className="font-bold text-black mb-2 text-lg">4. Decisions get made when you are tired</h4>
+                  <h3 className="font-bold text-black mb-2 text-lg">4. Decisions get made when you are tired</h3>
                   <p className="text-[16px] text-black/70 leading-relaxed">
                     Impulse purchases cluster around late nights and moments of low deliberation, which is exactly when a deliberate planning step would help most.
                   </p>
@@ -347,7 +348,7 @@ export default function BlogPost() {
                   },
                 ].map((item, idx) => (
                   <div key={idx} className="p-5 rounded-2xl bg-[#fafafa] border border-black/5">
-                    <h4 className="font-bold text-black mb-1.5 text-[15px]">{item.title}</h4>
+                    <h3 className="font-bold text-black mb-1.5 text-[15px]">{item.title}</h3>
                     <p className="text-[14px] text-black/60 leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
@@ -431,7 +432,7 @@ export default function BlogPost() {
 
                 <div className="mt-6 mb-2">
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href={BLOG_DOWNLOAD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-sm font-bold text-black underline decoration-black/30 hover:decoration-black transition-all"
@@ -895,7 +896,7 @@ export default function BlogPost() {
                   <span className="text-xl shrink-0 mt-0.5">👉</span>
                   <div>
                     <strong className="text-black block mb-1">If you keep buying clothes that do not work out:</strong>
-                    <p className="text-sm text-black/70 m-0">The problem happens before purchase, and <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> is the only option here built for that moment.</p>
+                    <p className="text-sm text-black/70 m-0">The problem happens before purchase, and <strong><a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> is the only option here built for that moment.</p>
                   </div>
                 </div>
 
@@ -957,7 +958,7 @@ export default function BlogPost() {
                 Alta, Fitted, Style DNA, Ensemble, Acloset, and Whering all do useful work on the wardrobe you already have.
               </p>
               <p className="mb-6">
-                <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> works one step earlier, on the clothes you are still deciding about. It generates outfits for any occasion, reads your body type from your photo during styling, and shows every look on you through virtual try-on. The Chrome extension works across any online store, and you can import inspiration from Pinterest, TikTok, and Instagram.
+                <strong><a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> works one step earlier, on the clothes you are still deciding about. It generates outfits for any occasion, reads your body type from your photo during styling, and shows every look on you through virtual try-on. The Chrome extension works across any online store, and you can import inspiration from Pinterest, TikTok, and Instagram.
               </p>
               <p className="mb-8">
                 The free version includes all core features.
@@ -967,10 +968,10 @@ export default function BlogPost() {
               <div className="my-12 p-10 bg-[#080808] text-white rounded-[2rem] text-center shadow-xl relative overflow-hidden">
                 <div aria-hidden className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)] pointer-events-none" />
                 <div className="relative z-10">
-                  <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to plan before you buy?</h4>
+                  <h3 className="text-3xl font-bold mb-4 tracking-tight">Ready to plan before you buy?</h3>
                   <p className="text-white/70 mb-8 text-lg">Download Slidez free and test outfits on your body before purchasing.</p>
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href={BLOG_DOWNLOAD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]"
@@ -988,42 +989,42 @@ export default function BlogPost() {
               <h2 className="text-[2rem] font-bold text-black mb-10 tracking-tight">Frequently Asked Questions (FAQs)</h2>
               <div className="space-y-8">
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">What is the best app for planning outfits before shopping?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">What is the best app for planning outfits before shopping?</h3>
                   <p className="text-black/70">
-                    <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> is the strongest option for planning outfits before you shop, because it works on clothes you do not yet own. Its Chrome extension lets you try items on from any online store while browsing. Most other outfit planners, including Alta and Acloset, are designed around clothes already in your wardrobe, which makes them better for using what you have than for vetting what you are about to buy.
+                    <strong><a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> is the strongest option for planning outfits before you shop, because it works on clothes you do not yet own. Its Chrome extension lets you try items on from any online store while browsing. Most other outfit planners, including Alta and Acloset, are designed around clothes already in your wardrobe, which makes them better for using what you have than for vetting what you are about to buy.
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">Can AI outfit planner apps help me choose better clothes?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">Can AI outfit planner apps help me choose better clothes?</h3>
                   <p className="text-black/70">
                     Yes. AI planners evaluate whether a garment coordinates with your existing wardrobe rather than judging it in isolation, which is the check most bad purchases skip. The most useful ones also factor in your body and the occasion. Slidez analyses your body type from your photo during styling, so recommendations account for your proportions automatically.
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">Do outfit planner apps work with online shopping?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">Do outfit planner apps work with online shopping?</h3>
                   <p className="text-black/70">
                     Some do, most do not. The majority work only with clothes you have already photographed and catalogued. Slidez is built for this specifically: its Chrome extension works across any online store, and you can import outfits from Pinterest, TikTok, and Instagram to test before buying. Alta and Fitted can both import purchases from email receipts, though that happens after you have bought.
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">Can I preview outfits before buying clothes?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">Can I preview outfits before buying clothes?</h3>
                   <p className="text-black/70">
                     Yes, with apps that offer virtual try-on. Slidez shows garments on your body before purchase, including items from stores you are browsing. Alta previews looks on a look-alike avatar, and Fitted uses a digital twin built from a face and body photo. Quality varies: rendering is strongest on simple garments and less reliable on complex draping or unusual fabrics.
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">What apps help match new clothes with my wardrobe?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">What apps help match new clothes with my wardrobe?</h3>
                   <p className="text-black/70">
                     Apps that know your existing wardrobe can flag whether a new piece fits in. Alta identifies closet gaps and generates outfits featuring a specific new item. Acloset and Whering both surface combinations from catalogued clothes. Slidez approaches it from the other direction, letting you try a prospective purchase on and see it styled before it becomes part of your wardrobe.
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="text-xl font-bold text-black mb-3">Are virtual outfit planner apps accurate?</h4>
+                  <h3 className="text-xl font-bold text-black mb-3">Are virtual outfit planner apps accurate?</h3>
                   <p className="text-black/70">
                     Accurate enough to be useful, and getting better. Outfit generation is reliable for everyday and occasion dressing, and AI tagging of colour and category is now largely dependable. Virtual try-on is very good for judging proportion, length, and colour against your skin, and less reliable for fabric drape and texture. Treat it as strong guidance rather than a guarantee.
                   </p>

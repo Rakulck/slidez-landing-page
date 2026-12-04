@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "How AI Is Personalizing Online Fashion Shopping",
@@ -47,7 +48,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#what-is-ai-fashion-shopping" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Is AI Fashion Shopping?</a>
 <a href="#why-personalization-matters-in-online-fashion-shopping" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why Personalization Matters in Online Fashion Shopping</a>
@@ -76,7 +77,7 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> AI personalizes online fashion shopping by learning your style from behavior, using body and fit data to improve size recommendations, and letting you see garments on yourself through virtual try-on. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> applies this directly, with a Chrome extension that works while you browse any online store.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> AI personalizes online fashion shopping by learning your style from behavior, using body and fit data to improve size recommendations, and letting you see garments on yourself through virtual try-on. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> applies this directly, with a Chrome extension that works while you browse any online store.</p>
 </div>
 <hr className="my-12 border-black/10" />
 <h2 id="what-is-ai-fashion-shopping" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">What Is AI Fashion Shopping?</h2>
@@ -114,7 +115,7 @@ export default function BlogPost() {
 <p className="mb-6"><strong>Computer vision estimates proportions.</strong> Models can infer body measurements and pose from an ordinary photograph, without the shopper taking any measurements manually. <a href="https://arxiv.org/abs/1901.07973" className="text-black underline decoration-black/20 hover:decoration-black transition-all">DeepFashion2 research published at CVPR</a> demonstrated that computer vision architectures can accurately map human poses and estimate structural body landmarks from standard 2D images, enabling fit prediction without manual measurement.</p>
 <p className="mb-6"><strong>Garment data is matched to body data.</strong> Rather than mapping you to a size, the system compares your proportions against the garment&apos;s real dimensions.</p>
 <p className="mb-6"><strong>Return and exchange data trains the model.</strong> Retailers with return-reason data can learn which body types find which garments too tight or too long, and adjust future recommendations.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> analyzes your body type from your photo as part of the styling process, so recommendations account for your proportions automatically. You are never handed a shape label; the analysis simply informs what you are shown.</p>
+<p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> analyzes your body type from your photo as part of the styling process, so recommendations account for your proportions automatically. You are never handed a shape label; the analysis simply informs what you are shown.</p>
 <p className="mb-6"><em>To see how different cuts align with body proportions, explore our breakdown of <Link href="/blog/clothing-styles-for-body-types" className="text-black underline decoration-black/20 hover:decoration-black transition-all">clothing styles for body types</Link>.</em></p>
 <hr className="my-12 border-black/10" />
 <h2 id="how-ai-recommends-clothes-based-on-your-shopping-behavior" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">How AI Recommends Clothes Based on Your Shopping Behavior</h2>
@@ -186,9 +187,9 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6"><strong>AI fashion shopping</strong> addresses a real failure in online retail. More choice did not produce better outcomes, because the matching between shopper and garment was left to guesswork.</p>
 <p className="mb-6">Personalization fixes that on three fronts: learning your taste from behavior, modeling fit from your actual proportions, and letting you verify the result visually before you buy.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> brings these together for shoppers rather than retailers. It analyzes your body type from your photo during styling, learns your taste from what you save and dismiss, and shows every recommendation through realistic virtual try-on. Its Chrome extension works across any online store, and you can import inspiration from Pinterest, TikTok, and Instagram.</p>
+<p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> brings these together for shoppers rather than retailers. It analyzes your body type from your photo during styling, learns your taste from what you save and dismiss, and shows every recommendation through realistic virtual try-on. Its Chrome extension works across any online store, and you can import inspiration from Pinterest, TikTok, and Instagram.</p>
 <p className="mb-6">The free version includes all core features, with a Pro tier for unlimited try-ons.</p>
-<p className="mb-6"><strong>Ready to try it?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong>Ready to try it?</strong> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="frequently-asked-questions-faqs" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Frequently Asked Questions (FAQs)</h2>
 <h3 id="what-is-ai-fashion-shopping" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What is AI fashion shopping?</h3>
@@ -199,7 +200,7 @@ export default function BlogPost() {
 <p className="mb-6">The combination matters. Recommendation predicts what will suit you; try-on lets you verify it before buying.</p>
 <h3 id="can-ai-recommend-clothes-based-on-my-style-preferences" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI recommend clothes based on my style preferences?</h3>
 <p className="mb-6">Yes, and it does so more accurately from behavior than from stated preferences. What you browse, save, and dismiss reveals your taste more reliably than a style quiz.</p>
-<p className="mb-6">You can also feed it directly. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you import outfits from Pinterest, TikTok, and Instagram, so looks you already love shape your recommendations.</p>
+<p className="mb-6">You can also feed it directly. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you import outfits from Pinterest, TikTok, and Instagram, so looks you already love shape your recommendations.</p>
 <h3 id="does-ai-use-body-shape-to-recommend-clothing" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Does AI use body shape to recommend clothing?</h3>
 <p className="mb-6">The best systems do. Computer vision can estimate body proportions from a photograph and factor them into recommendations, predicting how a garment&apos;s cut will sit on you rather than relying on the size label.</p>
 <p className="mb-6">Slidez does this automatically during styling, with no measurements to enter and no shape label shown to you.</p>
@@ -216,7 +217,7 @@ export default function BlogPost() {
 <p className="mb-6">The main benefits are better matches to your taste, more accurate sizing, the ability to see garments on yourself before buying, fewer returns, and less time spent browsing irrelevant items.</p>
 <p className="mb-6">The compounding benefit is confidence. When you can verify a purchase visually before committing, shopping stops being a gamble.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Want personalized fashion shopping that works on any store?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong> and try clothes on before you buy.</p>
+<p className="mb-6"><em>Want personalized fashion shopping that works on any store?</em> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong> and try clothes on before you buy.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

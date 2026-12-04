@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "Virtual Try-On vs Online Shopping: What's Better in 2026?",
@@ -49,7 +50,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#intro" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200">Introduction</a>
                 <a href="#what-is-virtual-try-on" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200">What Is Virtual Try-On?</a>
@@ -87,7 +88,7 @@ export default function BlogPost() {
                 <p className="text-[17px] text-black/70 m-0 leading-relaxed">Virtual try-on is the better choice for most clothing purchases in 2026. It helps you see how a piece looks on you before you buy, dramatically cuts returns, and makes online shopping less of a gamble. Apps like <strong>Slidez AI</strong> lead the category with a Chrome extension that works on any online store.</p>
               </div>
               <div className="text-center my-10">
-                <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+                <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                   Download Slidez AI Free
                 </a>
               </div>
@@ -420,7 +421,7 @@ export default function BlogPost() {
                 <div className="relative z-10">
                   <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to stop guessing?</h4>
                   <p className="text-white/70 mb-8 text-lg">Download Slidez AI free and try clothes before you buy.</p>
-                  <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+                  <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
                     Download Free App
                   </a>
                 </div>

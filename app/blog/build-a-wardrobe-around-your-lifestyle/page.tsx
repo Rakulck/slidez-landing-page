@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "How to Build a Wardrobe Around Your Lifestyle | Slidez",
@@ -186,7 +187,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#what-does-it-mean-to-build-a-wardrobe-around-your-lifestyle" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Does It Mean to Build a Wardrobe Around Your Lifestyle?</a>
 <a href="#how-to-assess-your-lifestyle-and-clothing-needs" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">How to Assess Your Lifestyle and Clothing Needs</a>
@@ -222,7 +223,7 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> A lifestyle wardrobe is built from an honest audit of how you actually spend your time, rather than a fixed piece count or a minimalist ideal. Assess your real needs, build categories around them, and check every purchase against your actual calendar. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps by generating outfits for the real occasions in your life and showing them on you before you buy.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> A lifestyle wardrobe is built from an honest audit of how you actually spend your time, rather than a fixed piece count or a minimalist ideal. Assess your real needs, build categories around them, and check every purchase against your actual calendar. <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps by generating outfits for the real occasions in your life and showing them on you before you buy.</p>
 </div>
 <hr className="my-12 border-black/10" />
 <h2 id="what-does-it-mean-to-build-a-wardrobe-around-your-lifestyle" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">What Does It Mean to Build a Wardrobe Around Your Lifestyle?</h2>
@@ -282,8 +283,8 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">A wardrobe built around your lifestyle starts with an honest audit of how you actually spend your time, not the life you imagined when you went shopping.</p>
 <p className="mb-6">From there, building deliberate categories, investing more in your highest-frequency needs, and checking every purchase against your real calendar does most of the remaining work.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> supports this directly. It generates outfit recommendations for the real occasions in your life, analyses your body automatically during styling, and shows every suggestion through virtual try-on before you commit. The free version includes all core features.</p>
-<p className="mb-6"><strong>Ready to build a wardrobe that matches your actual life?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> supports this directly. It generates outfit recommendations for the real occasions in your life, analyses your body automatically during styling, and shows every suggestion through virtual try-on before you commit. The free version includes all core features.</p>
+<p className="mb-6"><strong>Ready to build a wardrobe that matches your actual life?</strong> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="frequently-asked-questions-faqs" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Frequently Asked Questions (FAQs)</h2>
 <h3 id="how-do-i-build-a-wardrobe-around-my-lifestyle" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How do I build a wardrobe around my lifestyle?</h3>
@@ -308,9 +309,9 @@ export default function BlogPost() {
 <p className="mb-6">The two overlap often, since a wardrobe built accurately around a genuinely simple lifestyle may naturally end up small, but they are not the same goal. <em>For more on the capsule approach specifically, see our guide on <a href="/blog/capsule-wardrobe-ai-styling-tools" className="text-black underline decoration-black/20 hover:decoration-black transition-all">building a capsule wardrobe with AI styling tools</a>.</em></p>
 <h3 id="can-ai-help-me-plan-my-wardrobe" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me plan my wardrobe?</h3>
 <p className="mb-6">Yes. AI styling tools can generate outfit recommendations tailored to your real occasions, learn which combinations you actually use, and show new pieces on your body before you commit to buying them.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> analyses your body automatically during styling and lets you try on potential purchases virtually, which helps confirm a piece genuinely fits your lifestyle before it joins your wardrobe.</p>
+<p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> analyses your body automatically during styling and lets you try on potential purchases virtually, which helps confirm a piece genuinely fits your lifestyle before it joins your wardrobe.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Ready to build a wardrobe that matches your actual life?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><em>Ready to build a wardrobe that matches your actual life?</em> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

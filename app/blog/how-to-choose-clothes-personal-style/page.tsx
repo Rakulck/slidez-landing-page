@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "How to Choose Clothes That Match Your Personal Style",
@@ -47,7 +48,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#what-is-personal-style" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Is Personal Style?</a>
 <a href="#why-understanding-your-personal-style-matters" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why Understanding Your Personal Style Matters</a>
@@ -76,10 +77,10 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> To choose clothes that match your personal style, identify what you already gravitate toward, understand your colors and proportions, and buy versatile pieces that work together. Tools like <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> help by learning your taste and showing outfits on you through virtual try-on, so you can see what genuinely fits your style before buying.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> To choose clothes that match your personal style, identify what you already gravitate toward, understand your colors and proportions, and buy versatile pieces that work together. Tools like <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> help by learning your taste and showing outfits on you through virtual try-on, so you can see what genuinely fits your style before buying.</p>
 </div>
 <div className="text-center my-10">
-  <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+  <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
     Download Slidez AI Free
   </a>
 </div>
@@ -158,7 +159,7 @@ export default function BlogPost() {
 <p className="mb-6">Here is how the best AI tools help:</p>
 <p className="mb-6"><strong>They detect your patterns.</strong> As you save and dismiss looks, the AI identifies the colors, cuts, and styles you consistently prefer, often before you have consciously named them yourself. <a href="https://www.mckinsey.com/industries/retail/our-insights/generative-ai-unlocking-the-future-of-fashion" className="text-black underline decoration-black/20 hover:decoration-black transition-all">McKinsey</a> explains that advanced AI recommendation engines effectively analyze implicit consumer behavioral signals, such as clicks, saves, and dismissals, to hyper-personalize product discovery and adapt to evolving aesthetic preferences.</p>
 <p className="mb-6"><strong>They show outfits on you.</strong> Virtual try-on lets you see whether a style genuinely suits you, rather than guessing from a product photo.</p>
-<p className="mb-6"><strong>They bring inspiration in safely.</strong> Tools like <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> let you import outfits from Pinterest, TikTok, and Instagram, then try them on, so you can test whether an admired look works on you before adopting it.</p>
+<p className="mb-6"><strong>They bring inspiration in safely.</strong> Tools like <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> let you import outfits from Pinterest, TikTok, and Instagram, then try them on, so you can test whether an admired look works on you before adopting it.</p>
 <p className="mb-6"><strong>They analyze your body automatically.</strong> Slidez reads your proportions from your photo during styling, factoring them into recommendations without you having to measure or label yourself.</p>
 <p className="mb-6">The result is a faster, more accurate path to understanding and refining your own style.</p>
 <p className="mb-6"><em>For more on how this works, see our guide on <a href="/blog/how-ai-outfit-generators-work" className="text-black underline decoration-black/20 hover:decoration-black transition-all">how AI outfit generators work</a>.</em></p>
@@ -178,16 +179,16 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">Choosing clothes that match your personal style is not about rules or trends. It is about understanding yourself, your colors, your proportions, your taste, and buying clothes that reflect that.</p>
 <p className="mb-6">When you shop from a clear sense of your own style, everything gets easier. Your wardrobe works together, your money goes further, and getting dressed feels like an expression rather than a chore.</p>
-<p className="mb-6">If you want help discovering and refining your style, <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes it easier.</p>
+<p className="mb-6">If you want help discovering and refining your style, <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes it easier.</p>
 <p className="mb-6">It learns your taste, analyzes your body during styling, shows outfits on you through virtual try-on, and lets you import inspiration from social media to test before you buy. The free version includes all core features.</p>
 <p className="mb-6">Your personal style is already there, in what you love and reach for. The work is just learning to see it, and choosing clothes that honor it.</p>
-<p className="mb-6"><strong>Ready to discover your style?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong>Ready to discover your style?</strong> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <div className="my-12 p-10 bg-[#080808] text-white rounded-[2rem] text-center shadow-xl relative overflow-hidden">
   <div aria-hidden className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)] pointer-events-none"></div>
   <div className="relative z-10">
     <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to discover your style?</h4>
     <p className="text-white/70 mb-8 text-lg">Download Slidez AI free and see outfits that actually match you.</p>
-    <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+    <a href={BLOG_DOWNLOAD_URL} className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
       Download Free App
     </a>
   </div>
@@ -199,7 +200,7 @@ export default function BlogPost() {
 <p className="mb-6">Unlike fashion, which is about trends, personal style is about what feels authentically you regardless of what is currently popular.</p>
 <h3 id="how-do-i-find-my-personal-clothing-style" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How do I find my personal clothing style?</h3>
 <p className="mb-6">To find your personal style, start by looking at the clothes you already wear most and feel best in. Note the patterns in color, cut, and formality. Then build a visual reference by saving outfits you admire, and look for common threads.</p>
-<p className="mb-6">Tools like <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> speed this up by learning your taste as you save and try on looks, then recommending outfits that match your patterns.</p>
+<p className="mb-6">Tools like <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> speed this up by learning your taste as you save and try on looks, then recommending outfits that match your patterns.</p>
 <h3 id="how-do-i-know-which-clothes-suit-me-best" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How do I know which clothes suit me best?</h3>
 <p className="mb-6">Clothes suit you best when they fit your proportions, work with your coloring, and reflect your taste. The most reliable test is seeing an item on your own body, not on a model.</p>
 <p className="mb-6">Virtual try-on tools let you see how a piece actually looks on you before buying, which removes most of the guesswork.</p>
@@ -211,9 +212,9 @@ export default function BlogPost() {
 <p className="mb-6">Before every purchase, check that a piece works with at least three things you already own, so everything combines into real outfits.</p>
 <h3 id="can-ai-help-me-discover-my-personal-style" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me discover my personal style?</h3>
 <p className="mb-6">Yes. AI fashion tools learn what you gravitate toward as you save and dismiss looks, identifying your style patterns often before you have consciously named them. They also let you try outfits on virtually to see what genuinely suits you.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this by learning your taste, analyzing your body during styling, and letting you import and try on inspiration from Pinterest, TikTok, and Instagram.</p>
+<p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this by learning your taste, analyzing your body during styling, and letting you import and try on inspiration from Pinterest, TikTok, and Instagram.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Ready to build a wardrobe that actually feels like you?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong> and discover your personal style.</p>
+<p className="mb-6"><em>Ready to build a wardrobe that actually feels like you?</em> 👉 <strong><a href={BLOG_DOWNLOAD_URL} className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong> and discover your personal style.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

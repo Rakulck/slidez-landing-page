@@ -4,6 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "How to Read a Clothing Size Chart Before Buying Online | Slidez",
@@ -188,7 +189,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3 text-sm font-medium">
                 <a href="#intro" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">
                   1. Introduction &amp; TL;DR
@@ -259,7 +260,7 @@ export default function BlogPost() {
                 <p className="text-[17px] text-black/80 m-0 leading-relaxed">
                   To use a clothing size chart correctly, measure your body accurately, match those numbers to the brand&apos;s specific chart rather than your usual letter size, and check the fit type. Sizes vary significantly between brands, so this process matters every time you shop somewhere new.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href={BLOG_DOWNLOAD_URL}
                     className="text-black font-semibold underline underline-offset-4 decoration-black/30 hover:decoration-black transition-all"
                   >
                     Slidez
@@ -270,7 +271,7 @@ export default function BlogPost() {
 
               <div className="text-center my-10">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
                 >
                   Download Slidez Free
@@ -660,7 +661,7 @@ export default function BlogPost() {
               <p className="mb-8">
                 For the part a chart cannot cover — how a correctly sized garment will actually look on you —{" "}
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   className="text-black font-bold underline underline-offset-4 decoration-black/30 hover:decoration-black transition-all"
                 >
                   Slidez
@@ -682,7 +683,7 @@ export default function BlogPost() {
                   Stop guessing from size charts alone. Try on garments virtually and verify the fit before placing your order.
                 </p>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href={BLOG_DOWNLOAD_URL}
                   className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
                 >
                   Download Slidez Free
@@ -757,7 +758,7 @@ export default function BlogPost() {
                   <p className="text-black/70 m-0">
                     Check the garment&apos;s fit type and fabric first. If it is a stretch fabric and you want a closer fit, size down. If it is rigid fabric or you prefer more ease, size up. Where possible, use virtual try-on to see how the size actually looks once selected.{" "}
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href={BLOG_DOWNLOAD_URL}
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       Slidez

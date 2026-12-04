@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import BlogProductLinks from "@/components/sections/BlogProductLinks";
+import { BLOG_DOWNLOAD_URL } from "@/lib/blog-links";
 
 export const metadata: Metadata = {
   title: "The Complete Guide to Creating a Smart Digital Wardrobe",
@@ -52,7 +53,7 @@ export default function BlogPost() {
           {/* Sidebar ToC */}
           <aside className="hidden lg:block w-72 shrink-0">
             <div className="sticky top-28 bg-[#fafafa] rounded-2xl p-7 border border-black/5 shadow-sm">
-              <h3 className="font-semibold text-black mb-5 text-lg">Table of Contents</h3>
+              <p className="font-semibold text-black mb-5 text-lg">Table of Contents</p>
               <nav className="flex flex-col gap-3.5 text-sm font-medium">
                 <a href="#what-is-a-smart-digital-wardrobe" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Is a Smart Digital Wardrobe?</a>
                 <a href="#why-more-people-are-switching-to-digital-wardrobes" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Why People Are Switching</a>
@@ -85,7 +86,7 @@ export default function BlogPost() {
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
               <p className="text-[17px] text-black/70 m-0 leading-relaxed">
-                Build a smart digital wardrobe by auditing what you own, categorizing it, digitizing it in an app, creating outfit collections, then using AI to generate ideas and track what you actually wear. Wardrobe apps like Acloset and Whering handle the digitizing; <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> handles the shopping side, letting you try pieces on virtually before they ever enter your closet.
+                Build a smart digital wardrobe by auditing what you own, categorizing it, digitizing it in an app, creating outfit collections, then using AI to generate ideas and track what you actually wear. Wardrobe apps like Acloset and Whering handle the digitizing; <strong><a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> handles the shopping side, letting you try pieces on virtually before they ever enter your closet.
               </p>
             </div>
 
@@ -204,7 +205,7 @@ export default function BlogPost() {
             <p className="mb-6"><strong>You shop from real gaps.</strong> A digital record turns vague wants into a specific list.</p>
             <p className="mb-6"><strong>You avoid duplicates.</strong> The app answers &quot;do I already own something like this?&quot; in seconds.</p>
             <p className="mb-6"><strong>You check coordination before buying.</strong> A piece that pairs with three things you own is a piece you will wear.</p>
-            <p className="mb-6"><strong>You can try before buying.</strong> This is where <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> works differently from wardrobe apps. Its Chrome extension lets you try on clothes from any online store while browsing, and you can import outfits from Pinterest, TikTok, and Instagram to test before purchasing.</p>
+            <p className="mb-6"><strong>You can try before buying.</strong> This is where <strong><a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> works differently from wardrobe apps. Its Chrome extension lets you try on clothes from any online store while browsing, and you can import outfits from Pinterest, TikTok, and Instagram to test before purchasing.</p>
             <p className="mb-6">Seeing a garment on your own body before checkout resolves the fit uncertainty that drives most returns. <a href="https://coresight.com/research/the-true-cost-of-apparel-returns/" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Coresight Research</a> found that 53% of all online clothing returns are driven by size and fit issues, making it the single largest friction point in fashion e-commerce.</p>
             <p className="mb-6"><em>For more, see our guide on <Link href="/blog/how-to-stop-buying-clothes-you-never-wear" className="text-black underline decoration-black/20 hover:decoration-black transition-all">how to stop buying clothes you never wear</Link>.</em></p>
 
@@ -251,9 +252,9 @@ export default function BlogPost() {
             <p className="mb-6">Creating a <strong>smart digital wardrobe</strong> takes a few hours of setup and pays that back within weeks. Everything you own becomes visible, outfits become plannable, and shopping stops being guesswork.</p>
             <p className="mb-6">The seven steps are straightforward: audit, categorize, digitize, build collections, add AI, plan ahead, and track what you wear. Start with your most-worn 30 items and grow from there.</p>
             <p className="mb-6">For the digitizing steps, dedicated wardrobe apps like Acloset, Whering, and Stylebook do that job well.</p>
-            <p className="mb-6">For the shopping side, <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> works before pieces reach your closet, letting you try clothes on virtually from any online store and generating outfit ideas with automatic body analysis.</p>
+            <p className="mb-6">For the shopping side, <strong><a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> works before pieces reach your closet, letting you try clothes on virtually from any online store and generating outfit ideas with automatic body analysis.</p>
             <p className="mb-6">Many people use one of each. The free Slidez version includes all core features.</p>
-            <p className="mb-6 font-semibold"><strong>Ready to start?</strong> 👉 <a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a>.</p>
+            <p className="mb-6 font-semibold"><strong>Ready to start?</strong> 👉 <a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -285,15 +286,15 @@ export default function BlogPost() {
 
             <h3 id="can-a-digital-wardrobe-help-me-shop-smarter" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can a digital wardrobe help me shop smarter?</h3>
             <p className="mb-6">Yes. It solves the memory problem that causes most bad purchases: not remembering what you already own while standing in a store or scrolling online.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> adds the try-before-you-buy layer, with a Chrome extension that works across any online store and social import from Pinterest, TikTok, and Instagram.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> adds the try-before-you-buy layer, with a Chrome extension that works across any online store and social import from Pinterest, TikTok, and Instagram.</p>
 
             <h3 id="what-is-the-best-digital-wardrobe-app" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What is the best digital wardrobe app?</h3>
             <p className="mb-6">It depends which job you need done. <strong>Acloset</strong>, <strong>Whering</strong>, and <strong>Stylebook</strong> are the strongest for digitizing and tracking clothes you already own, which is the core of a digital wardrobe.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest for the shopping side, letting you try on clothes from any store before buying and generating outfit ideas with automatic body analysis. Many people use one of each.</p>
+            <p className="mb-6"><strong><a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest for the shopping side, letting you try on clothes from any store before buying and generating outfit ideas with automatic body analysis. Many people use one of each.</p>
 
             <div className="bg-[#fafafa] p-6 rounded-2xl border border-black/5 my-10 text-center">
               <p className="text-[17px] text-black/80 m-0 leading-relaxed italic">
-                Want to fix the shopping half of your wardrobe? 👉 <a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all font-bold not-italic">Download Slidez free</a> and try clothes on before they reach your closet.
+                Want to fix the shopping half of your wardrobe? 👉 <a href={BLOG_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all font-bold not-italic">Download Slidez free</a> and try clothes on before they reach your closet.
               </p>
             </div>
 
