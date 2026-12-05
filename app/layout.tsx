@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Sacramento } from "next/font/google";
+import { Geist, Sacramento, Bodoni_Moda } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
@@ -16,6 +16,15 @@ const sacramento = Sacramento({
   variable: "--font-sacramento",
   weight: "400",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const bodoniModa = Bodoni_Moda({
+  variable: "--font-bodoni-moda",
+  weight: "variable",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -153,12 +162,6 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
-        <link
-          rel="preload"
-          as="image"
-          href="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&q=85&fit=crop&crop=top"
-          crossOrigin="anonymous"
-        />
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
         <script
           type="application/ld+json"
@@ -166,7 +169,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${sacramento.variable} antialiased`}
+        className={`${geistSans.variable} ${sacramento.variable} ${bodoniModa.variable} antialiased`}
         suppressHydrationWarning
       >
         <Script

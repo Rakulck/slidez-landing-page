@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import Navbar from "@/components/sections/Navbar";
+import Hero from "@/components/sections/Hero";
 
-const Hero            = dynamic(() => import("@/components/sections/Hero"));
-const Features        = dynamic(() => import("@/components/sections/Features"));
-const HowItWorks      = dynamic(() => import("@/components/sections/HowItWorks"));
-const ChromeExtension = dynamic(() => import("@/components/sections/ChromeExtension"));
-const FAQ             = dynamic(() => import("@/components/sections/FAQ"));
-const CTA             = dynamic(() => import("@/components/sections/CTA"));
-const Footer          = dynamic(() => import("@/components/sections/Footer"));
+const FAQ    = dynamic(() => import("@/components/sections/FAQ"));
+const CTA    = dynamic(() => import("@/components/sections/CTA"));
+const Footer = dynamic(() => import("@/components/sections/Footer"));
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.slidez.social/" },
@@ -17,26 +13,12 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="overflow-hidden bg-[#ffffff]">
-      <Navbar />
-
+    <main className="overflow-x-clip bg-[#ffffff]">
       <div className="relative z-10">
         <Hero />
       </div>
 
-      <div className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-hidden">
-        <Features />
-      </div>
-
-      <div className="relative z-30 -mt-0 rounded-t-[2.5rem] overflow-hidden">
-        <HowItWorks />
-      </div>
-
-      <div className="relative z-40 -mt-10 rounded-t-[2.5rem] overflow-hidden">
-        <ChromeExtension />
-      </div>
-
-      <div className="relative z-50 -mt-10 rounded-t-[2.5rem] overflow-hidden">
+      <div className="relative z-20 overflow-hidden">
         <FAQ />
       </div>
 
