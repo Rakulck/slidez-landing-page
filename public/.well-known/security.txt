@@ -1,0 +1,6 @@
+Contact: mailto:security@slidez.social
+Contact: mailto:info@slidez.social
+Expires: 2027-12-05T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.slidez.social/.well-known/security.txt
+Policy: https://www.slidez.social/privacy
