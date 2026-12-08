@@ -8,8 +8,20 @@ import {
   useCallback,
 } from "react";
 import Link from "next/link";
-import { trackDownloadClick, trackExtensionClick } from "@/lib/gtag";
+import { trackDownloadClick } from "@/lib/gtag";
 import { useAuth } from "@/hooks/useAuth";
+import ShareInspiration, {
+  ShareInspirationOverlay,
+  type ShareInspirationOverlayHandle,
+} from "./ShareInspiration";
+import HowWeStyle, {
+  HowWeStyleOverlay,
+  type HowWeStyleOverlayHandle,
+} from "./HowWeStyle";
+import AiStylist, {
+  AiStylistOverlay,
+  type AiStylistOverlayHandle,
+} from "./AiStylist";
 import "./hero-v4.css";
 
 type Gender = "w" | "m";
@@ -33,18 +45,19 @@ type LookAsset = {
   tags: GarmentTag[];
 };
 
-type FeatureStep = {
-  num: string;
-  eyebrow: string;
-  heading: string;
-  body: string;
-  ctaLabel: string;
-  href: string;
-  external?: boolean;
-  side: "sl" | "sr";
-};
-
 const H = 900;
+const HWS_ENTER = 450;
+const HWS_PLAY_START = 650;
+const HWS_PLAY_LEN = 1600;
+const HWS_HOLD_END = 2450;
+const HWS_EXIT_END = 2650;
+const AIS_ENTER = 2650;
+const AIS_PLAY_START = 2850;
+const AIS_HOLD_END = 3750;
+const AIS_EXIT_END = 3950;
+const SHARE_ENTER = 3950;
+const SHARE_PLAY_START = 4150;
+const SHARE_PLAY_LEN = 3100;
 const STAGE_WIDTH = 1440;
 const TAG_LINE_LENGTH = 60; // 80% shorter than ~300px
 const TAG_GAP = 10;
@@ -52,8 +65,6 @@ const WIPE_EASE = "cubic-bezier(.77,0,.175,1)";
 const WIPE_DURATION = 700;
 const CTA_TEXT = "Download app";
 const DOWNLOAD_URL = "https://linkly.link/2FWYm";
-const CHROME_EXTENSION_URL =
-  "https://chromewebstore.google.com/detail/kdcmgmfnnheiegkakcbkdolehlgdlaak?utm_source=item-share-cb";
 
 const LOOK_ORDER: { key: LookKey; label: string }[] = [
   { key: "errands", label: "Errands" },
@@ -244,46 +255,6 @@ const LOOKS: Record<Gender, LookAsset[]> = {
   ],
 };
 
-const FEATURES: FeatureStep[] = [
-  {
-    num: "01",
-    eyebrow: "Feature 01 / Personal AI Stylist",
-    heading: "Styled for your colors and proportions",
-    body: "Slidez reads your skin undertone, seasonal color palette, and body proportions to recommend silhouettes, cuts, and shades built specifically for you.",
-    ctaLabel: "Explore AI Stylist",
-    href: "/ai-stylist",
-    side: "sl",
-  },
-  {
-    num: "02",
-    eyebrow: "Feature 02 / Inspo Sharing",
-    heading: "Share any inspo, get the pieces",
-    body: "Spot an outfit on Instagram, Pinterest, or TikTok? Share it straight into Slidez to break down the look, match every piece from real stores, and try it on yourself.",
-    ctaLabel: "Try from anywhere",
-    href: "/try-on-from-anywhere",
-    side: "sr",
-  },
-  {
-    num: "03",
-    eyebrow: "Feature 03 / Prompt to Outfit",
-    heading: "Enter any prompt, get the style you want",
-    body: "Type the occasion, mood, or weather in plain words—like \"relaxed coffee date\" or \"sharp office layers\"—and see a complete head-to-toe look styled on you in seconds.",
-    ctaLabel: "Generate outfits",
-    href: "/ai-outfit-generator",
-    side: "sl",
-  },
-  {
-    num: "04",
-    eyebrow: "Feature 04 / Chrome Extension",
-    heading: "One click on any online store",
-    body: "Browse Zara, H&M, ASOS, or any store on the web and click the Slidez Chrome extension to preview how clothes look on your body before you buy.",
-    ctaLabel: "Add to Chrome",
-    href: CHROME_EXTENSION_URL,
-    external: true,
-    side: "sr",
-  },
-];
-
 type TransitionState = {
   id: number;
   fromGender: Gender;
@@ -293,8 +264,7 @@ type TransitionState = {
 } | null;
 
 type SceneState = {
-  step: number; // 0 = hero, 1..4 = features
-  prevFi: number; // previous active feature index (0..3) or -1
+  step: number; // 0 = hero, 1 = how we style, 2 = ai stylist, 3 = share inspiration
   dir: ScrollDir;
 };
 
@@ -331,7 +301,6 @@ export default function Hero() {
   const [transition, setTransition] = useState<TransitionState>(null);
   const [scene, setScene] = useState<SceneState>({
     step: 0,
-    prevFi: -1,
     dir: "d",
   });
 
@@ -343,6 +312,11 @@ export default function Hero() {
   const nbRef = useRef<HTMLAnchorElement>(null);
   const actBtnRef = useRef<HTMLAnchorElement>(null);
   const secRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const hwsOverlayRef = useRef<HowWeStyleOverlayHandle>(null);
+  const shareOverlayRef = useRef<ShareInspirationOverlayHandle>(null);
+  const aisOverlayRef = useRef<AiStylistOverlayHandle>(null);
+  const isDefaultLookRef = useRef(true);
   const scanRef = useRef<HTMLDivElement>(null);
   const curRef = useRef<HTMLDivElement>(null);
   const imgRefs = useRef<Record<string, HTMLImageElement | null>>({});
@@ -479,6 +453,10 @@ export default function Hero() {
       }
     });
   }, []);
+
+  useEffect(() => {
+    isDefaultLookRef.current = gender === "w" && activeLook === "office";
+  }, [gender, activeLook]);
 
   useEffect(() => {
     return () => {
@@ -658,18 +636,81 @@ export default function Hero() {
     const tick = () => {
       if (!isMobileViewport()) {
         const s = Math.max(0, -pg.getBoundingClientRect().top);
-        const st = Math.min(4, Math.max(0, Math.round(s / H)));
+        let st = 0;
+        if (s >= SHARE_ENTER) st = 3;
+        else if (s >= AIS_ENTER) st = 2;
+        else if (s >= HWS_ENTER) st = 1;
 
         if (st !== stepRef.current) {
           const prevStep = stepRef.current;
-          const prevFi = prevStep > 0 ? prevStep - 1 : -1;
           const nextDir: ScrollDir =
             prevStep === -1 ? "d" : st > prevStep ? "d" : "u";
 
           dirRef.current = nextDir;
           stepRef.current = st;
 
-          setScene({ step: st, prevFi, dir: nextDir });
+          setScene({ step: st, dir: nextDir });
+        }
+
+        const stageEl = stageRef.current;
+        let nextStageOpacity = "";
+
+        // Drive embedded How We Style overlay (step 1) in sync with Hero's centered .stage
+        const hwsApi = hwsOverlayRef.current;
+        if (hwsApi && stageEl) {
+          const needFallback = !isDefaultLookRef.current;
+          if (s < HWS_ENTER || s >= HWS_EXIT_END) {
+            hwsApi.render(s < HWS_ENTER ? 0 : 1, 0, false, false);
+          } else if (s < HWS_PLAY_START) {
+            const inT = (s - HWS_ENTER) / (HWS_PLAY_START - HWS_ENTER);
+            hwsApi.render(0, inT, inT > 0.5, needFallback);
+            if (needFallback) nextStageOpacity = String(1 - inT);
+          } else if (s <= HWS_HOLD_END) {
+            const p = Math.min(1, (s - HWS_PLAY_START) / HWS_PLAY_LEN);
+            hwsApi.render(p, 1, true, needFallback);
+            if (needFallback) nextStageOpacity = "0";
+          } else {
+            const exitT = (s - HWS_HOLD_END) / (HWS_EXIT_END - HWS_HOLD_END);
+            hwsApi.render(1, 1 - exitT, false, needFallback);
+            if (needFallback) nextStageOpacity = String(exitT);
+          }
+        }
+
+        // Drive embedded AI Stylist overlay (step 2) in sync with Hero's centered .stage
+        const aisApi = aisOverlayRef.current;
+        if (aisApi) {
+          if (s < AIS_ENTER || s >= AIS_EXIT_END) {
+            aisApi.render(0, false);
+          } else if (s < AIS_PLAY_START) {
+            const inT = (s - AIS_ENTER) / (AIS_PLAY_START - AIS_ENTER);
+            aisApi.render(inT, inT > 0.5);
+          } else if (s <= AIS_HOLD_END) {
+            aisApi.render(1, true);
+          } else {
+            const exitT = (s - AIS_HOLD_END) / (AIS_EXIT_END - AIS_HOLD_END);
+            aisApi.render(1 - exitT, false);
+          }
+        }
+
+        // Drive embedded Share Inspiration overlay (step 3 — holds cleanly into FAQ unpin)
+        const shareApi = shareOverlayRef.current;
+        if (shareApi && stageEl) {
+          const needFallback = !isDefaultLookRef.current;
+          if (s < SHARE_ENTER) {
+            shareApi.render(0, 0, false, false);
+          } else if (s < SHARE_PLAY_START) {
+            const inT = (s - SHARE_ENTER) / (SHARE_PLAY_START - SHARE_ENTER);
+            shareApi.render(0, inT, inT > 0.5, needFallback);
+            if (needFallback) nextStageOpacity = String(1 - inT);
+          } else {
+            const p = Math.min(1, (s - SHARE_PLAY_START) / SHARE_PLAY_LEN);
+            shareApi.render(p, 1, true, needFallback);
+            if (needFallback) nextStageOpacity = "0";
+          }
+        }
+
+        if (stageEl) {
+          stageEl.style.opacity = nextStageOpacity;
         }
 
         if (!dockedRef.current && s > H * 0.5) {
@@ -751,11 +792,6 @@ export default function Hero() {
     "Account";
 
   const currentGenderLooks = LOOKS[gender];
-  const currentLookAsset =
-    currentGenderLooks.find((item) => item.key === activeLook) ??
-    currentGenderLooks[0];
-
-  const activeFeatureIdx = scene.step > 0 ? scene.step - 1 : -1;
   const isHeroAway = scene.step > 0;
 
   return (
@@ -766,18 +802,29 @@ export default function Hero() {
         aria-hidden="true"
         style={{
           position: "absolute",
-          top: H,
+          top: HWS_PLAY_START,
           left: 0,
           height: 1,
           width: 1,
         }}
       />
       <div
-        id="extension"
+        id="ai-stylist"
         aria-hidden="true"
         style={{
           position: "absolute",
-          top: H * 4,
+          top: AIS_PLAY_START,
+          left: 0,
+          height: 1,
+          width: 1,
+        }}
+      />
+      <div
+        id="share-inspiration"
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          top: SHARE_PLAY_START,
           left: 0,
           height: 1,
           width: 1,
@@ -862,6 +909,7 @@ export default function Hero() {
 
             {/* Strictly Centered Character Stage — never moves or swaps during scroll */}
             <div
+              ref={stageRef}
               className={`stage${isHeroAway ? " feat" : ""}`}
               role="button"
               tabIndex={isHeroAway ? -1 : 0}
@@ -1061,79 +1109,28 @@ export default function Hero() {
             </div>
           </section>
 
-          {/* 4 Scroll-Pinned Feature Scenes — bouncy pop-in from behind the character */}
-          {FEATURES.map((feat, idx) => {
-            const isIn = idx === activeFeatureIdx;
-            const isOut = idx === scene.prevFi && idx !== activeFeatureIdx;
+          {/* Immersive Feature 01: How we style scrollytelling overlay */}
+          <HowWeStyleOverlay ref={hwsOverlayRef} />
 
-            return (
-              <section
-                key={feat.num}
-                className={`ft${isIn ? " in" : ""}${isOut ? " out" : ""}`}
-                aria-label={feat.eyebrow}
-                aria-hidden={!isIn}
-              >
-                <div className={`side ${feat.side}`}>
-                  <span className="fi">{feat.eyebrow}</span>
-                  <h2>{feat.heading}</h2>
-                  <p>{feat.body}</p>
-                  {feat.external ? (
-                    <a
-                      className="fl"
-                      href={feat.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      tabIndex={isIn ? 0 : -1}
-                      onClick={trackExtensionClick}
-                    >
-                      {feat.ctaLabel}
-                    </a>
-                  ) : (
-                    <Link
-                      className="fl"
-                      href={feat.href}
-                      tabIndex={isIn ? 0 : -1}
-                    >
-                      {feat.ctaLabel}
-                    </Link>
-                  )}
-                </div>
-              </section>
-            );
-          })}
+          {/* Immersive Feature 02: AI Stylist occasion prompt overlay */}
+          <AiStylistOverlay ref={aisOverlayRef} />
+
+          {/* Immersive Feature 03: Share Inspiration scrollytelling overlay */}
+          <ShareInspirationOverlay ref={shareOverlayRef} />
         </div>
       </div>
 
-      {/* Mobile Stacked Feature Cards (<= 900px) */}
+      {/* Mobile Stacked Feature Sections (<= 900px) */}
       <div className="pg-mobile-features">
-        {FEATURES.map((feat) => (
-          <article key={`mobile-${feat.num}`} className="pg-mobile-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={currentLookAsset.src}
-              alt={currentLookAsset.alt}
-              loading="lazy"
-            />
-            <span className="fi">{feat.eyebrow}</span>
-            <h2>{feat.heading}</h2>
-            <p>{feat.body}</p>
-            {feat.external ? (
-              <a
-                className="fl"
-                href={feat.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={trackExtensionClick}
-              >
-                {feat.ctaLabel}
-              </a>
-            ) : (
-              <Link className="fl" href={feat.href}>
-                {feat.ctaLabel}
-              </Link>
-            )}
-          </article>
-        ))}
+        <div className="pg-mobile-hws">
+          <HowWeStyle />
+        </div>
+        <div className="pg-mobile-ais">
+          <AiStylist />
+        </div>
+        <div className="pg-mobile-share">
+          <ShareInspiration />
+        </div>
       </div>
     </div>
   );

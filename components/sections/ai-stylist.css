@@ -1,0 +1,840 @@
+/* AI Stylist: section styles
+   Standalone desktop uses the 1586×992 reference artboard scaled via container queries (--u).
+   Embedded desktop overlay (.ais-overlay) maps directly onto Hero's 1440×900 sticky frame. */
+
+.ais,
+.ais-overlay {
+  --ais-sans: var(--font-geist-sans), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ais *,
+.ais *::before,
+.ais *::after,
+.ais-overlay *,
+.ais-overlay *::before,
+.ais-overlay *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- standalone desktop (1586×992 artboard) ---------- */
+.ais {
+  background: #ffffff;
+  padding: 0 24px;
+  color: #000000;
+  font-family: var(--ais-sans);
+}
+
+.ais-stage {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1586 / 992;
+  container-type: inline-size;
+}
+
+.ais-in {
+  position: absolute;
+  inset: 0;
+  --u: calc(100cqw / 1586);
+  font-family: var(--ais-sans);
+  color: #000000;
+}
+
+.ais-in > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* header: identical to How we style */
+.ais-head {
+  left: 0;
+  right: 0;
+  top: calc(var(--u) * 47);
+  text-align: center;
+}
+
+.ais-eyebrow {
+  margin: 0;
+  font: 400 calc(var(--u) * 18) / 1 var(--ais-sans);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  color: #515151;
+}
+
+.ais-h {
+  margin: calc(var(--u) * 19) 0 0;
+  font: 700 calc(var(--u) * 62) / 1.06 var(--ais-sans);
+  letter-spacing: -0.035em;
+  color: #000000;
+}
+
+.ais-desc {
+  margin: calc(var(--u) * 13) auto 0;
+  font: 400 calc(var(--u) * 24) / calc(var(--u) * 39) var(--ais-sans);
+  letter-spacing: -0.005em;
+  color: #555555;
+}
+
+/* character and prompt sit directly on the stage */
+.ais-figure > * {
+  position: absolute;
+  margin: 0;
+}
+
+.ais-model {
+  left: calc(var(--u) * 585);
+  top: calc(var(--u) * 250);
+  width: calc(var(--u) * 420);
+  height: calc(var(--u) * 655);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* prompt across her lower half */
+.ais-prompt {
+  left: calc(var(--u) * 555);
+  top: calc(var(--u) * 704);
+  width: calc(var(--u) * 480);
+  height: calc(var(--u) * 64);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 20);
+  border-radius: calc(var(--u) * 32);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 calc(var(--u) * 10) calc(var(--u) * 28) rgba(0, 0, 0, 0.08);
+  z-index: 3;
+}
+
+.ais-prompt:focus-within {
+  box-shadow:
+    0 0 0 1.5px #000000,
+    0 calc(var(--u) * 10) calc(var(--u) * 28) rgba(0, 0, 0, 0.08);
+}
+
+.ais-spark {
+  flex: none;
+  width: calc(var(--u) * 22);
+  height: calc(var(--u) * 22);
+}
+
+.ais-prompt label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ais-prompt input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 400 calc(var(--u) * 19) / 1.3 var(--ais-sans);
+  color: #000000;
+}
+
+.ais-go {
+  flex: none;
+  width: calc(var(--u) * 48);
+  height: calc(var(--u) * 48);
+  border: 0;
+  border-radius: 50%;
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ais-go svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+.ais-go:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}
+
+/* occasions: styled like the notes, on her right */
+.ais-occ {
+  left: calc(var(--u) * 1160);
+  top: calc(var(--u) * 617);
+  width: calc(var(--u) * 300);
+}
+
+.ais-occ-label {
+  margin: 0 0 calc(var(--u) * 14);
+  font: 400 calc(var(--u) * 17) / 1.3 var(--ais-sans);
+  color: #767676;
+}
+
+.ais-opts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 8);
+}
+
+.ais-opt {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: calc(var(--u) * 6) 0 calc(var(--u) * 10);
+  font: 700 calc(var(--u) * 28) / 1.2 var(--ais-sans);
+  letter-spacing: -0.02em;
+  color: #8a8a8a;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.ais-opt:hover {
+  color: #444444;
+}
+
+.ais-opt[aria-pressed="true"] {
+  color: #000000;
+}
+
+.ais-opt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--u) * 4);
+  height: 1.5px;
+  background: #000000;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ais-opt[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+.ais-opt:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
+
+/* hover preview: small figure wipes in beside the options on one vertical line */
+.ais-peek {
+  position: absolute;
+  left: calc(var(--u) * 240);
+  top: 50%;
+  width: calc(var(--u) * 54);
+  height: calc(var(--u) * 120);
+  margin-top: calc(var(--u) * -62);
+  object-fit: contain;
+  object-position: bottom;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ais-opt:hover .ais-peek,
+.ais-opt:focus-visible .ais-peek {
+  clip-path: inset(0);
+}
+
+.ais-pause {
+  margin-top: calc(var(--u) * 22);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  border: 0;
+  background: none;
+  padding: calc(var(--u) * 6) 0;
+  font: 500 calc(var(--u) * 15) / 1 var(--ais-sans);
+  color: #767676;
+  cursor: pointer;
+}
+
+.ais-pause:hover {
+  color: #000000;
+}
+
+.ais-pause svg {
+  width: calc(var(--u) * 14);
+  height: calc(var(--u) * 14);
+}
+
+.ais-pause:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
+
+/* note on her left: positioned cleanly above left brand tags */
+.ais-note {
+  left: calc(var(--u) * 182);
+  top: calc(var(--u) * 334);
+  width: calc(var(--u) * 326);
+}
+
+.ais-note h3 {
+  margin: 0;
+  font: 700 calc(var(--u) * 28) / 1.2 var(--ais-sans);
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.ais-note p {
+  margin: 0;
+  font: 400 calc(var(--u) * 20) / calc(var(--u) * 32) var(--ais-sans);
+  color: #555555;
+}
+
+/* connectors: identical stroke and dot style */
+.ais-guides {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* compact Hero-style garment brand tags with smaller arrows */
+.ais-tags {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ais-tdot {
+  position: absolute;
+  width: calc(var(--u) * 5);
+  height: calc(var(--u) * 5);
+  border-radius: 50%;
+  background: #0a0a0a;
+  transform: translate(-50%, -50%);
+}
+
+.ais-tline {
+  position: absolute;
+  height: 1px;
+  background: #0a0a0a;
+}
+
+.ais-tarrow {
+  position: absolute;
+  width: calc(var(--u) * 5);
+  height: calc(var(--u) * 5);
+  border-top: 1.15px solid #0a0a0a;
+  border-right: 1.15px solid #0a0a0a;
+  transform-origin: center;
+}
+
+.ais-tarrow.L {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ais-tarrow.R {
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.ais-tag {
+  position: absolute;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 9);
+}
+
+.ais-tag.L {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.ais-tag.R {
+  flex-direction: row;
+  text-align: left;
+}
+
+.ais-tlogo {
+  flex: none;
+  width: calc(var(--u) * 32);
+  height: calc(var(--u) * 32);
+  border-radius: 50%;
+  border: 1px solid rgba(10, 10, 10, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: calc(var(--u) * 5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.ais-tlogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ais-ttext {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+}
+
+.ais-ttext b {
+  font-family: var(--ais-sans);
+  font-weight: 500;
+  font-size: calc(var(--u) * 14);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #0a0a0a;
+  white-space: nowrap;
+}
+
+.ais-ttext i {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: calc(var(--u) * 11.5);
+  line-height: 1.2;
+  font-style: normal;
+  color: #9a9892;
+  white-space: nowrap;
+}
+
+.ais-guides line {
+  fill: none;
+  stroke: #8e8e8e;
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ais-guides circle {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.45));
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* link: identical to How we style */
+.ais-cta {
+  left: 50%;
+  top: calc(var(--u) * 925);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  padding-bottom: calc(var(--u) * 2);
+  border-bottom: 1.5px solid #000000;
+  font: 500 calc(var(--u) * 21) / 1.3 var(--ais-sans);
+  color: #000000;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ais-cta:hover {
+  color: #000000;
+}
+
+.ais-cta svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ais-cta svg {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ais-cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.ais-cta:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 6px;
+}
+
+.ais-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- phones: same content stacked, prompt stays on the character ---------- */
+@media (max-width: 960px) {
+  .ais {
+    padding: 72px 20px;
+  }
+
+  .ais-stage {
+    aspect-ratio: auto;
+    container-type: normal;
+  }
+
+  .ais-in {
+    position: static;
+    --u: 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ais-in > * {
+    position: static;
+  }
+
+  .ais-head {
+    order: 0;
+  }
+
+  .ais-eyebrow {
+    font-size: 13px;
+  }
+
+  .ais-h {
+    margin-top: 16px;
+    font-size: 36px;
+  }
+
+  .ais-desc {
+    margin-top: 12px;
+    font-size: 17px;
+    line-height: 27px;
+    max-width: 34ch;
+  }
+
+  .ais-desc br {
+    display: none;
+  }
+
+  .ais-figure {
+    order: 1;
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ais-model {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 240px;
+    height: 374px;
+  }
+
+  .ais-prompt {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    max-width: 360px;
+    height: 58px;
+    margin-top: -92px;
+    text-align: left;
+  }
+
+  .ais-prompt input {
+    font-size: 16px;
+  }
+
+  .ais-guides,
+  .ais-tags {
+    display: none;
+  }
+
+  .ais-occ {
+    order: 2;
+    margin-top: 40px;
+    width: auto;
+  }
+
+  .ais-opts {
+    align-items: center;
+  }
+
+  .ais-opt {
+    font-size: 22px;
+  }
+
+  .ais-peek {
+    display: none;
+  }
+
+  .ais-note {
+    order: 3;
+    margin-top: 32px;
+    width: auto;
+  }
+
+  .ais-note h3 {
+    font-size: 22px;
+  }
+
+  .ais-note p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .ais-cta {
+    order: 4;
+    transform: none;
+    margin-top: 40px;
+    font-size: 16px;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .ais-cta svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (min-width: 961px) {
+  .ais-figure {
+    display: contents;
+  }
+}
+
+/* ============================================================================
+   Embedded desktop overlay inside Hero's 1440×900 sticky frame (> 900px)
+   Shares Hero's centered .stage character (x: 615..806, y: 228..785) and
+   matches Feature 01 ("How we style") header & CTA geometry 1:1.
+   ============================================================================ */
+.ais-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  opacity: 0;
+  pointer-events: none;
+  font-family: var(--ais-sans);
+  color: #000000;
+}
+
+.ais-overlay > * {
+  position: absolute;
+  margin: 0;
+}
+
+.ais-overlay .ais-head {
+  left: 0;
+  right: 0;
+  top: 84px;
+  text-align: center;
+}
+
+.ais-overlay .ais-eyebrow {
+  font: 400 12px / 1 var(--ais-sans);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  color: #515151;
+}
+
+.ais-overlay .ais-h {
+  margin-top: 10px;
+  font: 700 42px / 1.06 var(--ais-sans);
+  letter-spacing: -0.035em;
+  color: #000000;
+}
+
+.ais-overlay .ais-desc {
+  margin: 8px auto 0;
+  font: 400 16px / 24px var(--ais-sans);
+  letter-spacing: -0.005em;
+  color: #555555;
+}
+
+/* Prompt bar across her knees (center x=720, center y=646) */
+.ais-overlay .ais-prompt {
+  left: 510px;
+  top: 618px;
+  width: 420px;
+  height: 56px;
+  gap: 9px;
+  padding: 0 7px 0 18px;
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 9px 24px rgba(0, 0, 0, 0.08);
+}
+
+.ais-overlay .ais-prompt:focus-within {
+  box-shadow:
+    0 0 0 1.5px #000000,
+    0 9px 24px rgba(0, 0, 0, 0.08);
+}
+
+.ais-overlay .ais-spark {
+  width: 20px;
+  height: 20px;
+}
+
+.ais-overlay .ais-prompt input {
+  font: 400 16.5px / 1.3 var(--ais-sans);
+}
+
+.ais-overlay .ais-go {
+  width: 42px;
+  height: 42px;
+}
+
+.ais-overlay .ais-go svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Occasions on her right (middle option aligns vertically with prompt center y=646) */
+.ais-overlay .ais-occ {
+  left: 1044px;
+  top: 542px;
+  width: 280px;
+}
+
+.ais-overlay .ais-occ-label {
+  margin: 0 0 12px;
+  font: 400 15px / 1.3 var(--ais-sans);
+}
+
+.ais-overlay .ais-opts {
+  gap: 7px;
+}
+
+.ais-overlay .ais-opt {
+  padding: 5px 0 9px;
+  font: 700 24px / 1.2 var(--ais-sans);
+  letter-spacing: -0.02em;
+}
+
+.ais-overlay .ais-opt::after {
+  bottom: 3px;
+}
+
+.ais-overlay .ais-peek {
+  left: 216px;
+  width: 48px;
+  height: 106px;
+  margin-top: -55px;
+}
+
+.ais-overlay .ais-pause {
+  margin-top: 18px;
+  gap: 7px;
+  padding: 5px 0;
+  font: 500 14px / 1 var(--ais-sans);
+}
+
+.ais-overlay .ais-pause svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Left note (positioned cleanly above left brand tags) */
+.ais-overlay .ais-note {
+  left: 164px;
+  top: 294px;
+  width: 286px;
+}
+
+.ais-overlay .ais-note h3 {
+  font: 700 24px / 1.2 var(--ais-sans);
+  letter-spacing: -0.02em;
+}
+
+.ais-overlay .ais-note p {
+  margin-top: 2px;
+  font: 400 17px / 27px var(--ais-sans);
+}
+
+/* SVG guides in 1440×900 coordinate space */
+.ais-overlay .ais-guides {
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+}
+
+/* Compact brand tags in 1440×900 coordinate space (smaller arrows & tighter badges than Hero) */
+.ais-overlay .ais-tags {
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+}
+
+.ais-overlay .ais-tdot {
+  width: 4.5px;
+  height: 4.5px;
+}
+
+.ais-overlay .ais-tarrow {
+  width: 4.5px;
+  height: 4.5px;
+}
+
+.ais-overlay .ais-tag {
+  gap: 8px;
+}
+
+.ais-overlay .ais-tlogo {
+  width: 30px;
+  height: 30px;
+  padding: 4.5px;
+}
+
+.ais-overlay .ais-ttext {
+  gap: 1.5px;
+}
+
+.ais-overlay .ais-ttext b {
+  font-size: 12.5px;
+}
+
+.ais-overlay .ais-ttext i {
+  font-size: 10.5px;
+}
+
+/* CTA centered below boots (identical to Feature 01) */
+.ais-overlay .ais-cta {
+  left: 50%;
+  top: 826px;
+  transform: translateX(-50%);
+  gap: 8px;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid #000000;
+  font: 500 18px / 1.3 var(--ais-sans);
+}
+
+.ais-overlay .ais-cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 900px) {
+  .ais-overlay {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ais *,
+  .ais-overlay * {
+    transition: none !important;
+  }
+}

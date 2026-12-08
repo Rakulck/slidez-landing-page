@@ -1,0 +1,595 @@
+/* How we style — section styles
+   Standalone desktop uses the 1586×992 reference artboard scaled via container queries (--u).
+   Embedded desktop overlay (.hws-overlay) maps directly onto Hero's 1440×900 sticky frame. */
+
+.hws,
+.hws-overlay {
+  --hws-sans: var(--font-geist-sans), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hws *,
+.hws *::before,
+.hws *::after,
+.hws-overlay *,
+.hws-overlay *::before,
+.hws-overlay *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- standalone desktop (1586×992 artboard) ---------- */
+.hws {
+  background: #ffffff;
+  padding: 0 24px;
+  color: #000000;
+  font-family: var(--hws-sans);
+}
+
+.hws-stage {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1586 / 992;
+  container-type: inline-size;
+}
+
+.hws-in {
+  position: absolute;
+  inset: 0;
+  --u: calc(100cqw / 1586);
+  font-family: var(--hws-sans);
+  color: #000000;
+}
+
+.hws-in > * {
+  position: absolute;
+  margin: 0;
+}
+
+.hws-head {
+  left: 0;
+  right: 0;
+  top: calc(var(--u) * 47);
+  text-align: center;
+}
+
+.hws-eyebrow {
+  margin: 0;
+  font: 400 calc(var(--u) * 18) / 1 var(--hws-sans);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  color: #515151;
+}
+
+.hws-h {
+  margin: calc(var(--u) * 19) 0 0;
+  font: 700 calc(var(--u) * 62) / 1.06 var(--hws-sans);
+  letter-spacing: -0.035em;
+  color: #000000;
+}
+
+.hws-desc {
+  margin: calc(var(--u) * 13) auto 0;
+  font: 400 calc(var(--u) * 24) / calc(var(--u) * 39) var(--hws-sans);
+  letter-spacing: -0.005em;
+  color: #555555;
+}
+
+.hws-model {
+  left: calc(var(--u) * 585);
+  top: calc(var(--u) * 250);
+  width: calc(var(--u) * 420);
+  height: calc(var(--u) * 655);
+  user-select: none;
+  pointer-events: none;
+}
+
+.hws-coat {
+  left: calc(var(--u) * 1028);
+  top: calc(var(--u) * 318);
+  width: calc(var(--u) * 166);
+  height: calc(var(--u) * 304);
+}
+
+.hws-knit {
+  left: calc(var(--u) * 1128);
+  top: calc(var(--u) * 388);
+  width: calc(var(--u) * 172);
+  height: calc(var(--u) * 214);
+}
+
+.hws-flats {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hws-flats img {
+  position: absolute;
+  user-select: none;
+}
+
+.hws-sw {
+  left: calc(var(--u) * 282);
+  top: calc(var(--u) * 379);
+  display: flex;
+  gap: calc(var(--u) * 10);
+}
+
+.hws-sw i {
+  display: block;
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 36);
+  border-radius: 50%;
+  box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 5) rgba(0, 0, 0, 0.18);
+}
+
+.hws-note h3 {
+  margin: 0;
+  font: 700 calc(var(--u) * 28) / 1.2 var(--hws-sans);
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.hws-note p {
+  margin: 0;
+  font: 400 calc(var(--u) * 20) / calc(var(--u) * 32) var(--hws-sans);
+  color: #555555;
+}
+
+.hws-n1 {
+  left: calc(var(--u) * 282);
+  top: calc(var(--u) * 429);
+}
+
+.hws-n2 {
+  left: calc(var(--u) * 246);
+  top: calc(var(--u) * 684);
+  width: calc(var(--u) * 300);
+}
+
+.hws-n3 {
+  left: calc(var(--u) * 1034);
+  top: calc(var(--u) * 638);
+  width: calc(var(--u) * 290);
+}
+
+.hws-guides {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hws-guides line,
+.hws-guides path {
+  fill: none;
+  stroke: #8e8e8e;
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hws-guides path {
+  stroke: #b5b5b5;
+}
+
+.hws-guides circle {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.45));
+}
+
+.hws-cta {
+  left: 50%;
+  top: calc(var(--u) * 925);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  padding-bottom: calc(var(--u) * 2);
+  border-bottom: 1.5px solid #000000;
+  font: 500 calc(var(--u) * 21) / 1.3 var(--hws-sans);
+  color: #000000;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hws-cta:hover {
+  color: #000000;
+}
+
+.hws-cta svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hws-cta svg {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hws-cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.hws-cta:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 6px;
+}
+
+/* Scroll reveal: section pins while the three parts reveal (only with JS and motion allowed) */
+.hws-scrolly .hws-scroll {
+  height: 260vh;
+}
+
+.hws-scrolly .hws-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hws-scrolly .hws-stage {
+  width: min(1440px, 100%, calc((100vh - 40px) * 1586 / 992));
+}
+
+.hws-scrolly .hws-sw i,
+.hws-scrolly .hws-note > *,
+.hws-scrolly .hws-coat,
+.hws-scrolly .hws-knit,
+.hws-scrolly .hws-dot {
+  will-change: opacity, transform;
+}
+
+/* ---------- phones: same content stacked in reading order, no pinning ---------- */
+@media (max-width: 960px) {
+  .hws-scrolly .hws-scroll {
+    height: auto;
+  }
+
+  .hws-scrolly .hws-pin {
+    position: static;
+    height: auto;
+    display: block;
+  }
+
+  .hws-scrolly .hws-stage {
+    width: auto;
+  }
+
+  .hws {
+    padding: 72px 20px;
+  }
+
+  .hws-stage {
+    aspect-ratio: auto;
+    container-type: normal;
+  }
+
+  .hws-in {
+    position: static;
+    --u: 0.6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hws-in > * {
+    position: static;
+  }
+
+  .hws-head {
+    order: 0;
+  }
+
+  .hws-eyebrow {
+    font-size: 13px;
+  }
+
+  .hws-h {
+    margin-top: 16px;
+    font-size: 36px;
+  }
+
+  .hws-desc {
+    margin-top: 12px;
+    font-size: 17px;
+    line-height: 27px;
+    max-width: 34ch;
+  }
+
+  .hws-desc br {
+    display: none;
+  }
+
+  .hws-model {
+    order: 1;
+    width: 240px;
+    height: 374px;
+    margin-top: 32px;
+  }
+
+  .hws-sw {
+    order: 2;
+    margin-top: 40px;
+    gap: 10px;
+  }
+
+  .hws-sw i {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hws-n1 {
+    order: 3;
+    margin-top: 14px;
+  }
+
+  .hws-n2 {
+    order: 4;
+    margin-top: 32px;
+    width: auto;
+  }
+
+  .hws-flats {
+    order: 5;
+    position: relative;
+    width: 262px;
+    height: 270px;
+    margin-top: 40px;
+  }
+
+  .hws-coat {
+    left: 0;
+    top: 0;
+    width: 150px;
+    height: 275px;
+  }
+
+  .hws-knit {
+    left: 91px;
+    top: 63px;
+    width: 156px;
+    height: 194px;
+  }
+
+  .hws-n3 {
+    order: 6;
+    margin-top: 16px;
+    width: auto;
+  }
+
+  .hws-note h3 {
+    font-size: 22px;
+  }
+
+  .hws-note p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .hws-cta {
+    order: 7;
+    transform: none;
+    margin-top: 40px;
+    font-size: 16px;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .hws-cta svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hws-guides {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   Embedded desktop overlay inside Hero's 1440×900 sticky frame (> 900px)
+   Shares Hero's centered .stage character (x: 615..806, y: 228..785) and
+   clears Hero's floating pill navbar (top: 14px, height: 60px -> bottom: 74px).
+   ============================================================================ */
+.hws-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  opacity: 0;
+  pointer-events: none;
+  font-family: var(--hws-sans);
+  color: #000000;
+}
+
+.hws-overlay > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* Fallback character aligned 1:1 with Hero's .stage (used only when user switched Hero look) */
+.hws-overlay .hws-ov-model {
+  left: 510px;
+  top: 174px;
+  width: 420px;
+  height: 650px;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Header positioned cleanly between floating pill nav (y=74) and character head (y=228) */
+.hws-overlay .hws-head {
+  left: 0;
+  right: 0;
+  top: 84px;
+  text-align: center;
+}
+
+.hws-overlay .hws-eyebrow {
+  font: 400 12px / 1 var(--hws-sans);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  color: #515151;
+}
+
+.hws-overlay .hws-h {
+  margin-top: 10px;
+  font: 700 42px / 1.06 var(--hws-sans);
+  letter-spacing: -0.035em;
+  color: #000000;
+}
+
+.hws-overlay .hws-desc {
+  margin: 8px auto 0;
+  font: 400 16px / 24px var(--hws-sans);
+  letter-spacing: -0.005em;
+  color: #555555;
+}
+
+/* Color swatches */
+.hws-overlay .hws-sw {
+  left: 256px;
+  top: 334px;
+  display: flex;
+  gap: 9px;
+}
+
+.hws-overlay .hws-sw i {
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+  will-change: opacity, transform;
+}
+
+/* Garment flats (exact relative overlap matching 1586×992 artboard) */
+.hws-overlay .hws-flats {
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  pointer-events: none;
+}
+
+.hws-overlay .hws-coat {
+  left: 920px;
+  top: 280px;
+  width: 145px;
+  height: 266px;
+  will-change: opacity, transform;
+}
+
+.hws-overlay .hws-knit {
+  left: 1007px;
+  top: 341px;
+  width: 151px;
+  height: 187px;
+  will-change: opacity, transform;
+}
+
+/* Notes */
+.hws-overlay .hws-note > * {
+  will-change: opacity, transform;
+}
+
+.hws-overlay .hws-note h3 {
+  font: 700 24px / 1.2 var(--hws-sans);
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.hws-overlay .hws-note p {
+  margin-top: 2px;
+  font: 400 17px / 27px var(--hws-sans);
+  color: #555555;
+}
+
+.hws-overlay .hws-n1 {
+  left: 256px;
+  top: 378px;
+}
+
+.hws-overlay .hws-n2 {
+  left: 224px;
+  top: 598px;
+  width: 270px;
+}
+
+.hws-overlay .hws-n3 {
+  left: 924px;
+  top: 562px;
+  width: 260px;
+}
+
+/* SVG guides & dots in exact 1440×900 coordinate space */
+.hws-overlay .hws-guides {
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hws-overlay .hws-dot {
+  will-change: opacity;
+}
+
+/* CTA centered below boots (boots bottom ~785px) */
+.hws-overlay .hws-cta {
+  left: 50%;
+  top: 826px;
+  transform: translateX(-50%);
+  gap: 8px;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid #000000;
+  font: 500 18px / 1.3 var(--hws-sans);
+  color: #000000;
+}
+
+.hws-overlay .hws-cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Hide embedded desktop overlay on mobile (standalone HowWeStyle renders in mobile flow) */
+@media (max-width: 900px) {
+  .hws-overlay {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hws-scrolly .hws-scroll {
+    height: auto;
+  }
+
+  .hws-scrolly .hws-pin {
+    position: static;
+    height: auto;
+    display: block;
+  }
+
+  .hws-scrolly .hws-sw i,
+  .hws-scrolly .hws-note > *,
+  .hws-scrolly .hws-coat,
+  .hws-scrolly .hws-knit,
+  .hws-scrolly .hws-dot,
+  .hws-overlay .hws-sw i,
+  .hws-overlay .hws-note > *,
+  .hws-overlay .hws-coat,
+  .hws-overlay .hws-knit,
+  .hws-overlay .hws-dot {
+    will-change: auto;
+  }
+}

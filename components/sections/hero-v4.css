@@ -4,7 +4,7 @@
   flex: none;
   position: relative;
   width: 100%;
-  height: calc(3600px + 100vh);
+  height: calc(7450px + 100vh);
   background: #ffffff;
   color: #0a0a0a;
   font-family: var(--font-geist-sans), "Geist", system-ui, sans-serif;
@@ -1198,6 +1198,18 @@
     padding: 56px 20px 64px;
     background: #ffffff;
     border-top: 1px solid rgba(10, 10, 10, 0.06);
+  }
+
+  .pg-mobile-hws,
+  .pg-mobile-share,
+  .pg-mobile-ais {
+    margin: 0 -20px;
+    width: calc(100% + 40px);
+  }
+
+  .pg-mobile-hws .hws,
+  .pg-mobile-ais .ais {
+    padding: 16px 20px 24px;
   }
 
   .pg-mobile-card {

@@ -1,0 +1,1021 @@
+/* Share inspiration — section styles
+   Rebuilt on the exact same design system as "How we style":
+   - Standalone desktop uses the 1586×992 reference artboard scaled via container queries (--u).
+   - Embedded desktop overlay (.shi-overlay) maps onto Hero's 1440×900 sticky frame.
+   - Phones (<= 960px) stack cleanly in reading order with no pinning. */
+
+.shi,
+.shi-overlay {
+  --shi-sans: var(--font-geist-sans), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.shi *,
+.shi *::before,
+.shi *::after,
+.shi-overlay *,
+.shi-overlay *::before,
+.shi-overlay *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- standalone desktop (1586×992 artboard) ---------- */
+.shi {
+  background: #ffffff;
+  padding: 0 24px;
+  color: #000000;
+  font-family: var(--shi-sans);
+}
+
+.shi-stage {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1586 / 992;
+  container-type: inline-size;
+}
+
+.shi-in {
+  position: absolute;
+  inset: 0;
+  --u: calc(100cqw / 1586);
+  font-family: var(--shi-sans);
+  color: #000000;
+}
+
+.shi-in > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* Header: identical to How we style */
+.shi-head {
+  left: 0;
+  right: 0;
+  top: calc(var(--u) * 47);
+  text-align: center;
+}
+
+.shi-eyebrow {
+  margin: 0;
+  font: 400 calc(var(--u) * 18) / 1 var(--shi-sans);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  color: #515151;
+}
+
+.shi-h {
+  margin: calc(var(--u) * 19) 0 0;
+  font: 700 calc(var(--u) * 62) / 1.06 var(--shi-sans);
+  letter-spacing: -0.035em;
+  color: #000000;
+}
+
+.shi-desc {
+  margin: calc(var(--u) * 13) auto 0;
+  font: 400 calc(var(--u) * 24) / calc(var(--u) * 39) var(--shi-sans);
+  letter-spacing: -0.005em;
+  color: #555555;
+}
+
+/* Character: same image, same spot as How we style */
+.shi-model {
+  left: calc(var(--u) * 585);
+  top: calc(var(--u) * 250);
+  width: calc(var(--u) * 420);
+  height: calc(var(--u) * 655);
+  --w: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.shi-model img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shi-model .after {
+  display: none;
+}
+
+.shi-model.has-after .after {
+  display: block;
+  -webkit-mask-image: linear-gradient(
+    #000 calc(var(--w) * 130% - 30%),
+    transparent calc(var(--w) * 130%)
+  );
+  mask-image: linear-gradient(
+    #000 calc(var(--w) * 130% - 30%),
+    transparent calc(var(--w) * 130%)
+  );
+}
+
+.shi-model.has-after .before {
+  -webkit-mask-image: linear-gradient(
+    transparent calc(var(--w) * 130% - 30%),
+    #000 calc(var(--w) * 130%)
+  );
+  mask-image: linear-gradient(
+    transparent calc(var(--w) * 130% - 30%),
+    #000 calc(var(--w) * 130%)
+  );
+}
+
+/* Notes: identical to How we style */
+.shi-note h3 {
+  margin: 0;
+  font: 700 calc(var(--u) * 28) / 1.2 var(--shi-sans);
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.shi-note p {
+  margin: 0;
+  font: 400 calc(var(--u) * 20) / calc(var(--u) * 32) var(--shi-sans);
+  color: #555555;
+}
+
+.shi-n1 {
+  left: calc(var(--u) * 130);
+  top: calc(var(--u) * 330);
+  width: calc(var(--u) * 250);
+}
+
+.shi-n2 {
+  left: calc(var(--u) * 130);
+  top: calc(var(--u) * 690);
+  width: calc(var(--u) * 250);
+}
+
+.shi-n3 {
+  left: calc(var(--u) * 1010);
+  top: calc(var(--u) * 736);
+  width: calc(var(--u) * 300);
+}
+
+/* Guides: identical stroke and dot style */
+.shi-guides {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.shi-guides line {
+  fill: none;
+  stroke: #8e8e8e;
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+
+.shi-guides circle {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.45));
+}
+
+/* Link: identical to How we style */
+.shi-cta {
+  left: 50%;
+  top: calc(var(--u) * 925);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  padding-bottom: calc(var(--u) * 2);
+  border-bottom: 1.5px solid #000000;
+  font: 500 calc(var(--u) * 21) / 1.3 var(--shi-sans);
+  color: #000000;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.shi-cta:hover {
+  color: #000000;
+}
+
+.shi-cta svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shi-cta svg {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .shi-cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.shi-cta:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 6px;
+}
+
+/* Platform posts: quiet cards, single shadow style */
+.shi-card {
+  background: #ffffff;
+  border-radius: calc(var(--u) * 14);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 calc(var(--u) * 10) calc(var(--u) * 28) rgba(0, 0, 0, 0.07);
+}
+
+.shi-card img {
+  display: block;
+}
+
+.shi-ig {
+  left: calc(var(--u) * 410);
+  top: calc(var(--u) * 300);
+  width: calc(var(--u) * 230);
+  z-index: 3;
+}
+
+.shi-ig header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 44);
+  padding: 0 calc(var(--u) * 12);
+  font: 500 calc(var(--u) * 14) / 1 var(--shi-sans);
+  color: #000000;
+}
+
+.shi-ig header span {
+  flex: 1;
+}
+
+.shi-ig .av {
+  flex: none;
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  border-radius: 50%;
+  padding: calc(var(--u) * 2);
+  background: conic-gradient(
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5,
+    #feda75
+  );
+}
+
+.shi-ig .av i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #d9cfc2;
+  border: calc(var(--u) * 2) solid #ffffff;
+}
+
+.shi-ig .ph {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+}
+
+.shi-ig footer {
+  display: flex;
+  gap: calc(var(--u) * 12);
+  padding: calc(var(--u) * 10) calc(var(--u) * 12) calc(var(--u) * 12);
+}
+
+.shi-ig footer svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+  display: block;
+}
+
+.shi-ig .send {
+  position: relative;
+}
+
+.shi-ig .send::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -7);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px #000000;
+  opacity: var(--hl, 0);
+  transform: scale(calc(0.6 + var(--hl, 0) * 0.4));
+}
+
+.shi-pin {
+  left: calc(var(--u) * 1000);
+  top: calc(var(--u) * 290);
+  width: calc(var(--u) * 200);
+  box-shadow: none;
+  background: none;
+}
+
+.shi-pin .ph {
+  position: relative;
+  border-radius: calc(var(--u) * 16);
+  overflow: hidden;
+}
+
+.shi-pin .ph img {
+  width: 100%;
+  aspect-ratio: 200 / 273;
+  object-fit: cover;
+  object-position: top;
+}
+
+.shi-pin .save {
+  position: absolute;
+  right: calc(var(--u) * 10);
+  top: calc(var(--u) * 10);
+  padding: calc(var(--u) * 7) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 16);
+  background: #e60023;
+  color: #ffffff;
+  font: 500 calc(var(--u) * 13) / 1 var(--shi-sans);
+}
+
+.shi-pin figcaption {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 8) calc(var(--u) * 4) 0;
+  font: 400 calc(var(--u) * 13) / 1.3 var(--shi-sans);
+  color: #555555;
+}
+
+.shi-pin figcaption img {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  border-radius: 50%;
+  flex: none;
+}
+
+.shi-tt {
+  left: calc(var(--u) * 1230);
+  top: calc(var(--u) * 330);
+  width: calc(var(--u) * 180);
+  aspect-ratio: 9 / 15;
+  background: #000000;
+  color: #ffffff;
+}
+
+.shi-tt > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.shi-tt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 55%, rgba(0, 0, 0, 0.55));
+}
+
+.shi-tt .badge {
+  position: absolute;
+  left: calc(var(--u) * 10);
+  top: calc(var(--u) * 12);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  font: 500 calc(var(--u) * 12) / 1 var(--shi-sans);
+}
+
+.shi-tt .badge img {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 4);
+}
+
+.shi-tt .cap {
+  position: absolute;
+  left: calc(var(--u) * 10);
+  right: calc(var(--u) * 10);
+  bottom: calc(var(--u) * 12);
+  z-index: 1;
+  font: 400 calc(var(--u) * 12) / 1.35 var(--shi-sans);
+}
+
+.shi-tt .cap b {
+  display: block;
+  font-weight: 500;
+}
+
+.shi-gi {
+  left: calc(var(--u) * 1040);
+  top: calc(var(--u) * 640);
+  width: calc(var(--u) * 240);
+  padding: calc(var(--u) * 10);
+}
+
+.shi-gi .bar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 36);
+  padding: 0 calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 18);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  font: 400 calc(var(--u) * 13) / 1 var(--shi-sans);
+  color: #555555;
+}
+
+.shi-gi .bar img {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  flex: none;
+}
+
+.shi-gi .grid {
+  margin-top: calc(var(--u) * 10);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 6);
+}
+
+.shi-gi .grid img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  border-radius: calc(var(--u) * 8);
+}
+
+/* Share to Slidez control */
+.shi-send {
+  left: calc(var(--u) * 410);
+  top: calc(var(--u) * 700);
+  width: calc(var(--u) * 230);
+  height: calc(var(--u) * 58);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  padding: 0 calc(var(--u) * 9);
+  border-radius: calc(var(--u) * 16);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 calc(var(--u) * 10) calc(var(--u) * 28) rgba(0, 0, 0, 0.08);
+  font: 500 calc(var(--u) * 15) / 1 var(--shi-sans);
+  color: #000000;
+}
+
+.shi-send .slot {
+  flex: none;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  border-radius: calc(var(--u) * 8);
+  background: #f2f1ee;
+  overflow: hidden;
+}
+
+.shi-send .slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.shi-send .lbl {
+  flex: 1;
+  position: relative;
+  height: 1.2em;
+}
+
+.shi-send .lbl span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.shi-send .to {
+  opacity: 0;
+}
+
+.shi-send .tile {
+  flex: none;
+  position: relative;
+  width: calc(var(--u) * 32);
+  height: calc(var(--u) * 32);
+  border-radius: calc(var(--u) * 8);
+  background: #000000;
+}
+
+.shi-send .tile svg {
+  position: absolute;
+  inset: calc(var(--u) * 8);
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+}
+
+.shi-send .tile b {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font: 700 calc(var(--u) * 16) / 1 var(--shi-sans);
+  opacity: 0;
+}
+
+.shi-thumb {
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  border-radius: calc(var(--u) * 8);
+  overflow: hidden;
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 16) rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.shi-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+/* Pieces to recreate the look */
+.shi-pieces {
+  left: calc(var(--u) * 1010);
+  top: calc(var(--u) * 318);
+  width: calc(var(--u) * 300);
+}
+
+.shi-pieces ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shi-pieces li {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 64) 1fr;
+  gap: calc(var(--u) * 16);
+  align-items: center;
+  height: calc(var(--u) * 104);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.shi-pieces li:last-child {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.shi-pieces li img {
+  width: calc(var(--u) * 64);
+  height: calc(var(--u) * 80);
+  object-fit: contain;
+  filter: drop-shadow(0 calc(var(--u) * 6) calc(var(--u) * 10) rgba(0, 0, 0, 0.1));
+}
+
+.shi-pieces b {
+  display: block;
+  font: 500 calc(var(--u) * 18) / 1.3 var(--shi-sans);
+  color: #000000;
+}
+
+.shi-pieces small {
+  display: block;
+  font: 400 calc(var(--u) * 15) / 1.4 var(--shi-sans);
+  color: #767676;
+}
+
+/* Other sources only appear during desktop scroll story; static/reduced shows finished result */
+.shi-pin,
+.shi-tt,
+.shi-gi {
+  display: none;
+}
+
+.shi-scrolly .shi-pin,
+.shi-scrolly .shi-tt,
+.shi-scrolly .shi-gi {
+  display: block;
+}
+
+/* ---------- scroll reveal: pins only when JS runs and motion is allowed ---------- */
+.shi-scrolly .shi-scroll {
+  height: 320vh;
+}
+
+.shi-scrolly .shi-pin-wrap {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shi-scrolly .shi-stage {
+  width: min(1440px, 100%, calc((100vh - 40px) * 1586 / 992));
+}
+
+.shi-scrolly .shi-card,
+.shi-scrolly .shi-note > *,
+.shi-scrolly .shi-pieces li,
+.shi-scrolly .shi-send {
+  will-change: opacity, transform;
+}
+
+/* ---------- phones: same content stacked in reading order, no pinning ---------- */
+@media (max-width: 960px) {
+  .shi {
+    padding: 72px 20px;
+  }
+
+  .shi-stage {
+    aspect-ratio: auto;
+    container-type: normal;
+  }
+
+  .shi-scrolly .shi-scroll {
+    height: auto;
+  }
+
+  .shi-scrolly .shi-pin-wrap {
+    position: static;
+    height: auto;
+    display: block;
+  }
+
+  .shi-scrolly .shi-stage {
+    width: auto;
+  }
+
+  .shi-in {
+    position: static;
+    --u: 0.62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .shi-in > * {
+    position: static;
+  }
+
+  .shi-head {
+    order: 0;
+  }
+
+  .shi-eyebrow {
+    font-size: 13px;
+  }
+
+  .shi-h {
+    margin-top: 16px;
+    font-size: 36px;
+  }
+
+  .shi-desc {
+    margin-top: 12px;
+    font-size: 17px;
+    line-height: 27px;
+    max-width: 34ch;
+  }
+
+  .shi-desc br {
+    display: none;
+  }
+
+  .shi-model {
+    order: 1;
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 240px;
+    height: 374px;
+    margin-top: 32px;
+  }
+
+  .shi-pin,
+  .shi-tt,
+  .shi-gi,
+  .shi-thumb,
+  .shi-guides,
+  .shi-scrolly .shi-pin,
+  .shi-scrolly .shi-tt,
+  .shi-scrolly .shi-gi {
+    display: none;
+  }
+
+  .shi-n1 {
+    order: 2;
+    margin-top: 40px;
+    width: auto;
+  }
+
+  .shi-ig {
+    order: 3;
+    margin-top: 16px;
+    width: 240px;
+    text-align: left;
+    --u: 1.04px;
+  }
+
+  .shi-send {
+    order: 4;
+    margin-top: 12px;
+    width: 240px;
+    height: 56px;
+    --u: 1px;
+    text-align: left;
+  }
+
+  .shi-n2 {
+    order: 5;
+    margin-top: 24px;
+    width: auto;
+  }
+
+  .shi-pieces {
+    order: 6;
+    margin-top: 40px;
+    width: 100%;
+    max-width: 360px;
+    --u: 1px;
+    text-align: left;
+  }
+
+  .shi-n3 {
+    order: 7;
+    margin-top: 20px;
+    width: auto;
+  }
+
+  .shi-note h3 {
+    font-size: 22px;
+  }
+
+  .shi-note p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .shi-cta {
+    order: 8;
+    transform: none;
+    margin-top: 40px;
+    font-size: 16px;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .shi-cta svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* ============================================================================
+   Embedded desktop overlay inside Hero's 1440×900 sticky frame (> 900px)
+   Mirrors .hws-overlay pixel-for-pixel: shares Hero's centered .stage character
+   (x: 615..806, y: 228..785) and clears Hero's floating pill navbar (y: 14..74).
+   ============================================================================ */
+.shi-overlay {
+  --u: 0.88px;
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  opacity: 0;
+  pointer-events: none;
+  font-family: var(--shi-sans);
+  color: #000000;
+}
+
+.shi-overlay > * {
+  position: absolute;
+  margin: 0;
+}
+
+.shi-overlay .shi-pin,
+.shi-overlay .shi-tt,
+.shi-overlay .shi-gi {
+  display: block;
+}
+
+.shi-overlay .shi-card,
+.shi-overlay .shi-note > *,
+.shi-overlay .shi-pieces li,
+.shi-overlay .shi-send,
+.shi-overlay .shi-dot {
+  will-change: opacity, transform;
+}
+
+/* Fallback character aligned 1:1 with Hero's .stage (used only when user switched Hero look) */
+.shi-overlay .shi-ov-model {
+  left: 510px;
+  top: 174px;
+  width: 420px;
+  height: 650px;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Header positioned identically to .hws-overlay .hws-head */
+.shi-overlay .shi-head {
+  left: 0;
+  right: 0;
+  top: 84px;
+  text-align: center;
+}
+
+.shi-overlay .shi-eyebrow {
+  font: 400 12px / 1 var(--shi-sans);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  color: #515151;
+}
+
+.shi-overlay .shi-h {
+  margin-top: 10px;
+  font: 700 42px / 1.06 var(--shi-sans);
+  letter-spacing: -0.035em;
+  color: #000000;
+}
+
+.shi-overlay .shi-desc {
+  margin: 8px auto 0;
+  font: 400 16px / 24px var(--shi-sans);
+  letter-spacing: -0.005em;
+  color: #555555;
+}
+
+/* Notes positioned & styled identically to .hws-overlay .hws-note */
+.shi-overlay .shi-note h3 {
+  font: 700 24px / 1.2 var(--shi-sans);
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.shi-overlay .shi-note p {
+  margin-top: 2px;
+  font: 400 17px / 27px var(--shi-sans);
+  color: #555555;
+}
+
+.shi-overlay .shi-n1 {
+  left: 112px;
+  top: 292px;
+  width: 220px;
+}
+
+.shi-overlay .shi-n2 {
+  left: 112px;
+  top: 608px;
+  width: 220px;
+}
+
+.shi-overlay .shi-n3 {
+  left: 904px;
+  top: 626px;
+  width: 268px;
+}
+
+/* Left source cards */
+.shi-overlay .shi-ig {
+  left: 364px;
+  top: 266px;
+  width: 204px;
+}
+
+.shi-overlay .shi-send {
+  left: 364px;
+  top: 618px;
+  width: 204px;
+  height: 52px;
+}
+
+.shi-overlay .shi-thumb {
+  width: 36px;
+  height: 36px;
+}
+
+/* Right Discover sources (fade away before Recreate pieces arrive) */
+.shi-overlay .shi-pin {
+  left: 892px;
+  top: 262px;
+  width: 176px;
+}
+
+.shi-overlay .shi-tt {
+  left: 1094px;
+  top: 296px;
+  width: 158px;
+}
+
+.shi-overlay .shi-gi {
+  left: 924px;
+  top: 564px;
+  width: 212px;
+}
+
+/* Right Recreate pieces */
+.shi-overlay .shi-pieces {
+  left: 904px;
+  top: 280px;
+  width: 268px;
+}
+
+.shi-overlay .shi-pieces li {
+  grid-template-columns: 56px 1fr;
+  gap: 14px;
+  height: 92px;
+}
+
+.shi-overlay .shi-pieces li img {
+  width: 56px;
+  height: 70px;
+}
+
+.shi-overlay .shi-pieces b {
+  font: 500 16px / 1.3 var(--shi-sans);
+}
+
+.shi-overlay .shi-pieces small {
+  font: 400 13px / 1.4 var(--shi-sans);
+}
+
+/* SVG guides & dots in exact 1440×900 coordinate space */
+.shi-overlay .shi-guides {
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* CTA centered below boots, pixel-identical to .hws-overlay .hws-cta */
+.shi-overlay .shi-cta {
+  left: 50%;
+  top: 826px;
+  transform: translateX(-50%);
+  gap: 8px;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid #000000;
+  font: 500 18px / 1.3 var(--shi-sans);
+  color: #000000;
+}
+
+.shi-overlay .shi-cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Hide embedded desktop overlay on mobile (standalone ShareInspiration renders in mobile flow) */
+@media (max-width: 900px) {
+  .shi-overlay {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shi-scrolly .shi-scroll {
+    height: auto;
+  }
+
+  .shi-scrolly .shi-pin-wrap {
+    position: static;
+    height: auto;
+    display: block;
+  }
+
+  .shi-scrolly .shi-card,
+  .shi-scrolly .shi-note > *,
+  .shi-scrolly .shi-pieces li,
+  .shi-scrolly .shi-send,
+  .shi-overlay .shi-card,
+  .shi-overlay .shi-note > *,
+  .shi-overlay .shi-pieces li,
+  .shi-overlay .shi-send,
+  .shi-overlay .shi-dot {
+    will-change: auto;
+  }
+}
