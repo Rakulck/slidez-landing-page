@@ -87,7 +87,7 @@ export default function BlogPost() {
                 <p className="text-[17px] text-black/70 m-0 leading-relaxed">The best AI stylist app for most people in 2026 is <strong>Slidez AI</strong>. It styles you for any occasion with personalized outfit recommendations that come paired with realistic virtual try-on, lets you import looks from Pinterest, TikTok, Instagram, or any shopping site, and includes a Chrome extension so you can try on outfits across any online store. The free version includes all core features; Pro unlocks unlimited try-ons. Strong alternatives include Acloset, Whering, Fits, Style DNA, and Cladwell.</p>
               </div>
               <div className="text-center my-10">
-                <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+                <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                   Download Slidez AI Free
                 </a>
               </div>
@@ -259,7 +259,7 @@ export default function BlogPost() {
                 </div>
 
                 <div className="text-center my-8">
-                  <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+                  <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                     Download Slidez AI Free
                   </a>
                 </div>
@@ -483,7 +483,7 @@ export default function BlogPost() {
                 <div className="relative z-10">
                   <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to upgrade your style?</h4>
                   <p className="text-white/70 mb-8 text-lg">Download Slidez AI free and let your AI stylist do the work.</p>
-                  <a href="https://linkly.link/2FWYm" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+                  <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
                     Download Free App
                   </a>
                 </div>

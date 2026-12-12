@@ -80,10 +80,10 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> To stop buying clothes you never wear, identify your triggers (impulse, trends, sales), plan outfits before you buy, and use virtual try-on to see how items look on you first. Apps like <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> help you make better decisions before you buy, so fewer mistakes ever reach your closet.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> To stop buying clothes you never wear, identify your triggers (impulse, trends, sales), plan outfits before you buy, and use virtual try-on to see how items look on you first. Apps like <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> help you make better decisions before you buy, so fewer mistakes ever reach your closet.</p>
 </div>
 <div className="text-center my-10">
-  <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+  <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
     Download Slidez AI Free
   </a>
 </div>
@@ -248,15 +248,15 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">Buying clothes you never wear is not a personal failing. It is the predictable result of how modern fashion is sold: designed to trigger impulse, powered by social media, and detached from what you actually need.</p>
 <p className="mb-6">The fix is intention. Audit what you own, plan outfits before you buy, ask the right questions, and see how items look on you before committing.</p>
-<p className="mb-6">If you want help doing all of that in one place, <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> was built for exactly this. It analyzes your body, recommends outfits that suit you, and shows each look through virtual try-on, so you only buy what you will actually wear.</p>
+<p className="mb-6">If you want help doing all of that in one place, <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> was built for exactly this. It analyzes your body, recommends outfits that suit you, and shows each look through virtual try-on, so you only buy what you will actually wear.</p>
 <p className="mb-6">The goal is not to stop enjoying clothes. It is to enjoy a wardrobe you actually use.</p>
-<p className="mb-6"><strong>Ready to shop smarter?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez AI free</a></strong> and start building a wardrobe you actually wear.</p>
+<p className="mb-6"><strong>Ready to shop smarter?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez AI free</a></strong> and start building a wardrobe you actually wear.</p>
 <div className="my-12 p-10 bg-[#080808] text-white rounded-[2rem] text-center shadow-xl relative overflow-hidden">
   <div aria-hidden className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)] pointer-events-none"></div>
   <div className="relative z-10">
     <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to shop smarter?</h4>
     <p className="text-white/70 mb-8 text-lg">Download Slidez AI free and build a wardrobe you actually wear.</p>
-    <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+    <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
       Download Free App
     </a>
   </div>
@@ -280,7 +280,7 @@ export default function BlogPost() {
 <p className="mb-6">Outfit planning turns shopping from impulse into intention.</p>
 <h3 id="how-can-ai-fashion-tools-help-me-make-better-shopping-decisions" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How can AI fashion tools help me make better shopping decisions?</h3>
 <p className="mb-6">AI fashion tools analyze your body, your wardrobe, and your style to recommend only pieces that fit your actual needs. They also let you try items on virtually and check whether new pieces match what you already own.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> does all of this, helping you make confident decisions before you buy rather than shopping on impulse.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> does all of this, helping you make confident decisions before you buy rather than shopping on impulse.</p>
 <h3 id="does-virtual-try-on-help-prevent-buying-the-wrong-clothes" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Does virtual try-on help prevent buying the wrong clothes?</h3>
 <p className="mb-6">Yes. Virtual try-on lets you see how an item looks on your actual body before buying, removing the guesswork that causes most bad purchases. Seeing the result reduces disappointing deliveries and returns.</p>
 <p className="mb-6">It directly targets the &quot;looked great online, wrong in person&quot; problem that fills closets with unworn clothes.</p>
@@ -288,7 +288,7 @@ export default function BlogPost() {
 <p className="mb-6">Start with a core color palette, build a foundation of versatile basics, and add statement pieces with intention. Plan in outfits rather than individual items, and audit your wardrobe each season to learn what you did not wear.</p>
 <p className="mb-6">Tools that combine wardrobe matching with virtual try-on, like Slidez AI, make this process much easier by ensuring new pieces fit both your body and your existing closet.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Ready to build a wardrobe you actually wear?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez AI free</a></strong> and shop smarter from today.</p>
+<p className="mb-6"><em>Ready to build a wardrobe you actually wear?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez AI free</a></strong> and shop smarter from today.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

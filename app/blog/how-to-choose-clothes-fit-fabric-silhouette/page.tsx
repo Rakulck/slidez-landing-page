@@ -220,7 +220,7 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> A garment works when its fit matches your proportions, its fabric suits the occasion and season, and its silhouette complements the rest of your outfit. Checking all three before buying, rather than relying on size label or photo alone, is the most reliable way to avoid a disappointing purchase. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you verify fit and silhouette through virtual try-on before you commit.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> A garment works when its fit matches your proportions, its fabric suits the occasion and season, and its silhouette complements the rest of your outfit. Checking all three before buying, rather than relying on size label or photo alone, is the most reliable way to avoid a disappointing purchase. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you verify fit and silhouette through virtual try-on before you commit.</p>
 </div>
 <hr className="my-12 border-black/10" />
 <h2 id="what-do-fit-fabric-and-silhouette-mean-in-clothing" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">What Do Fit, Fabric, and Silhouette Mean in Clothing?</h2>
@@ -282,8 +282,8 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">Fit, fabric, and silhouette are the three properties that actually determine whether a garment works, independent of trend, colour, or price.</p>
 <p className="mb-6">Checking shoulders, waist, and length for fit, matching fabric weight and drape to the occasion, and choosing a silhouette that suits both your body and the context covers most of what separates a successful purchase from a disappointing one.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> adds the final verification step. Once you have reasoned through fit, fabric, and silhouette, virtual try-on shows you the actual result on your own body before you buy. The free version includes all core features.</p>
-<p className="mb-6"><strong>Ready to see it before you buy it?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> adds the final verification step. Once you have reasoned through fit, fabric, and silhouette, virtual try-on shows you the actual result on your own body before you buy. The free version includes all core features.</p>
+<p className="mb-6"><strong>Ready to see it before you buy it?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="frequently-asked-questions-faqs" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Frequently Asked Questions (FAQs)</h2>
 <h3 id="how-should-clothes-fit" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How should clothes fit?</h3>
@@ -307,9 +307,9 @@ export default function BlogPost() {
 <p className="mb-6">Testing before committing, whether by trying something on physically or using virtual try-on, remains the most reliable way to confirm all three actually work together on you specifically.</p>
 <h3 id="can-ai-help-me-choose-clothes-based-on-fit-and-style" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me choose clothes based on fit and style?</h3>
 <p className="mb-6">Yes. AI styling tools can factor in your body proportions automatically and show how a specific fit and silhouette will actually look on you before you buy.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> analyses your body type from your photo during styling and lets you try garments on virtually, which helps confirm fit and silhouette work together on your specific body before committing to a purchase.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> analyses your body type from your photo during styling and lets you try garments on virtually, which helps confirm fit and silhouette work together on your specific body before committing to a purchase.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Ready to see fit, fabric, and silhouette on yourself before you buy?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><em>Ready to see fit, fabric, and silhouette on yourself before you buy?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

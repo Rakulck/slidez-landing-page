@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import SummarizePageWithAI from "@/components/sections/SummarizePageWithAI";
+import { EXPLORE_ENABLED } from "@/lib/features";
 
 const links = [
   {
     group: "Product",
     items: [
-      { label: "Explore", href: "/explore" },
+      ...(EXPLORE_ENABLED ? [{ label: "Explore", href: "/explore" }] : []),
       { label: "AI Stylist", href: "/ai-stylist" },
       { label: "AI Personal Shopper", href: "/ai-personal-shopper" },
       { label: "Outfit Generator", href: "/ai-outfit-generator" },

@@ -813,7 +813,7 @@ export default function VirtualFittingRoomPage() {
                 Upload your photo, generate outfits with our AI Stylist, and virtually try clothes before checkout.
               </p>
               <a
-                href="https://linkly.link/2FWYm"
+                href="/download"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-neutral-900 text-sm font-semibold rounded-full shadow-[0_2px_16px_rgba(255,255,255,0.25)] hover:scale-105 active:scale-95 transition-all duration-200"
               >
                 Open Slidez Virtual Fitting Room
@@ -886,7 +886,7 @@ export default function VirtualFittingRoomPage() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href="https://linkly.link/2FWYm"
+                href="/download"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white text-neutral-900 text-sm font-semibold rounded-full shadow-[0_2px_16px_rgba(255,255,255,0.25)] hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
               >
                 Download Slidez Free

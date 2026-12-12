@@ -34,6 +34,7 @@ import HeroMobileStory, {
   STORY_ACT_B,
   STORY_TOTAL_BEATS,
 } from "./HeroMobileStory";
+import { BROWSE_HREF, BROWSE_LABEL } from "@/lib/features";
 import "./hero-v4.css";
 
 type Gender = "w" | "m";
@@ -117,7 +118,7 @@ function AppleIcon() {
     </svg>
   );
 }
-const DOWNLOAD_URL = "https://linkly.link/2FWYm";
+const DOWNLOAD_URL = "/download";
 // Keep in sync with .hs .act .btn / .pg .ndl .btn in hero-v4.css
 const HERO_CTA_FONT = 18;
 const HERO_CTA_RADIUS = 30;
@@ -781,6 +782,32 @@ export default function Hero() {
 
   useStepScroll(pgRef, { stops: STEP_STOPS });
 
+  // Keyboard and screen-reader focus. The three feature sections live in the
+  // pinned frame and only show at their own scroll position, so focus moving
+  // into one that is off screen (Tab, Shift+Tab, a screen reader's cursor)
+  // brings the scene to it. Their controls stay in the tab order at all times.
+  useEffect(() => {
+    const pg = pgRef.current;
+    if (!pg) return;
+    const zones = [
+      { sel: ".hws-overlay", from: 2074, to: HWS_HOLD_END, at: 2100 },
+      { sel: ".ais-overlay", from: 3500, to: AIS_HOLD_END, at: 3625 },
+      { sel: ".shi-overlay", from: 7033, to: SHARE_PLAY_START + SHARE_PLAY_LEN, at: 7150 },
+    ];
+    const onFocusIn = (e: FocusEvent) => {
+      if (window.innerWidth <= 1100 || !(e.target instanceof Element)) return;
+      const target = e.target;
+      const zone = zones.find((z) => target.closest(z.sel));
+      if (!zone) return;
+      const top = pg.getBoundingClientRect().top + window.scrollY;
+      const s = window.scrollY - top;
+      if (s >= zone.from && s <= zone.to) return;
+      window.scrollTo({ top: top + zone.at, behavior: "instant" });
+    };
+    pg.addEventListener("focusin", onFocusIn);
+    return () => pg.removeEventListener("focusin", onFocusIn);
+  }, []);
+
   // The scene loop only runs on scroll; re-run it when the look/gender props the overlays render from change.
   useEffect(() => {
     resyncRef.current?.();
@@ -1359,7 +1386,7 @@ export default function Hero() {
                 setNavHidden(false);
               }}
             >
-              <Link href="/explore">Explore</Link>
+              <Link href={BROWSE_HREF}>{BROWSE_LABEL}</Link>
               <Link
                 href="/ai-stylist"
                 aria-current={activeLink === "ai" ? "location" : undefined}

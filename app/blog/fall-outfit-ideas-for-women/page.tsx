@@ -223,7 +223,7 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Build fall outfits around a layering system: a light base, a mid layer for warmth, and an outer layer you can remove. Lean on denim, knits, boots, and a neutral palette with one seasonal accent. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try fall looks on virtually before you buy, so you can see how layers sit on your own body.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Build fall outfits around a layering system: a light base, a mid layer for warmth, and an outer layer you can remove. Lean on denim, knits, boots, and a neutral palette with one seasonal accent. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try fall looks on virtually before you buy, so you can see how layers sit on your own body.</p>
 </div>
 <hr className="my-12 border-black/10" />
 <h2 id="why-fall-is-the-perfect-season-to-experiment-with-outfits" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Why Fall Is the Perfect Season to Experiment With Outfits</h2>
@@ -355,8 +355,8 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">Fall outfits come down to a system rather than a list. Build around a base, a mid layer, and an outer layer, vary your lengths and textures, keep the palette tight, and let one accessory lead.</p>
 <p className="mb-6">A small set of pieces (jeans, a few knits, a coat, good boots) produces most of the season&apos;s outfits once you start layering them deliberately.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes the planning part easier. Try fall looks on virtually, check how layers sit on your own body, and confirm a seasonal piece works with your wardrobe before buying. The free version includes all core features.</p>
-<p className="mb-6"><strong>Ready to plan your fall outfits?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes the planning part easier. Try fall looks on virtually, check how layers sit on your own body, and confirm a seasonal piece works with your wardrobe before buying. The free version includes all core features.</p>
+<p className="mb-6"><strong>Ready to plan your fall outfits?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="frequently-asked-questions-faqs" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Frequently Asked Questions (FAQs)</h2>
 <h3 id="what-are-the-best-fall-outfit-ideas-for-women" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What are the best fall outfit ideas for women?</h3>
@@ -379,9 +379,9 @@ export default function BlogPost() {
 <p className="mb-6">For dressier fall occasions, closed-toe heels or dressy boots suit the season better than sandals, and they hold up to the weather.</p>
 <h3 id="can-ai-help-me-create-fall-outfit-combinations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me create fall outfit combinations?</h3>
 <p className="mb-6">Yes, and layered outfits are where it helps most, since there are more variables to judge than in a single-piece look.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered fall looks on virtually and factors your body type into its recommendations automatically. You can also import outfits you saved from Pinterest or Instagram and try the pieces on yourself.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered fall looks on virtually and factors your body type into its recommendations automatically. You can also import outfits you saved from Pinterest or Instagram and try the pieces on yourself.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Ready to see fall layers on yourself first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><em>Ready to see fall layers on yourself first?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

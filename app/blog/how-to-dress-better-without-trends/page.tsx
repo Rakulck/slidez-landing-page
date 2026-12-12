@@ -246,7 +246,7 @@ export default function BlogPost() {
               <p className="text-[17px] text-black/70 m-0 leading-relaxed">
                 Dressing better does not require chasing trends. It requires knowing your personal style, investing in fit and quality basics, and building a wardrobe where everything coordinates.{" "}
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -260,7 +260,7 @@ export default function BlogPost() {
             {/* CTA Button */}
             <div className="text-center my-10">
               <a
-                href="https://hoihf7.short.gy/slidez-ai"
+                href="/download"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
@@ -669,7 +669,7 @@ export default function BlogPost() {
             </p>
             <p className="mb-6">
               <a
-                href="https://hoihf7.short.gy/slidez-ai"
+                href="/download"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -694,7 +694,7 @@ export default function BlogPost() {
                   Stop second-guessing your outfits. Let Slidez learn your taste and try on looks virtually before you buy or style.
                 </p>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-xl"
@@ -733,7 +733,7 @@ export default function BlogPost() {
                   <p className="text-black/70 leading-relaxed">
                     Tools like{" "}
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href="/download"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold text-black underline hover:text-black/70"
@@ -778,7 +778,7 @@ export default function BlogPost() {
                   <h4 className="text-xl font-bold text-black mb-3">What is the best AI fashion stylist app?</h4>
                   <p className="text-black/70 mb-3 leading-relaxed">
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href="/download"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold text-black underline hover:text-black/70"

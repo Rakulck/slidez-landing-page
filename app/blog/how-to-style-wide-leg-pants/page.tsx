@@ -240,7 +240,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Wide-leg pants are a proportion problem. Keep the waist high, hem them to your specific shoe height, and keep the top fitted or tucked. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try wide-leg outfits on virtually, which is useful since this silhouette depends entirely on how it falls on your frame.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Wide-leg pants are a proportion problem. Keep the waist high, hem them to your specific shoe height, and keep the top fitted or tucked. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try wide-leg outfits on virtually, which is useful since this silhouette depends entirely on how it falls on your frame.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -426,8 +426,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Wide-leg pants come down to two measurements and one fabric decision. Keep the waist high, hem them for the shoe you will actually wear, and choose a fabric that falls rather than one that stands away from you.</p>
             <p className="mb-6">Then keep the volume to one half of the outfit. A fitted or tucked top, with a visible waistband, is what turns a lot of fabric into a deliberate silhouette.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> takes the guesswork out of a shape that depends entirely on proportion. Try wide-leg outfits on virtually, check the hem and shoe pairing on your own frame, and confirm before buying. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to get the proportions right?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> takes the guesswork out of a shape that depends entirely on proportion. Try wide-leg outfits on virtually, check the hem and shoe pairing on your own frame, and confirm before buying. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to get the proportions right?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -463,11 +463,11 @@ export default function BlogPost() {
 
             <h3 id="how-can-ai-help-create-wide-leg-pants-outfit-combinations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How can AI help create wide-leg pants outfit combinations?</h3>
             <p className="mb-6">Proportion is everything with this silhouette, and a product photo shows the pants on a model whose height, inseam, and shoe are all different from yours.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try wide-leg outfits on virtually and factors your body type into recommendations automatically, which is particularly useful for judging the hem and shoe combination before buying.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try wide-leg outfits on virtually and factors your body type into recommendations automatically, which is particularly useful for judging the hem and shoe combination before buying.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see wide-leg pants on your own frame?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see wide-leg pants on your own frame?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

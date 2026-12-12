@@ -321,7 +321,7 @@ export default function BlogPost() {
                   A fashion aesthetic is a specific, named visual theme, like cottagecore or dark academia, built around consistent colours, textures, and references. It is narrower and more explicitly named than personal style. Find yours by noticing which named aesthetics you are drawn to, then build outfits by borrowing elements rather than copying wholesale.{" "}
                   <strong>
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href="/download"
                       className="text-black underline decoration-black/20 hover:decoration-black transition-all"
                     >
                       Slidez
@@ -728,7 +728,7 @@ export default function BlogPost() {
                     <strong className="text-white">Slidez</strong> makes testing an aesthetic low-risk. Import inspiration from Pinterest, TikTok, or Instagram, then try it on virtually to see whether a look genuinely works on you before buying anything. The free version includes all core features.
                   </p>
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-black font-bold text-base rounded-full hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg"
                   >
                     Download Slidez Free →
@@ -798,7 +798,7 @@ export default function BlogPost() {
                   <p className="text-black/70 m-0 leading-relaxed">
                     Yes. AI styling tools let you import outfits and inspiration you are drawn to, then learn from what you save and dismiss to build a picture of your actual preferences over time.{" "}
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href="/download"
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       Slidez

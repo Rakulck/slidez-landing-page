@@ -2156,7 +2156,7 @@ export default function StylistTool({
                     <OutfitRow label="Accessories" value={outfit.accessories} />
                   </div>
                   <a
-                    href="https://linkly.link/2FWYm"
+                    href="/download"
                     className="text-[11px] text-[#c0c0c0] font-medium group-hover:text-white transition-colors"
                   >
                     Try On →
@@ -2173,7 +2173,7 @@ export default function StylistTool({
                 Upload your photo and try any outfit instantly.
               </p>
               <a
-                href="https://linkly.link/2FWYm"
+                href="/download"
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-black text-sm font-semibold rounded-full
                   shadow-[0_2px_16px_rgba(255,255,255,0.28),0_1px_4px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.9)]
                   hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.05] hover:-translate-y-px
@@ -2306,7 +2306,7 @@ export default function StylistTool({
                 Upload your photo and try any outfit instantly.
               </p>
               <a
-                href="https://linkly.link/2FWYm"
+                href="/download"
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-black text-sm font-semibold rounded-full
                   shadow-[0_2px_16px_rgba(255,255,255,0.28),0_1px_4px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.9)]
                   hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.05] hover:-translate-y-px

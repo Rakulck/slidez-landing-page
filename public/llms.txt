@@ -183,7 +183,8 @@ Typical user journey:
 Slidez is available as a mobile fashion styling experience.
 
 Download:
-https://play.google.com/store/apps/details
+https://play.google.com/store/apps/details?id=com.Slidez.app
+https://apps.apple.com/us/app/slidez-ai-fashion-stylist/id6777857331
 
 ## Chrome Extension
 

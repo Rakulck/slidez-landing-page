@@ -241,7 +241,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Pick the sneaker type to match the outfit&apos;s formality. Minimal leather low-tops dress up, canvas and chunky trainers stay casual. Keep them clean, since condition matters more with sneakers than any other shoe. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try sneaker outfits on virtually before buying.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Pick the sneaker type to match the outfit&apos;s formality. Minimal leather low-tops dress up, canvas and chunky trainers stay casual. Keep them clean, since condition matters more with sneakers than any other shoe. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try sneaker outfits on virtually before buying.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -475,8 +475,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Styling sneakers comes down to matching the type to the occasion. Minimal leather low-tops stretch furthest and reach into smart casual. Canvas, retro runners, chunky soles, and high-tops are casual shoes, and performance runners are athletic equipment.</p>
             <p className="mb-6">Then watch the hem, keep the palette neutral unless the shoe is the statement, and keep them clean. Condition does more for a sneaker outfit than any styling decision.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> takes the guesswork out of the proportions. Try sneaker outfits on virtually, see how a silhouette reads on your own frame, and check a pair against your wardrobe before buying. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to build better sneaker outfits?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> takes the guesswork out of the proportions. Try sneaker outfits on virtually, see how a silhouette reads on your own frame, and check a pair against your wardrobe before buying. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to build better sneaker outfits?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -512,11 +512,11 @@ export default function BlogPost() {
 
             <h3 id="can-ai-help-me-create-outfits-with-sneakers" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me create outfits with sneakers?</h3>
             <p className="mb-6">Yes, and sneakers are a good case because silhouettes vary so much. A chunky sole or a high top changes an outfit&apos;s proportions in ways a product photo on a white background does not show.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try sneakers on virtually as part of a full outfit and factors your body type into recommendations automatically, so you can check the proportions before buying.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try sneakers on virtually as part of a full outfit and factors your body type into recommendations automatically, so you can check the proportions before buying.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see your sneaker outfits first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see your sneaker outfits first?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

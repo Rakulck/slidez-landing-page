@@ -426,7 +426,7 @@ export default function WhatToWearTemplate() {
           </ul>
 
           <a
-            href="https://linkly.link/2FWYm"
+            href="/download"
             className="inline-flex items-center gap-2.5 px-8 py-4 bg-black text-white text-sm font-semibold rounded-full
               shadow-[0_2px_16px_rgba(0,0,0,0.18),0_1px_4px_rgba(0,0,0,0.12)]
               hover:shadow-[0_4px_28px_rgba(0,0,0,0.3)] hover:scale-[1.05] hover:-translate-y-px

@@ -259,7 +259,7 @@ export default function BlogPost() {
                 Clothing colors interact with your skin&apos;s undertone (warm, cool, or neutral) to look more or less vibrant. Once you know your undertone, choosing flattering colors becomes far easier.{" "}
                 <strong>
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -273,7 +273,7 @@ export default function BlogPost() {
 
             <div className="text-center my-10">
               <a
-                href="https://hoihf7.short.gy/slidez-ai"
+                href="/download"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
@@ -517,7 +517,7 @@ export default function BlogPost() {
             <p className="mb-6">
               <strong>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -579,7 +579,7 @@ export default function BlogPost() {
             <p className="mb-6">
               <strong>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -593,7 +593,7 @@ export default function BlogPost() {
               <strong>Ready to find your colors?</strong> 👉{" "}
               <strong>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -615,7 +615,7 @@ export default function BlogPost() {
                   Download Slidez AI free and see how any color actually looks on your skin.
                 </p>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]"
@@ -674,7 +674,7 @@ export default function BlogPost() {
             <p className="mb-6">
               <strong>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -701,7 +701,7 @@ export default function BlogPost() {
             <p className="mb-6">
               <strong>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -721,7 +721,7 @@ export default function BlogPost() {
               <em>Ready to see how colors actually look on you?</em> 👉{" "}
               <strong>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-black underline decoration-black/20 hover:decoration-black transition-all"

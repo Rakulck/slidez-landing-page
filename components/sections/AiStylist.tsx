@@ -778,7 +778,6 @@ export const AiStylistOverlay = forwardRef<
         const canUsePrompt = canInteract && promptT > 0.9;
         root.style.opacity = String(op);
         root.style.pointerEvents = canInteract ? "auto" : "none";
-        root.setAttribute("aria-hidden", op < 0.05 ? "true" : "false");
 
         // Beat 2: tags rise in. Beat 3: prompt bar + occasion list + link line.
         const rise = (el: Element | null, t: number, px: number) => {
@@ -792,15 +791,6 @@ export const AiStylistOverlay = forwardRef<
         rise(guidesRef.current, promptT, 0);
         rise(promptRef.current, promptT, 14);
         rise(occRef.current, promptT, 14);
-
-        if (ctaRef.current) ctaRef.current.tabIndex = canInteract ? 0 : -1;
-        if (learnRef.current) learnRef.current.tabIndex = canInteract ? 0 : -1;
-        const tab = canUsePrompt ? 0 : -1;
-        if (fieldRef.current) fieldRef.current.tabIndex = tab;
-        if (goRef.current) goRef.current.tabIndex = tab;
-        optionRefs.current.forEach((btn) => {
-          if (btn) btn.tabIndex = tab;
-        });
 
         if (op > 0.05) {
           moveLink();
@@ -817,7 +807,6 @@ export const AiStylistOverlay = forwardRef<
       className="ais-overlay"
       data-screen-label="AI Stylist"
       aria-labelledby="ais-h-desktop"
-      aria-hidden="true"
     >
       <header className="ais-head">
         <p className="ais-eyebrow">AI STYLIST</p>
@@ -828,7 +817,7 @@ export const AiStylistOverlay = forwardRef<
           Tell us where you&rsquo;re going and what you like to wear. Our AI
           outfit generator
           <br /> builds a complete look with pieces you can shop.{" "}
-          <Link ref={learnRef} className="ais-learn" href="/ai-stylist" tabIndex={-1}>
+          <Link ref={learnRef} className="ais-learn" href="/ai-stylist">
             How AI styling works
           </Link>
         </p>
@@ -908,7 +897,6 @@ export const AiStylistOverlay = forwardRef<
           defaultValue={OCCASIONS[0].phrase}
           autoComplete="off"
           spellCheck={false}
-          tabIndex={-1}
           onFocus={handleFocus}
           onInput={handleInput}
           onBlur={handleBlur}
@@ -918,7 +906,6 @@ export const AiStylistOverlay = forwardRef<
           className="ais-go"
           type="submit"
           aria-label="Style this"
-          tabIndex={-1}
         >
           <ArrowIcon stroke="#fff" />
         </button>
@@ -943,7 +930,6 @@ export const AiStylistOverlay = forwardRef<
               className="ais-opt"
               data-option={i}
               aria-pressed={activeIndex === i}
-              tabIndex={-1}
               onClick={() => choose(i)}
             >
               {occ.label}
@@ -961,7 +947,7 @@ export const AiStylistOverlay = forwardRef<
       </div>
 
 
-      <Link ref={ctaRef} className="ais-cta" href={CREATE_HREF} tabIndex={-1}>
+      <Link ref={ctaRef} className="ais-cta" href={CREATE_HREF}>
         Create an Outfit <ArrowIcon />
       </Link>
 

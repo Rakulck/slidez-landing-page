@@ -6,7 +6,7 @@ import AuthGate from "@/components/features/ai-stylist/AuthGate";
 import { trackWebEvent } from "@/lib/webAnalytics";
 import { occasionFromPrompt, inferBrandFromLink, openExternalLinksInNewTabs, type WtwProductItem } from "./wtw-utils";
 
-const APP_STORE_URL = "https://linkly.link/2FWYm";
+const APP_STORE_URL = "/download";
 
 function AppleIcon({ className }: { className?: string }) {
   return (

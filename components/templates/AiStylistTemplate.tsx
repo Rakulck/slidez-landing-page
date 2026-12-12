@@ -78,7 +78,7 @@ export default function AiStylistTemplate() {
       <StylistToolHeroSection
         ariaLabel="AI Stylist"
         title="What Is an AI Stylist?"
-        large
+        copyBottomLeft
         subtitle="An AI stylist suggests outfits based on your plans, style, or a look you love. Slidez builds a complete outfit with pieces you can shop from real brands."
         titleRef={heroRef}
         submitLabel="Create an Outfit"

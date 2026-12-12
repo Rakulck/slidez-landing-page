@@ -76,7 +76,7 @@ export default function CTA() {
           className="flex flex-col sm:flex-row items-center justify-center gap-3"
         >
           <a
-            href="https://linkly.link/2FWYm"
+            href="/download"
             onClick={trackDownloadClick}
             className="flex items-center gap-2 px-8 py-3.5 bg-black text-white text-sm font-semibold rounded-full hover:bg-[#111]
               shadow-[0_2px_16px_rgba(0,0,0,0.2),0_1px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.08)]

@@ -221,7 +221,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Choose a fall date outfit by venue rather than by occasion, and pick something you can wear comfortably for hours without adjusting. Keep layers removable but carryable, and let the coat do the warmth work. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try the full look on virtually before the night, so there are no surprises in the mirror.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Choose a fall date outfit by venue rather than by occasion, and pick something you can wear comfortably for hours without adjusting. Keep layers removable but carryable, and let the coat do the warmth work. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try the full look on virtually before the night, so there are no surprises in the mirror.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -379,8 +379,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Fall date outfits come down to two decisions: match the venue, and pick something you can wear for hours without thinking about it. The coat carries the warmth and is part of the look from the moment you walk in, but everything underneath should work as a complete outfit once it comes off.</p>
             <p className="mb-6">Wear something familiar, check it sitting down, and let one element be interesting rather than four.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> removes the guesswork from the mirror check. Try the full look on virtually, including outerwear, and confirm it works before the night. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to plan your date night look?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> removes the guesswork from the mirror check. Try the full look on virtually, including outerwear, and confirm it works before the night. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to plan your date night look?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -412,11 +412,11 @@ export default function BlogPost() {
 
             <h3 id="can-ai-help-me-choose-a-fall-date-night-outfit" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me choose a fall date night outfit?</h3>
             <p className="mb-6">Yes, and the useful part is seeing the complete look in advance rather than discovering a problem an hour before you leave.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try the full outfit on virtually, including the coat, and factors your body type into recommendations automatically. You can compare two or three options without putting each one on.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try the full outfit on virtually, including the coat, and factors your body type into recommendations automatically. You can compare two or three options without putting each one on.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see your date night look on yourself first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see your date night look on yourself first?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

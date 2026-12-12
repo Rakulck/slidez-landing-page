@@ -104,7 +104,7 @@ export default function BlogPost() {
             {/* Intro */}
             <div id="introduction" className="scroll-mt-32">
               <p className="mb-6">
-                The intersection of artificial intelligence and fashion retail represents one of the most complex domains in applied machine learning. For digital wardrobe and styling platforms such as <a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a>, the challenge of automated outfit generation extends far beyond simple product retrieval.
+                The intersection of artificial intelligence and fashion retail represents one of the most complex domains in applied machine learning. For digital wardrobe and styling platforms such as <a href="/download" target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a>, the challenge of automated outfit generation extends far beyond simple product retrieval.
               </p>
               <p className="mb-6">
                 Early algorithmic approaches were largely confined to visual similarity matching—identifying a garment and retrieving physically comparable items based on pixel-level features or metadata tags. However, the modern paradigm of computational fashion styling has transcended these rudimentary systems. Today, advanced recommendation engines model <strong>true outfit compatibility</strong> by deciphering the nuanced interplay of aesthetic principles, encompassing color harmony, silhouette balance, and stylistic coherence.
@@ -118,14 +118,14 @@ export default function BlogPost() {
                 <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
                 <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
                 <p className="text-[17px] text-black/70 m-0 leading-relaxed">
-                  Next-generation fashion recommendation engines use <strong>Hybrid-Hierarchical Graph Attention Networks (FGAT)</strong> and reinforcement learning to solve the compositionality of outfit styling. Rather than basic pairwise similarity, they compute high-order aesthetic coherence across multimodal visual-textual embeddings, data-driven color compatibility templates, and anthropometric proportion balancing. Modern platforms like <a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a> integrate these models with real-time virtual try-on, delivering cohesive, body-aware looks on demand.
+                  Next-generation fashion recommendation engines use <strong>Hybrid-Hierarchical Graph Attention Networks (FGAT)</strong> and reinforcement learning to solve the compositionality of outfit styling. Rather than basic pairwise similarity, they compute high-order aesthetic coherence across multimodal visual-textual embeddings, data-driven color compatibility templates, and anthropometric proportion balancing. Modern platforms like <a href="/download" target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a> integrate these models with real-time virtual try-on, delivering cohesive, body-aware looks on demand.
                 </p>
               </div>
 
               {/* Quick Action Button */}
               <div className="text-center my-10">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
@@ -291,7 +291,7 @@ export default function BlogPost() {
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-6 py-3 bg-white text-black text-sm font-bold rounded-full hover:bg-white/90 transition-all shadow-md"
@@ -610,7 +610,7 @@ export default function BlogPost() {
                 Experience algorithmic styling built with Graph Neural Networks, color theory, and virtual try-on on your mobile device.
               </p>
               <a
-                href="https://hoihf7.short.gy/slidez-ai"
+                href="/download"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
@@ -659,7 +659,7 @@ export default function BlogPost() {
               <div className="bg-[#fafafa] p-6 rounded-2xl border border-black/5">
                 <h3 className="text-lg font-bold text-black mb-2">How does Slidez apply these algorithmic principles?</h3>
                 <p className="text-black/70 text-base leading-relaxed">
-                  <a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a> implements graph-based compatibility modeling, user-in-the-loop reinforcement feedback, and body-shape-aware proportion rules. Users can generate complete outfits, import inspiration from social platforms, and see every look rendered on their body using state-of-the-art virtual try-on.
+                  <a href="/download" target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a> implements graph-based compatibility modeling, user-in-the-loop reinforcement feedback, and body-shape-aware proportion rules. Users can generate complete outfits, import inspiration from social platforms, and see every look rendered on their body using state-of-the-art virtual try-on.
                 </p>
               </div>
             </div>

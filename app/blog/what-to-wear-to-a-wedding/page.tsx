@@ -239,7 +239,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Wedding dress codes are defined terms, not suggestions. Match the stated code, avoid white and anything that competes with the wedding party, and let the venue and season adjust fabric rather than formality. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try wedding guest outfits on virtually before committing to a purchase.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Wedding dress codes are defined terms, not suggestions. Match the stated code, avoid white and anything that competes with the wedding party, and let the venue and season adjust fabric rather than formality. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try wedding guest outfits on virtually before committing to a purchase.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -491,15 +491,15 @@ export default function BlogPost() {
             </ul>
 
             <p className="mb-6">For an outfit this visible, checking it on yourself before it ships removes most of the risk.</p>
-            <p className="mb-6"><strong>Ready to find your wedding guest outfit?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong>Ready to find your wedding guest outfit?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Wedding dress codes are defined terms, so the work is mostly translation rather than taste. Match the stated code, let the venue and season change your fabric and shoes rather than your formality, and avoid white and anything close to it.</p>
             <p className="mb-6">Then choose for the length of the day. You will be in this outfit for twelve hours across a ceremony, a meal, and a dance floor, and comfort is part of looking good in the photographs.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> takes the guesswork out of an expensive, one-time purchase. Try the outfit on virtually, confirm it works on your body, and buy with confidence. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to plan your wedding guest look?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> takes the guesswork out of an expensive, one-time purchase. Try the outfit on virtually, confirm it works on your body, and buy with confidence. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to plan your wedding guest look?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -552,13 +552,13 @@ export default function BlogPost() {
               <div>
                 <h3 className="text-xl font-bold text-black mb-3">How can I find the right outfit for a wedding dress code?</h3>
                 <p className="mb-4">Translate the code first using the table above, then shop within that formality level rather than browsing broadly. Let the venue and season determine fabric and shoes, not the dress code itself.</p>
-                <p><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps with the last step by letting you try the outfit on virtually, which matters for an expensive purchase you will be photographed in.</p>
+                <p><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps with the last step by letting you try the outfit on virtually, which matters for an expensive purchase you will be photographed in.</p>
               </div>
             </div>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6 italic">Ready to see your wedding outfit on yourself first? 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6 italic">Ready to see your wedding outfit on yourself first? 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

@@ -79,10 +79,10 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Different clothing styles work with different body proportions. This guide breaks down what tends to work for each shape. If you want to skip the manual research, <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> analyzes your body type from your photo and generates outfit recommendations automatically, with a virtual try-on so you can see how everything looks on you.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Different clothing styles work with different body proportions. This guide breaks down what tends to work for each shape. If you want to skip the manual research, <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> analyzes your body type from your photo and generates outfit recommendations automatically, with a virtual try-on so you can see how everything looks on you.</p>
 </div>
 <div className="text-center my-10">
-  <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+  <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
     Download Slidez AI Free
   </a>
 </div>
@@ -335,16 +335,16 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">Clothing styles work differently for different body types because clothes create visual lines that interact with your proportions. Understanding those mechanics helps you make faster, smarter choices.</p>
 <p className="mb-6">But the goal is not to follow the guidelines perfectly. The goal is to feel good in what you wear, buy things that actually fit, and stop spending money on clothes that never quite work.</p>
-<p className="mb-6">If you want help doing that without memorizing a style guide, <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> handles the body analysis automatically.</p>
+<p className="mb-6">If you want help doing that without memorizing a style guide, <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> handles the body analysis automatically.</p>
 <p className="mb-6">It reads your proportions from your photo, generates outfit recommendations for any occasion, and shows each look on you through virtual try-on.</p>
 <p className="mb-6">Skip the rules. See the outfit on you. Decide from there.</p>
-<p className="mb-6"><strong>Ready to try it?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez AI free</a></strong> and get your first body-aware outfit recommendation in seconds.</p>
+<p className="mb-6"><strong>Ready to try it?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez AI free</a></strong> and get your first body-aware outfit recommendation in seconds.</p>
 <div className="my-12 p-10 bg-[#080808] text-white rounded-[2rem] text-center shadow-xl relative overflow-hidden">
   <div aria-hidden className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_70%)] pointer-events-none"></div>
   <div className="relative z-10">
     <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to see it on your body?</h4>
     <p className="text-white/70 mb-8 text-lg">Download Slidez AI free and get a body-aware outfit recommendation in seconds.</p>
-    <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+    <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
       Download Free App
     </a>
   </div>
@@ -359,7 +359,7 @@ export default function BlogPost() {
 <p className="mb-6">Belted outfits and fit-and-flare dresses are also strong choices because they create a waist-to-hip contrast the shape does not have naturally.</p>
 <h3 id="how-can-i-find-clothes-that-suit-my-body-type" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How can I find clothes that suit my body type?</h3>
 <p className="mb-6">Start by identifying your body type using measurements (see our guide to the <a href="/blog/body-type-calculator" className="text-black underline decoration-black/20 hover:decoration-black transition-all">body type calculator</a>) and then look for the silhouettes and cuts described in this guide.</p>
-<p className="mb-6">The faster route is to use an AI styling app like <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong>, which analyzes your body type from your photo and generates recommendations automatically, with virtual try-on so you can see the result on you.</p>
+<p className="mb-6">The faster route is to use an AI styling app like <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong>, which analyzes your body type from your photo and generates recommendations automatically, with virtual try-on so you can see the result on you.</p>
 <h3 id="can-i-wear-styles-that-aren-t-recommended-for-my-body-shape" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can I wear styles that aren&apos;t recommended for my body shape?</h3>
 <p className="mb-6">Yes, absolutely. Body type guidelines are starting points, not rules. Any style can work for any body type.</p>
 <p className="mb-6">The guidelines exist to help you filter options quickly. But fashion has always been about expression, not compliance. If a style speaks to you, wear it.</p>
@@ -368,7 +368,7 @@ export default function BlogPost() {
 <p className="mb-6">The most stylish people across every era have come in every body shape imaginable.</p>
 <h3 id="how-do-ai-fashion-apps-recommend-clothes-based-on-body-type" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How do AI fashion apps recommend clothes based on body type?</h3>
 <p className="mb-6">The best AI fashion apps analyze your body type from your uploaded photo, then filter outfit recommendations for cuts and silhouettes that tend to work with your proportions.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> does this automatically. It reads your proportions during styling, generates personalized outfit recommendations, and shows each look through a realistic virtual try-on.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez AI</a></strong> does this automatically. It reads your proportions during styling, generates personalized outfit recommendations, and shows each look through a realistic virtual try-on.</p>
 <h3 id="do-body-type-styling-rules-really-work" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Do body type styling rules really work?</h3>
 <p className="mb-6">They work as guidelines, not guarantees. The rules are based on how visual lines interact with proportions, and that interaction is real. But fit, fabric, color, and personal confidence all matter as much or more than which category your shape falls into.</p>
 <p className="mb-6">Think of the guidelines as a useful shortcut rather than a complete system.</p>
@@ -376,7 +376,7 @@ export default function BlogPost() {
 <p className="mb-6">Take three measurements: bust, waist, and hips. If you can get a fourth, measure your shoulders. Enter those measurements into a body type calculator to get your shape category.</p>
 <p className="mb-6">For a full step-by-step guide, see our post on <a href="/blog/body-type-calculator" className="text-black underline decoration-black/20 hover:decoration-black transition-all">how to find your body shape using a body type calculator</a>.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Want body-aware outfit recommendations without memorizing any guidelines?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez AI free</a></strong> and see your first personalized outfit in seconds.</p>
+<p className="mb-6"><em>Want body-aware outfit recommendations without memorizing any guidelines?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez AI free</a></strong> and see your first personalized outfit in seconds.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="sources" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Sources</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

@@ -221,7 +221,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Dress autumn as a temperature range rather than a temperature. Choose pieces that work across several degrees, layer so you can remove and carry a layer easily, and pick shoes and outerwear that handle rain. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try autumn layers on virtually, so you can see how a look works before the weather tests it.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Dress autumn as a temperature range rather than a temperature. Choose pieces that work across several degrees, layer so you can remove and carry a layer easily, and pick shoes and outerwear that handle rain. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try autumn layers on virtually, so you can see how a look works before the weather tests it.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -373,8 +373,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Autumn dressing works when you stop treating the season as a temperature and start treating it as a range. Choose pieces that span several degrees, make your middle layer the one that comes off, carry a rain layer, and let boots do the seasonal work while the weather catches up.</p>
             <p className="mb-6">The wardrobe transition should be gradual too. Footwear, then outerwear, then base layers, then knitwear, with heavy coats last.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps with the part that is hardest to picture. Try autumn layers on virtually, see how a combination sits on your own body, and check a transitional piece against your wardrobe before buying. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to plan for the weather?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps with the part that is hardest to picture. Try autumn layers on virtually, see how a combination sits on your own body, and check a transitional piece against your wardrobe before buying. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to plan for the weather?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -406,11 +406,11 @@ export default function BlogPost() {
 
             <h3 id="can-ai-help-me-create-autumn-outfit-combinations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me create autumn outfit combinations?</h3>
             <p className="mb-6">Yes, and transitional weather is where it helps most, since the question is usually whether a layered combination works at all.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try autumn layers on virtually and factors your body type into recommendations automatically. It is useful for testing whether summer pieces still work with boots and a jacket before you store them.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try autumn layers on virtually and factors your body type into recommendations automatically. It is useful for testing whether summer pieces still work with boots and a jacket before you store them.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see autumn layers on yourself first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see autumn layers on yourself first?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

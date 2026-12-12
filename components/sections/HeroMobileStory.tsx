@@ -17,7 +17,7 @@ export const STORY_ACT_B = { how: 0.1, ai: 3.15, share: 6.15 } as const;
 
 const EXPLORE_HREF = "/ai-stylist";
 const CREATE_HREF = "/ai-outfit-generator";
-const DOWNLOAD_URL = "https://linkly.link/2FWYm";
+const DOWNLOAD_URL = "/download";
 
 /* The hero stage box in the desktop 1440x900 frame; every annotation reuses those coordinates. */
 const BOX = { x: 510, y: 174, w: 420, h: 650 };
@@ -228,9 +228,6 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
           if (on !== n.on) {
             n.on = on;
             el.style.pointerEvents = on ? "auto" : "none";
-            el.querySelectorAll<HTMLElement>("a, button").forEach((f) => {
-              f.tabIndex = on ? 0 : -1;
-            });
           }
         }
       }
@@ -243,8 +240,28 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
       ask();
     };
 
+    /* Keyboard and screen-reader focus: a control inside a beat that isn't on
+       screen scrolls the story to that beat. Controls stay in the tab order. */
+    const onFocusIn = (e: FocusEvent) => {
+      if (!(e.target instanceof Element) || !root.offsetHeight) return;
+      const holder = e.target.closest<HTMLElement>("[data-in][data-beat]");
+      const n = holder && nodes.find((x) => x.el === holder);
+      const span = pg.offsetHeight - pin.offsetHeight;
+      if (!n || span <= 0) return;
+      const top = pg.getBoundingClientRect().top + window.scrollY;
+      const b = clamp(-pg.getBoundingClientRect().top / span) * STORY_TOTAL_BEATS - HERO_BEATS;
+      const v = win(b, n.a, n.c) * (1 - (n.o === Infinity ? 0 : win(b, n.o, n.p)));
+      if (v > 0.5) return;
+      const target = Math.min(n.c + 0.02, Number.isFinite(n.o) ? (n.c + n.o) / 2 : Infinity);
+      window.scrollTo({
+        top: top + ((target + HERO_BEATS) / STORY_TOTAL_BEATS) * span,
+        behavior: "instant",
+      });
+    };
+
     window.addEventListener("scroll", ask, { passive: true });
     window.addEventListener("resize", remeasure);
+    root.addEventListener("focusin", onFocusIn);
     const ro = new ResizeObserver(remeasure);
     ro.observe(hs);
     ro.observe(root);
@@ -253,6 +270,7 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
     return () => {
       window.removeEventListener("scroll", ask);
       window.removeEventListener("resize", remeasure);
+      root.removeEventListener("focusin", onFocusIn);
       ro.disconnect();
       if (raf) cancelAnimationFrame(raf);
       clearHero();
@@ -385,7 +403,7 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
             <div className="ms-beat" {...beat(2)}>
               <h3>{hws.layerTitle ?? HWS_COPY.layerTitle}</h3>
               <p>{HWS_COPY.layer}</p>
-              <Link className="ms-link" href={EXPLORE_HREF} tabIndex={-1}>
+              <Link className="ms-link" href={EXPLORE_HREF}>
                 Explore AI styling <Arrow />
               </Link>
             </div>
@@ -414,7 +432,7 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
               </ol>
             </div>
             <div className="ms-beat" {...beat(5)}>
-              <Link className="ms-prompt" href={CREATE_HREF} tabIndex={-1} {...at(5.1, 5.4)}>
+              <Link className="ms-prompt" href={CREATE_HREF} {...at(5.1, 5.4)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z" />
                 </svg>
@@ -426,7 +444,7 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
                   <button
                     key={o.label}
                     type="button"
-                    tabIndex={-1}
+                   
                     aria-pressed={occ === i}
                     onClick={() => setOcc(i)}
                   >
@@ -434,7 +452,7 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
                   </button>
                 ))}
               </div>
-              <Link className="ms-link" href={CREATE_HREF} tabIndex={-1} {...at(5.3, 5.55)}>
+              <Link className="ms-link" href={CREATE_HREF} {...at(5.3, 5.55)}>
                 Create an Outfit <Arrow />
               </Link>
             </div>
@@ -472,7 +490,6 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
               <a
                 className="ms-link"
                 href={DOWNLOAD_URL}
-                tabIndex={-1}
                 onClick={trackDownloadClick}
                 data-track="story_share_cta_clicked"
                 {...at(8.35, 8.6)}

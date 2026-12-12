@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { EXPLORE_ENABLED } from "@/lib/features";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import ExploreClient from "@/components/explore/ExploreClient";
@@ -31,6 +33,8 @@ export const metadata: Metadata = {
 };
 
 export default function ExplorePage() {
+  // sample-fixture gallery: preview only, 404 on the live site
+  if (!EXPLORE_ENABLED) notFound();
   return (
     <>
       <Navbar />

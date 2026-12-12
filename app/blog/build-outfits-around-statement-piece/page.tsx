@@ -97,7 +97,7 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> A statement piece is one bold, attention-holding item that anchors an outfit. Build around it with simple, neutral supporting pieces, keep accessories minimal, and limit yourself to one statement per outfit. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try a statement piece on virtually to see how it reads before committing to the look.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> A statement piece is one bold, attention-holding item that anchors an outfit. Build around it with simple, neutral supporting pieces, keep accessories minimal, and limit yourself to one statement per outfit. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try a statement piece on virtually to see how it reads before committing to the look.</p>
 </div>
 <hr className="my-12 border-black/10" />
 <h2 id="what-is-a-statement-piece-in-fashion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">What Is a Statement Piece in Fashion?</h2>
@@ -146,8 +146,8 @@ export default function BlogPost() {
 <hr className="my-12 border-black/10" />
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">A statement piece works when everything else in the outfit is built to support it. Keep the palette simple, limit accessories, balance proportion, and resist the urge to add a second bold element.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes testing a statement piece low-risk. Try it on virtually, see how it reads with pieces you already own, and confirm the balance works before committing to a purchase. The free version includes all core features.</p>
-<p className="mb-6"><strong>Ready to try your next statement piece?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes testing a statement piece low-risk. Try it on virtually, see how it reads with pieces you already own, and confirm the balance works before committing to a purchase. The free version includes all core features.</p>
+<p className="mb-6"><strong>Ready to try your next statement piece?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="frequently-asked-questions-faqs" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Frequently Asked Questions (FAQs)</h2>
 <h3 id="what-is-a-statement-piece-in-fashion" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What is a statement piece in fashion?</h3>
@@ -170,9 +170,9 @@ export default function BlogPost() {
 <p className="mb-6">Proportion also matters. A voluminous statement piece generally pairs better with fitted supporting pieces, which keeps the overall silhouette from feeling overwhelming.</p>
 <h3 id="can-ai-help-me-style-a-statement-piece" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me style a statement piece?</h3>
 <p className="mb-6">Yes. AI styling tools can check whether a statement piece coordinates with your existing wardrobe and suggest supporting pieces that keep the balance right.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> also lets you try a statement piece on virtually, so you can see how the full look reads on your own body before deciding it works.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> also lets you try a statement piece on virtually, so you can see how the full look reads on your own body before deciding it works.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Ready to see a statement piece on yourself first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><em>Ready to see a statement piece on yourself first?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

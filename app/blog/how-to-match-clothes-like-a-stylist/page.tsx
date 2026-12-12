@@ -202,7 +202,7 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Matching clothes well comes down to four things: color relationships, pattern scale, fabric weight, and proportional balance. Learn the rules below, or let <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> apply them automatically and show you the result through virtual try-on.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Matching clothes well comes down to four things: color relationships, pattern scale, fabric weight, and proportional balance. Learn the rules below, or let <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> apply them automatically and show you the result through virtual try-on.</p>
 </div>
 <hr className="my-12 border-black/10" />
 <h2 id="the-basics-of-matching-clothes-like-a-professional-stylist" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">The Basics of Matching Clothes Like a Professional Stylist</h2>
@@ -255,8 +255,8 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">Matching clothes like a professional stylist comes down to controlling a small number of variables well: color relationships, pattern scale, fabric weight, and proportional balance. None of it requires expensive clothing, just deliberate combination.</p>
 <p className="mb-6">The mistakes that undo a good outfit are just as consistent as the rules that make one work, which means they are equally learnable to avoid.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> applies these same principles automatically, learns your specific taste over time, and shows every combination on you through virtual try-on before you commit. The free version includes all core features.</p>
-<p className="mb-6"><strong>Ready to match with confidence?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> applies these same principles automatically, learns your specific taste over time, and shows every combination on you through virtual try-on before you commit. The free version includes all core features.</p>
+<p className="mb-6"><strong>Ready to match with confidence?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="frequently-asked-questions-faqs" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Frequently Asked Questions (FAQs)</h2>
 <h3 id="how-do-professional-stylists-match-clothes" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How do professional stylists match clothes?</h3>
@@ -270,15 +270,15 @@ export default function BlogPost() {
 <p className="mb-6">Beyond that, using an AI tool that checks colour, pattern, and proportion automatically removes the remaining manual effort.</p>
 <h3 id="can-ai-help-me-match-clothes" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me match clothes?</h3>
 <p className="mb-6">Yes. AI fashion tools can evaluate color, pattern, and proportion together, learn which combinations you personally prefer from what you save and dismiss, and show the result through virtual try-on.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> also factors in your body type automatically and works on items you are considering buying, not just clothes you already own.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> also factors in your body type automatically and works on items you are considering buying, not just clothes you already own.</p>
 <h3 id="what-are-the-basic-rules-for-matching-clothes" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What are the basic rules for matching clothes?</h3>
 <p className="mb-6">The core rules are: build around one dominant color with no more than two supporting colors, use only one dominant pattern per outfit, match fabric formality to the occasion, and balance fitted pieces with looser ones rather than pairing two of the same silhouette.</p>
 <p className="mb-6">These are reliable starting points rather than fixed laws. Adjust based on how a combination actually looks on you.</p>
 <h3 id="which-app-is-best-for-creating-outfit-combinations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Which app is best for creating outfit combinations?</h3>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest option for verifying combinations before committing, since it applies color, pattern, and proportion rules automatically and shows the result through virtual try-on, including for pieces you do not yet own.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest option for verifying combinations before committing, since it applies color, pattern, and proportion rules automatically and shows the result through virtual try-on, including for pieces you do not yet own.</p>
 <p className="mb-6"><em>For a full comparison, see our guide on <a href="/blog/outfit-combinations-with-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">how to create outfit combinations with AI</a>.</em></p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Ready to see your next combination before you wear it?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><em>Ready to see your next combination before you wear it?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

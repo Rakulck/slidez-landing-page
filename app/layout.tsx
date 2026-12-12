@@ -31,8 +31,7 @@ const bodoniModa = Bodoni_Moda({
 const BASE_URL = "https://www.slidez.social";
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.Slidez.app&pcampaignid=web_share";
 const CHROME_EXTENSION_URL = "https://chromewebstore.google.com/detail/kdcmgmfnnheiegkakcbkdolehlgdlaak?utm_source=item-share-cb";
-// TODO: replace with the live App Store URL once the iOS app is published, then add it to sameAs/appStore fields below.
-const APP_STORE_URL = "";
+const APP_STORE_URL = "https://apps.apple.com/us/app/slidez-ai-fashion-stylist/id6777857331";
 
 const TITLE = "Slidez: AI Fashion Stylist & Clothing Discovery";
 const DESCRIPTION =

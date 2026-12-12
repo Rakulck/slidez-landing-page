@@ -243,7 +243,7 @@ export default function BlogPost() {
                 <p className="text-[17px] text-black/80 m-0 leading-relaxed">
                   Style new clothes before buying by checking coordination with your wardrobe, testing the fit and color on your own body through virtual try-on, and picturing a specific occasion for the piece.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     className="text-black font-semibold underline underline-offset-4 decoration-black/30 hover:decoration-black transition-all"
                   >
                     Slidez
@@ -254,7 +254,7 @@ export default function BlogPost() {
 
               <div className="text-center my-10">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
                 >
                   Download Slidez Free
@@ -710,7 +710,7 @@ export default function BlogPost() {
               <p className="mb-6">
                 <strong className="text-black">
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     className="underline decoration-black/20 hover:decoration-black transition-all"
                   >
                     Slidez
@@ -730,7 +730,7 @@ export default function BlogPost() {
                     Experience virtual try-on from any store with Slidez. Zero guesswork, zero regret.
                   </p>
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]"
                   >
                     Download Slidez Free
@@ -750,7 +750,7 @@ export default function BlogPost() {
                   <p className="text-black/70">
                     Check whether the piece coordinates with at least three things you already own, name a specific occasion for it, and use virtual try-on to see it on your actual body before adding it to cart. Tools like{" "}
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href="/download"
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       Slidez
@@ -801,7 +801,7 @@ export default function BlogPost() {
                   </h4>
                   <p className="text-black/70">
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href="/download"
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       Slidez

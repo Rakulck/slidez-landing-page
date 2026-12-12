@@ -77,7 +77,7 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> A capsule wardrobe is a small, curated set of versatile pieces that mix and match into many outfits. Build one by defining your style, choosing essentials, and testing combinations before you buy. AI tools like <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> speed this up by learning your taste and letting you try pieces on virtually, so you only add items that genuinely earn their place.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> A capsule wardrobe is a small, curated set of versatile pieces that mix and match into many outfits. Build one by defining your style, choosing essentials, and testing combinations before you buy. AI tools like <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> speed this up by learning your taste and letting you try pieces on virtually, so you only add items that genuinely earn their place.</p>
 </div>
 <hr className="my-12 border-black/10" />
 <h2 id="what-is-a-capsule-wardrobe" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">What Is a Capsule Wardrobe?</h2>
@@ -176,7 +176,7 @@ export default function BlogPost() {
 <hr className="my-12 border-black/10" />
 <h2 id="best-ai-styling-tools-for-capsule-wardrobe-planning" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Best AI Styling Tools for Capsule Wardrobe Planning</h2>
 <p className="mb-6">Different tools serve different parts of the process.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest option for building a capsule, because it works before pieces reach your closet. It analyzes your body from your photo during styling, recommends outfits for any occasion, and shows every look through realistic virtual try-on. The Chrome extension lets you try items from any store, and social import pulls inspiration from Pinterest, TikTok, and Instagram. The free version includes all core features, with a Pro tier for unlimited try-ons.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest option for building a capsule, because it works before pieces reach your closet. It analyzes your body from your photo during styling, recommends outfits for any occasion, and shows every look through realistic virtual try-on. The Chrome extension lets you try items from any store, and social import pulls inspiration from Pinterest, TikTok, and Instagram. The free version includes all core features, with a Pro tier for unlimited try-ons.</p>
 <p className="mb-6"><strong>Cladwell</strong> is built specifically around capsule methodology, generating outfit suggestions from a deliberately small wardrobe.</p>
 <p className="mb-6"><strong>Acloset</strong> and <strong>Whering</strong> are wardrobe-first tools. They excel at digitizing clothes you already own and tracking wear frequency.</p>
 <p className="mb-6"><strong>Stylebook</strong> offers deep manual control and detailed wardrobe analytics for people who want to track cost per wear precisely.</p>
@@ -197,11 +197,11 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">A <strong>capsule wardrobe</strong> is not about deprivation. It is about only owning clothes that work, and wearing all of them.</p>
 <p className="mb-6">The concept has survived fifty years because the logic holds. Fewer pieces, chosen deliberately and coordinated intentionally, genuinely produce more wearable outfits than a crowded closet.</p>
-<p className="mb-6">What has changed is the planning. AI styling tools remove the guesswork that made capsules hard to build. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> learns your style, analyzes your body during styling, and lets you try any piece on virtually before it joins your capsule.</p>
+<p className="mb-6">What has changed is the planning. AI styling tools remove the guesswork that made capsules hard to build. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> learns your style, analyzes your body during styling, and lets you try any piece on virtually before it joins your capsule.</p>
 <p className="mb-6">Build it once, properly, and getting dressed stops being a decision at all.</p>
 <div className="text-center my-8">
   <p className="mb-6"><strong>Ready to build yours?</strong></p>
-  <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+  <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
     Download Slidez Free
   </a>
 </div>
@@ -218,17 +218,17 @@ export default function BlogPost() {
 <p className="mb-6">They remove the guesswork that makes capsules hard to plan. Instead of hoping pieces coordinate, you see the result before committing.</p>
 <h3 id="can-ai-recommend-capsule-wardrobe-essentials" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI recommend capsule wardrobe essentials?</h3>
 <p className="mb-6">Yes. AI styling tools learn which colors, cuts, and silhouettes you consistently prefer, then recommend versatile pieces that fit those patterns and coordinate with what you already own.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> goes further by analyzing your body from your photo during styling, so its recommendations account for your proportions automatically, and letting you try each candidate on before you buy.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> goes further by analyzing your body from your photo during styling, so its recommendations account for your proportions automatically, and letting you try each candidate on before you buy.</p>
 <h3 id="what-are-the-benefits-of-a-capsule-wardrobe" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What are the benefits of a capsule wardrobe?</h3>
 <p className="mb-6">The main benefits are less decision fatigue, more outfits from fewer clothes, less wasted money on unworn items, a lower environmental footprint, and a clearer sense of personal style.</p>
 <p className="mb-6">The practical payoff is faster mornings. When everything in your closet coordinates, there is no wrong choice.</p>
 <h3 id="which-ai-styling-tools-are-best-for-capsule-wardrobe-planning" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Which AI styling tools are best for capsule wardrobe planning?</h3>
-<p className="mb-6">It depends which part of the process you need help with. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is strongest for building a capsule, since it helps you decide what belongs before you buy, with virtual try-on and a Chrome extension that works on any store.</p>
+<p className="mb-6">It depends which part of the process you need help with. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is strongest for building a capsule, since it helps you decide what belongs before you buy, with virtual try-on and a Chrome extension that works on any store.</p>
 <p className="mb-6">Cladwell is built around capsule methodology specifically. Acloset and Whering are better for digitizing and tracking clothes you already own. Stylebook suits people who want detailed cost-per-wear analytics.</p>
 <hr className="my-12 border-black/10" />
 <div className="text-center my-8">
   <p className="mb-6"><em>Ready to build a wardrobe where everything works together?</em></p>
-  <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+  <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
     Download Slidez Free
   </a>
   <p className="mt-6">Test every piece before it joins your capsule.</p>

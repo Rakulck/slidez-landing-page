@@ -1,8 +1,22 @@
 import type { NextConfig } from "next";
 
-const isProduction = process.env.VERCEL_ENV === "production";
+// The preview project (slidez-landing-preview.vercel.app) also builds with
+// VERCEL_ENV=production, so the Vercel environment alone cannot tell the live
+// site from a preview. Compare the project's production domain as well.
+// SITE_ENV=live|preview overrides the detection if it ever needs pinning.
+const LIVE_DOMAIN = /^(www\.)?slidez\.social$/;
+const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const isLiveSite =
+  process.env.SITE_ENV === "live" ||
+  (process.env.SITE_ENV !== "preview" &&
+    process.env.VERCEL_ENV === "production" &&
+    (!productionDomain || LIVE_DOMAIN.test(productionDomain)));
 
 const nextConfig: NextConfig = {
+  env: {
+    // Explore runs on sample fixtures: keep it off the live site.
+    NEXT_PUBLIC_EXPLORE_ENABLED: isLiveSite ? "false" : "true",
+  },
   turbopack: {
     root: __dirname,
   },
@@ -43,7 +57,7 @@ const nextConfig: NextConfig = {
             value:
               '</.well-known/ai-catalog.json>; rel="ai-catalog", </.well-known/api-catalog>; rel="api-catalog", </.well-known/agent-card.json>; rel="service-desc", </llms.txt>; rel="describedby"',
           },
-          ...(!isProduction
+          ...(!isLiveSite
             ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
             : []),
         ],

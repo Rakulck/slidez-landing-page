@@ -222,7 +222,7 @@ export default function BlogPost() {
 <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
   <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
   <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Fall menswear is about fabric weight and texture rather than new silhouettes. Build on flannel, wool, denim, and knitwear in a tight earth-tone palette, layer thin to thick to avoid bulk, and anchor with leather or suede boots. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try fall layers on virtually before buying, so you can see how they sit on your own frame.</p>
+  <p className="text-[17px] text-black/70 m-0 leading-relaxed"> Fall menswear is about fabric weight and texture rather than new silhouettes. Build on flannel, wool, denim, and knitwear in a tight earth-tone palette, layer thin to thick to avoid bulk, and anchor with leather or suede boots. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try fall layers on virtually before buying, so you can see how they sit on your own frame.</p>
 </div>
 <hr className="my-12 border-black/10" />
 <h2 id="why-fall-is-a-great-season-for-men-s-fashion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Why Fall Is a Great Season for Men&apos;s Fashion</h2>
@@ -362,8 +362,8 @@ export default function BlogPost() {
 <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
 <p className="mb-6">Men&apos;s fall dressing is a fabric problem more than a styling problem. Get the weights and textures right, keep the palette tight, layer thin to thick without breaking the shoulder line, and anchor everything with good boots.</p>
 <p className="mb-6">A dozen well-chosen pieces produce most of the season once they share a palette and differ in texture.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> takes the guesswork out of the layering part. Try fall looks on virtually, check how layers sit on your own frame, and confirm a piece works with your wardrobe before buying. The free version includes all core features.</p>
-<p className="mb-6"><strong>Ready to plan your fall rotation?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> takes the guesswork out of the layering part. Try fall looks on virtually, check how layers sit on your own frame, and confirm a piece works with your wardrobe before buying. The free version includes all core features.</p>
+<p className="mb-6"><strong>Ready to plan your fall rotation?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="frequently-asked-questions-faqs" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Frequently Asked Questions (FAQs)</h2>
 <h3 id="what-are-the-best-fall-outfit-ideas-for-men" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What are the best fall outfit ideas for men?</h3>
@@ -386,9 +386,9 @@ export default function BlogPost() {
 <p className="mb-6">Clean leather sneakers keep casual outfits from getting heavy, and for dressier occasions a rubber-soled derby or boot gives the formality of a dress shoe with better grip in wet weather.</p>
 <h3 id="can-ai-help-men-create-fall-outfit-combinations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help men create fall outfit combinations?</h3>
 <p className="mb-6">Yes, and layered outfits are where it helps most, since bulk and proportion are hard to judge until you are wearing every layer at once.</p>
-<p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered fall looks on virtually and factors your body type into its recommendations automatically, so you can check whether a knit works under a jacket before buying either.</p>
+<p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try layered fall looks on virtually and factors your body type into its recommendations automatically, so you can check whether a knit works under a jacket before buying either.</p>
 <hr className="my-12 border-black/10" />
-<p className="mb-6"><em>Ready to see fall layers on yourself first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+<p className="mb-6"><em>Ready to see fall layers on yourself first?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 <hr className="my-12 border-black/10" />
 <h2 id="references" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">References</h2>
 <ol className="list-decimal pl-6 mb-8 space-y-3 text-black/70">

@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { trackDownloadClick } from "@/lib/gtag";
 import "./share-inspiration.css";
 
-const DOWNLOAD_URL = "https://linkly.link/2FWYm";
+const DOWNLOAD_URL = "/download";
 
 type Gender = "w" | "m";
 
@@ -262,11 +262,9 @@ export const ShareInspirationOverlay = forwardRef<
 
         root.style.opacity = String(op);
         root.style.pointerEvents = interactive && op > 0.5 ? "auto" : "none";
-        root.setAttribute("aria-hidden", op < 0.05 ? "true" : "false");
 
         const canClick = interactive && op > 0.5;
         cta.style.pointerEvents = canClick ? "auto" : "none";
-        cta.tabIndex = canClick ? 0 : -1;
 
         if (fallbackModelRef.current) {
           fallbackModelRef.current.style.opacity = showFallbackModel
@@ -405,7 +403,6 @@ export const ShareInspirationOverlay = forwardRef<
         className="shi-overlay"
         data-screen-label="Share inspiration"
         aria-labelledby="shi-h-desktop"
-        aria-hidden="true"
       >
         <header className="shi-head">
           <p className="shi-eyebrow">SHARE INSPIRATION</p>
@@ -722,7 +719,6 @@ export const ShareInspirationOverlay = forwardRef<
           href={DOWNLOAD_URL}
           onClick={trackDownloadClick}
           data-track="share_inspiration_cta_clicked"
-          tabIndex={-1}
         >
           Get the App <ArrowIcon />
         </a>

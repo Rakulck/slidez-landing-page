@@ -252,7 +252,7 @@ export default function LoginPage() {
           <p className="mt-7 text-center text-[12px] text-white/30">
             Don&apos;t have an account?{" "}
             <a
-              href="https://linkly.link/2FWYm"
+              href="/download"
               className="text-white/60 hover:text-white underline underline-offset-2 transition-colors duration-150"
             >
               Download the app

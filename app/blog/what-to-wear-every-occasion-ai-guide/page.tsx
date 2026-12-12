@@ -247,7 +247,7 @@ export default function BlogPost() {
               <p className="text-[17px] text-black/70 m-0 leading-relaxed">
                 Different occasions call for different levels of formality, coverage, and tone. This guide breaks down what to wear for work, casual, and special events, and shows how an AI outfit planner like{" "}
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -261,7 +261,7 @@ export default function BlogPost() {
             {/* CTA Button */}
             <div className="text-center my-10">
               <a
-                href="https://hoihf7.short.gy/slidez-ai"
+                href="/download"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
@@ -682,7 +682,7 @@ export default function BlogPost() {
             <p className="mb-6">
               <strong>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -712,7 +712,7 @@ export default function BlogPost() {
                 </p>
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:bg-white/90 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
@@ -764,7 +764,7 @@ export default function BlogPost() {
                 <p className="text-black/70 text-base leading-relaxed m-0">
                   Yes. Good AI planners learn your style from the looks you save, wear, and dismiss, so recommendations increasingly reflect your actual taste rather than generic advice.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all"
@@ -787,7 +787,7 @@ export default function BlogPost() {
                 <p className="text-black/70 text-base leading-relaxed m-0">
                   It depends what you need.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all"

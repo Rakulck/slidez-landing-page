@@ -69,8 +69,31 @@ function htmlToMarkdown(html: string): string {
   return text;
 }
 
+// Host-based guards, independent of how a deployment was built:
+// - the live domains never serve the sample-fixture Explore gallery
+// - anything on *.vercel.app (previews, deployment URLs) is kept out of search
+const LIVE_HOST = /^(www\.)?slidez\.social$/;
+
+function protectPreview(request: NextRequest, response: NextResponse) {
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  if (host.endsWith(".vercel.app")) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return response;
+}
+
 export async function middleware(request: NextRequest) {
+  const response = await handle(request);
+  return protectPreview(request, response);
+}
+
+async function handle(request: NextRequest): Promise<NextResponse> {
   const pathname = request.nextUrl.pathname;
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+
+  if (LIVE_HOST.test(host) && (pathname === "/explore" || pathname.startsWith("/explore/"))) {
+    return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
+  }
 
   if (GONE_PATHS.has(pathname)) {
     return new NextResponse(null, { status: 410 });

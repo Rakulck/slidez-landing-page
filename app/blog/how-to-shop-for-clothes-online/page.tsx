@@ -222,7 +222,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Shop online well by reading the product page in detail, checking flat measurements instead of trusting the size label, confirming the piece matches clothes you already own, and visualizing it on yourself before buying. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try items on virtually from any online store, so you see the piece on your body before it ships.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Shop online well by reading the product page in detail, checking flat measurements instead of trusting the size label, confirming the piece matches clothes you already own, and visualizing it on yourself before buying. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try items on virtually from any online store, so you see the piece on your body before it ships.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -321,8 +321,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Shopping for clothes online works when you treat the listing as a document to read rather than an image to react to.</p>
             <p className="mb-6">Check garment measurements against something you already own, read the fabric composition and model reference, confirm the piece coordinates with your existing wardrobe, and see it on yourself before paying.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> handles the last step directly. Try items on virtually from any online store through the Chrome extension, see how the piece reads on your own body, and confirm it works with what you already own before the order goes through. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to see clothes on yourself before you buy?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> handles the last step directly. Try items on virtually from any online store through the Chrome extension, see how the piece reads on your own body, and confirm it works with what you already own before the order goes through. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to see clothes on yourself before you buy?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             {/* Dark CTA Banner */}
             <div className="my-12 p-10 bg-[#080808] text-white rounded-[2rem] text-center shadow-xl relative overflow-hidden">
@@ -330,7 +330,7 @@ export default function BlogPost() {
               <div className="relative z-10">
                 <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to see clothes on yourself before buying?</h4>
                 <p className="text-white/70 mb-8 text-lg">Download Slidez free and try on items from any store while you browse.</p>
-                <a href="https://hoihf7.short.gy/slidez-ai" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
+                <a href="/download" className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]">
                   Download Free Extension
                 </a>
               </div>
@@ -365,11 +365,11 @@ export default function BlogPost() {
             
             <h3 id="can-ai-help-me-choose-clothes-when-shopping-online" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me choose clothes when shopping online?</h3>
             <p className="mb-6">Yes. AI styling tools can account for your body type, suggest pieces that coordinate with what you already own, and render a garment on your own body before you buy.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this from the shopping side specifically. Its Chrome extension works on any online store, and its AI stylist factors your body type into recommendations automatically, with no quiz or measurements required.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this from the shopping side specifically. Its Chrome extension works on any online store, and its AI stylist factors your body type into recommendations automatically, with no quiz or measurements required.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to stop guessing at checkout?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to stop guessing at checkout?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

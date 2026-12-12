@@ -582,7 +582,7 @@ export default function Page() {
                 </div>
 
                 <a
-                  href="https://linkly.link/2FWYm"
+                  href="/download"
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-black text-white text-sm font-semibold rounded-full hover:bg-black/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
                 >
                   Try Virtual Dressing Room
@@ -649,7 +649,7 @@ export default function Page() {
               Explore limitless outfit combinations, style clothes from your closet, and try on new looks virtually in seconds.
             </p>
             <a
-              href="https://linkly.link/2FWYm"
+              href="/download"
               className="inline-flex items-center gap-2 px-9 py-4 bg-white text-black text-sm font-semibold rounded-full shadow-[0_2px_16px_rgba(255,255,255,0.28),0_1px_4px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.05] hover:-translate-y-px active:scale-[0.97] transition-all duration-200"
             >
               Open Slidez AI Outfit Generator

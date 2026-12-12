@@ -254,7 +254,7 @@ export default function BlogPost() {
                 <p className="text-[17px] text-black/80 m-0 leading-relaxed">
                   Personal style is the consistent, recognisable way you express yourself through clothing. You find it by studying what you already wear and love, identifying the patterns, and building outfits around those patterns.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     className="text-black font-semibold underline underline-offset-4 decoration-black/30 hover:decoration-black transition-all"
                   >
                     Slidez
@@ -265,7 +265,7 @@ export default function BlogPost() {
 
               <div className="text-center my-10">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
                 >
                   Download Slidez Free
@@ -810,7 +810,7 @@ export default function BlogPost() {
               </p>
               <p className="mb-8">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   className="text-black font-semibold underline underline-offset-4 decoration-black/30 hover:decoration-black"
                 >
                   Slidez
@@ -824,7 +824,7 @@ export default function BlogPost() {
                   Import looks from social media, see them on your body with virtual try-on, and let AI discover your aesthetic.
                 </p>
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
                 >
                   Download Slidez Free
@@ -893,7 +893,7 @@ export default function BlogPost() {
                   <p className="text-black/70 m-0 leading-relaxed">
                     Yes, mainly by speeding up the pattern-recognition part. AI styling tools learn your preferences from what you save and dismiss, often surfacing consistencies in your taste before you have consciously noticed them yourself.{" "}
                     <a
-                      href="https://hoihf7.short.gy/slidez-ai"
+                      href="/download"
                       className="text-black font-semibold underline underline-offset-4 decoration-black/20 hover:decoration-black"
                     >
                       Slidez

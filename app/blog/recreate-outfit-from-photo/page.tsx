@@ -236,7 +236,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Recreate an outfit from a photo by breaking it into individual garments first, then searching each one by image rather than by description. Prioritize the two or three pieces that define the look. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you import looks from Pinterest, TikTok, and Instagram and try them on virtually before you buy.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Recreate an outfit from a photo by breaking it into individual garments first, then searching each one by image rather than by description. Prioritize the two or three pieces that define the look. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you import looks from Pinterest, TikTok, and Instagram and try them on virtually before you buy.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -388,15 +388,15 @@ export default function BlogPost() {
             <p className="mb-6"><strong>50+ integrated brands.</strong> Including H&amp;M, Zara, Tommy Hilfiger, and Calvin Klein, which covers much of the affordable-alternative territory.</p>
             <p className="mb-6"><strong>Save and sync.</strong> Keep looks across phone and desktop, so you can research on one and shop on the other.</p>
             <p className="mb-6">The free version includes all core features, with a Pro tier for unlimited try-ons.</p>
-            <p className="mb-6"><strong>Ready to turn your saved looks into outfits?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong>Ready to turn your saved looks into outfits?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Recreating an outfit from a photo is a sourcing problem, not a styling one. Break the image into separate garments, identify which two or three actually define the look, search by cropped image rather than by vague description, and substitute freely on everything else.</p>
             <p className="mb-6">Then check the combination on yourself before buying, because the proportions in the original photo belong to the person in it.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> shortens the whole process. Import looks from Pinterest, TikTok, or Instagram, try the pieces on virtually, and confirm the outfit works on your body before anything ships.</p>
-            <p className="mb-6"><strong>Ready to recreate your first look?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> shortens the whole process. Import looks from Pinterest, TikTok, or Instagram, try the pieces on virtually, and confirm the outfit works on your body before anything ships.</p>
+            <p className="mb-6"><strong>Ready to recreate your first look?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -416,7 +416,7 @@ export default function BlogPost() {
 
             <h3 id="how-can-i-find-an-outfit-i-saw-on-instagram" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How can I find an outfit I saw on Instagram?</h3>
             <p className="mb-6">Check the caption and comments first, since someone has usually already asked and many creators tag the brands they are wearing. That is faster than any search tool when it works.</p>
-            <p className="mb-6">If not, screenshot the post, crop to one garment, and run a reverse image search. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> also lets you import looks from Instagram, TikTok, and Pinterest directly and try them on.</p>
+            <p className="mb-6">If not, screenshot the post, crop to one garment, and run a reverse image search. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> also lets you import looks from Instagram, TikTok, and Pinterest directly and try them on.</p>
 
             <h3 id="can-i-find-individual-clothing-items-from-an-outfit-photo" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can I find individual clothing items from an outfit photo?</h3>
             <p className="mb-6">Yes, and this is the correct approach rather than searching the outfit as a whole. Computer vision can detect and segment separate garments within a single image, which is what visual search tools use.</p>
@@ -432,11 +432,11 @@ export default function BlogPost() {
 
             <h3 id="can-i-virtually-try-on-similar-clothes-before-buying-them" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can I virtually try on similar clothes before buying them?</h3>
             <p className="mb-6">Yes, and it is worth doing when recreating an outfit, because buying piece by piece means each item is judged alone and the combination never gets checked.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> renders the pieces on your own body rather than the original model&apos;s, so you can confirm the proportions work on your frame before anything ships.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> renders the pieces on your own body rather than the original model&apos;s, so you can confirm the proportions work on your frame before anything ships.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see a saved look on yourself?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see a saved look on yourself?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

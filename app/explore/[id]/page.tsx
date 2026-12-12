@@ -4,6 +4,7 @@ import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import LookScreen from "@/components/explore/LookScreen";
 import { getLook } from "@/lib/explore-looks";
+import { EXPLORE_ENABLED } from "@/lib/features";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LookPage({ params, searchParams }: Props) {
+  if (!EXPLORE_ENABLED) notFound();
   const look = getLook((await params).id);
   if (!look) notFound();
   const { o } = await searchParams;

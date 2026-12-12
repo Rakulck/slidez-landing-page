@@ -205,13 +205,13 @@ export default function BlogPost() {
                 <div className="absolute top-0 left-0 w-1 h-full bg-black/80" />
                 <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
                 <p className="text-[17px] text-black/70 m-0 leading-relaxed">
-                  Outfit planner apps let you build and test looks digitally, so you buy pieces that actually work with your wardrobe. <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> leads for pre-purchase planning thanks to virtual try-on and a Chrome extension that works on any store. Alta, Fitted, Style DNA, Ensemble, Acloset, and Whering each solve a different part of the problem.
+                  Outfit planner apps let you build and test looks digitally, so you buy pieces that actually work with your wardrobe. <strong><a href="/download" target="_blank" rel="noopener noreferrer" className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> leads for pre-purchase planning thanks to virtual try-on and a Chrome extension that works on any store. Alta, Fitted, Style DNA, Ensemble, Acloset, and Whering each solve a different part of the problem.
                 </p>
               </div>
 
               <div className="text-center my-10">
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
@@ -431,7 +431,7 @@ export default function BlogPost() {
 
                 <div className="mt-6 mb-2">
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-sm font-bold text-black underline decoration-black/30 hover:decoration-black transition-all"
@@ -895,7 +895,7 @@ export default function BlogPost() {
                   <span className="text-xl shrink-0 mt-0.5">👉</span>
                   <div>
                     <strong className="text-black block mb-1">If you keep buying clothes that do not work out:</strong>
-                    <p className="text-sm text-black/70 m-0">The problem happens before purchase, and <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> is the only option here built for that moment.</p>
+                    <p className="text-sm text-black/70 m-0">The problem happens before purchase, and <strong><a href="/download" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> is the only option here built for that moment.</p>
                   </div>
                 </div>
 
@@ -957,7 +957,7 @@ export default function BlogPost() {
                 Alta, Fitted, Style DNA, Ensemble, Acloset, and Whering all do useful work on the wardrobe you already have.
               </p>
               <p className="mb-6">
-                <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> works one step earlier, on the clothes you are still deciding about. It generates outfits for any occasion, reads your body type from your photo during styling, and shows every look on you through virtual try-on. The Chrome extension works across any online store, and you can import inspiration from Pinterest, TikTok, and Instagram.
+                <strong><a href="/download" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> works one step earlier, on the clothes you are still deciding about. It generates outfits for any occasion, reads your body type from your photo during styling, and shows every look on you through virtual try-on. The Chrome extension works across any online store, and you can import inspiration from Pinterest, TikTok, and Instagram.
               </p>
               <p className="mb-8">
                 The free version includes all core features.
@@ -970,7 +970,7 @@ export default function BlogPost() {
                   <h4 className="text-3xl font-bold mb-4 tracking-tight">Ready to plan before you buy?</h4>
                   <p className="text-white/70 mb-8 text-lg">Download Slidez free and test outfits on your body before purchasing.</p>
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_4px_20px_rgba(255,255,255,0.25)]"
@@ -990,7 +990,7 @@ export default function BlogPost() {
                 <div>
                   <h4 className="text-xl font-bold text-black mb-3">What is the best app for planning outfits before shopping?</h4>
                   <p className="text-black/70">
-                    <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> is the strongest option for planning outfits before you shop, because it works on clothes you do not yet own. Its Chrome extension lets you try items on from any online store while browsing. Most other outfit planners, including Alta and Acloset, are designed around clothes already in your wardrobe, which makes them better for using what you have than for vetting what you are about to buy.
+                    <strong><a href="/download" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black">Slidez</a></strong> is the strongest option for planning outfits before you shop, because it works on clothes you do not yet own. Its Chrome extension lets you try items on from any online store while browsing. Most other outfit planners, including Alta and Acloset, are designed around clothes already in your wardrobe, which makes them better for using what you have than for vetting what you are about to buy.
                   </p>
                 </div>
 

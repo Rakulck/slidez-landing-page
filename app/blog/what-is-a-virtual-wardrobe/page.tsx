@@ -77,7 +77,7 @@ export default function BlogPost() {
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
               <p className="text-[17px] text-black/70 m-0 leading-relaxed">
-                A virtual wardrobe is a digital record of your clothing, stored in an app, that lets you see everything you own, plan outfits, and shop smarter. It works through photos, AI tagging, and outfit-generation tools. <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> adds a layer most virtual wardrobes lack: AI styling and virtual try-on for pieces you do not own yet.
+                A virtual wardrobe is a digital record of your clothing, stored in an app, that lets you see everything you own, plan outfits, and shop smarter. It works through photos, AI tagging, and outfit-generation tools. <strong><a href="/download" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> adds a layer most virtual wardrobes lack: AI styling and virtual try-on for pieces you do not own yet.
               </p>
             </div>
 
@@ -143,7 +143,7 @@ export default function BlogPost() {
             <p className="mb-6">AI has changed what a virtual wardrobe can do, moving it from a static inventory to an active styling tool.</p>
             <p className="mb-6"><strong>Automated cataloging.</strong> Manual photographing and tagging used to be the main friction point. Computer vision has largely removed it. <a href="https://pefamati.blog/topics/detail/32024431/" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Vogue Business</a> reports that AI-powered cataloging has drastically reduced the effort of digitizing a wardrobe, turning physical closets into data-powered tools for outfit planning and conscious consumption.</p>
             <p className="mb-6"><strong>Generative outfit assembly.</strong> Rather than only pairing visually similar items, newer systems model genuine outfit compatibility, assembling coordinated looks from an inventory. <a href="https://arxiv.org/abs/2508.11105" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Research on Hybrid-Hierarchical Graph Attention Networks</a> shows that modern AI has moved beyond visual similarity, using multi-tier graph structures to understand true stylistic compatibility and assemble personalized, cohesive outfits.</p>
-            <p className="mb-6"><strong>Body-aware styling.</strong> Some tools analyze body proportions from a photo and factor them into recommendations, so suggestions account for how a piece will actually fit. <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this automatically during styling, with no measurements required.</p>
+            <p className="mb-6"><strong>Body-aware styling.</strong> Some tools analyze body proportions from a photo and factor them into recommendations, so suggestions account for how a piece will actually fit. <strong><a href="/download" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> does this automatically during styling, with no measurements required.</p>
             <p className="mb-6"><strong>Virtual try-on for new purchases.</strong> The most useful extension of a virtual wardrobe is trying on clothes you do not yet own. Slidez&apos;s Chrome extension lets you try on items from any online store while browsing, and its social import feature pulls outfits from Pinterest, TikTok, and Instagram to test before buying.</p>
             <p className="mb-6"><strong>Conversational styling.</strong> Describing what you need in plain language and getting a suggestion back is becoming the standard interaction model. <a href="https://www.mckinsey.com/industries/retail/our-insights/state-of-fashion-2024" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">McKinsey&apos;s State of Fashion 2024 report</a> found that 73% of fashion executives are prioritizing generative AI, with 62% already using it for applications including conversational shopping assistance.</p>
             <p className="mb-6">This is the real distinction worth understanding: most virtual wardrobe apps focus on organizing what you already own. AI styling tools like Slidez extend that into what you are about to buy, which is where a large share of wardrobe problems actually start.</p>
@@ -154,12 +154,12 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">A <strong>virtual wardrobe</strong> turns a closet you cannot fully see into an inventory you can search, plan from, and build outfits with. The mechanics are simple: photograph, tag, combine. What AI adds on top is what makes it genuinely useful day to day.</p>
             <p className="mb-6">Dedicated wardrobe apps like Acloset, Whering, and Stylebook are strong choices for digitizing and tracking what you already own.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> works at the other end of the problem, letting you try on and style pieces before they ever enter your closet, with AI-generated outfit ideas and virtual try-on built in.</p>
+            <p className="mb-6"><strong><a href="/download" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> works at the other end of the problem, letting you try on and style pieces before they ever enter your closet, with AI-generated outfit ideas and virtual try-on built in.</p>
             <p className="mb-6">Many people get the most value from using both. The free Slidez version includes all core features.</p>
 
             <div className="text-center my-8">
               <p className="mb-6"><strong>Ready to try it?</strong></p>
-              <a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+              <a href="/download" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                 Download Slidez Free
               </a>
             </div>
@@ -182,7 +182,7 @@ export default function BlogPost() {
 
             <h3 id="can-a-virtual-wardrobe-help-me-plan-outfits" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can a virtual wardrobe help me plan outfits?</h3>
             <p className="mb-6">Yes, and this is one of its strongest advantages. Testing combinations on screen takes seconds compared to physically pulling pieces out of a closet.</p>
-            <p className="mb-6">AI-powered tools go further and generate outfit suggestions automatically. <strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> recommends complete looks for any occasion and shows each one through virtual try-on.</p>
+            <p className="mb-6">AI-powered tools go further and generate outfit suggestions automatically. <strong><a href="/download" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> recommends complete looks for any occasion and shows each one through virtual try-on.</p>
 
             <h3 id="are-virtual-wardrobe-apps-worth-using" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Are virtual wardrobe apps worth using?</h3>
             <p className="mb-6">For most people with a reasonably sized wardrobe, yes. The time saved on outfit planning and the money saved on avoided duplicate purchases tend to outweigh the setup effort within a few weeks.</p>
@@ -190,12 +190,12 @@ export default function BlogPost() {
 
             <h3 id="what-is-the-best-virtual-wardrobe-app" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">What is the best virtual wardrobe app?</h3>
             <p className="mb-6">It depends on which problem you want solved. Acloset, Whering, and Stylebook are strong for digitizing and tracking clothes you already own.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest choice for the styling and shopping side, offering AI-generated outfit ideas, automatic body-aware recommendations, and virtual try-on for items from any online store. Many people use one of each.</p>
+            <p className="mb-6"><strong><a href="/download" target="_blank" rel="noopener noreferrer" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> is the strongest choice for the styling and shopping side, offering AI-generated outfit ideas, automatic body-aware recommendations, and virtual try-on for items from any online store. Many people use one of each.</p>
             <p className="mb-6"><em>For a full comparison, see our guide to the <Link href="/blog/best-virtual-closet-apps" className="text-black underline decoration-black/20 hover:decoration-black transition-all">best virtual closet apps</Link>.</em></p>
 
             <div className="text-center my-8">
               <p className="mb-6"><em>Want to see how a piece will look before it joins your wardrobe?</em></p>
-              <a href="https://hoihf7.short.gy/slidez-ai" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
+              <a href="/download" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
                 Download Slidez Free
               </a>
             </div>

@@ -238,7 +238,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Business casual means professional without a suit: tailored bottoms, a collared shirt or fine knit, and leather shoes. The boundaries (jeans, sneakers, no tie) depend entirely on your industry. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try work outfits on virtually before buying.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Business casual means professional without a suit: tailored bottoms, a collared shirt or fine knit, and leather shoes. The boundaries (jeans, sneakers, no tie) depend entirely on your industry. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try work outfits on virtually before buying.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -469,8 +469,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Business casual is professional without a suit, and the core is simple: tailored bottoms, a collared shirt or fine knit, leather shoes, and clothes that fit.</p>
             <p className="mb-6">The edges are where the real uncertainty lives, and those are set by your industry rather than by any universal rule. Watch what people one level above you wear, keep a blazer at work, and when two codes conflict, follow the more formal one.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps with the part that is hardest to picture. Try work outfits on virtually, check whether a new piece works with your wardrobe, and plan a week in one sitting. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to build your work wardrobe?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> helps with the part that is hardest to picture. Try work outfits on virtually, check whether a new piece works with your wardrobe, and plan a week in one sitting. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to build your work wardrobe?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -506,11 +506,11 @@ export default function BlogPost() {
 
             <h3 id="how-can-ai-help-me-create-business-casual-outfit-combinations" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">How can AI help me create business casual outfit combinations?</h3>
             <p className="mb-6">Business casual is really a wardrobe problem: you are building a small set of pieces that all work together, so the useful question is whether a new item combines with what you own.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try work outfits on virtually and factors your body type into recommendations automatically, so you can check a combination before buying and plan a week at once.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try work outfits on virtually and factors your body type into recommendations automatically, so you can check a combination before buying and plan a week at once.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see your work outfits on yourself first?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see your work outfits on yourself first?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

@@ -293,11 +293,9 @@ export const HowWeStyleOverlay = forwardRef<
 
         root.style.opacity = String(op);
         root.style.pointerEvents = interactive && op > 0.5 ? "auto" : "none";
-        root.setAttribute("aria-hidden", op < 0.05 ? "true" : "false");
 
         const canClick = interactive && op > 0.5;
         cta.style.pointerEvents = canClick ? "auto" : "none";
-        cta.tabIndex = canClick ? 0 : -1;
 
         if (fallbackModelRef.current) {
           fallbackModelRef.current.style.opacity = showFallbackModel
@@ -341,7 +339,6 @@ export const HowWeStyleOverlay = forwardRef<
         className="hws-overlay"
         data-screen-label="How we style"
         aria-labelledby="hws-h-desktop"
-        aria-hidden="true"
       >
         <header className="hws-head">
           <p className="hws-eyebrow">HOW WE STYLE</p>
@@ -508,7 +505,6 @@ export const HowWeStyleOverlay = forwardRef<
           ref={ctaRef}
           className="hws-cta"
           href={EXPLORE_HREF}
-          tabIndex={-1}
         >
           Explore AI styling <ArrowIcon />
         </Link>

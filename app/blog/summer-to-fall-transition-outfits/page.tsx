@@ -222,7 +222,7 @@ export default function BlogPost() {
             <div className="bg-[#fafafa] p-8 rounded-2xl border border-black/5 my-10 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-black/80"></div>
               <p className="font-bold text-black mb-3 text-xl tracking-tight">TL;DR</p>
-              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Transition dressing is mostly about adding to summer clothes rather than replacing them. Boots, tights, light jackets, and knitwear convert most summer pieces for cooler weather. <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try these combinations on virtually, so you can test a summer piece in a fall outfit before deciding to store it.</p>
+              <p className="text-[17px] text-black/70 m-0 leading-relaxed">Transition dressing is mostly about adding to summer clothes rather than replacing them. Boots, tights, light jackets, and knitwear convert most summer pieces for cooler weather. <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try these combinations on virtually, so you can test a summer piece in a fall outfit before deciding to store it.</p>
             </div>
 
             <hr className="my-12 border-black/10" />
@@ -437,8 +437,8 @@ export default function BlogPost() {
             <h2 id="conclusion" className="text-[2rem] font-bold text-black mb-6 mt-16 tracking-tight scroll-mt-32">Conclusion</h2>
             <p className="mb-6">Transition dressing is addition, not replacement. Boots, tights, a light jacket, and a fine knit convert most of a summer wardrobe for cooler weather, and the list of things that genuinely need storing is short.</p>
             <p className="mb-6">Change the shoes first, layer under sleeveless pieces and over sleeved ones, and judge the day by the temperature rather than the month.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes the sorting easier. Try your summer pieces in fall combinations virtually, see what still works, and buy only for the gaps. The free version includes all core features.</p>
-            <p className="mb-6"><strong>Ready to get more out of what you own?</strong> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> makes the sorting easier. Try your summer pieces in fall combinations virtually, see what still works, and buy only for the gaps. The free version includes all core features.</p>
+            <p className="mb-6"><strong>Ready to get more out of what you own?</strong> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 
@@ -470,11 +470,11 @@ export default function BlogPost() {
 
             <h3 id="can-ai-help-me-create-summer-to-fall-transition-outfits" className="text-xl font-bold text-black mb-4 mt-10 tracking-tight">Can AI help me create summer to fall transition outfits?</h3>
             <p className="mb-6">Yes, and this is a good use case because the question is usually whether a piece you already own still works rather than what to buy.</p>
-            <p className="mb-6"><strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try summer pieces in layered fall combinations virtually and factors your body type into recommendations automatically, so you can decide what to keep out and what to store.</p>
+            <p className="mb-6"><strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Slidez</a></strong> lets you try summer pieces in layered fall combinations virtually and factors your body type into recommendations automatically, so you can decide what to keep out and what to store.</p>
 
             <hr className="my-12 border-black/10" />
 
-            <p className="mb-6"><em>Ready to see your summer clothes as fall outfits?</em> 👉 <strong><a href="https://hoihf7.short.gy/slidez-ai" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
+            <p className="mb-6"><em>Ready to see your summer clothes as fall outfits?</em> 👉 <strong><a href="/download" className="text-black underline decoration-black/20 hover:decoration-black transition-all">Download Slidez free</a></strong>.</p>
 
             <hr className="my-12 border-black/10" />
 

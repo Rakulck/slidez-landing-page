@@ -247,7 +247,7 @@ export default function BlogPost() {
               <p className="text-[17px] text-black/70 m-0 leading-relaxed">
                 AI outfit recommendations assemble complete looks by modeling how garments work together, then filtering through your body and personal taste. Accuracy improves with use and with better inputs.{" "}
                 <a
-                  href="https://hoihf7.short.gy/slidez-ai"
+                  href="/download"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-black underline decoration-black/20 hover:decoration-black transition-all"
@@ -261,7 +261,7 @@ export default function BlogPost() {
             {/* CTA Button */}
             <div className="text-center my-10">
               <a
-                href="https://hoihf7.short.gy/slidez-ai"
+                href="/download"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white text-[15px] font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
@@ -385,7 +385,7 @@ export default function BlogPost() {
                   </a>{" "}
                   demonstrated that modern models can infer a complete 3D body mesh from a single clothed photograph, bypassing the need for manual measurement.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-black font-bold underline decoration-black/20 hover:decoration-black transition-all"
@@ -702,7 +702,7 @@ export default function BlogPost() {
                 </h3>
                 <p className="text-white/70 text-base mb-6 max-w-xl leading-relaxed">
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white font-bold underline decoration-white/40 hover:decoration-white transition-all"
@@ -713,7 +713,7 @@ export default function BlogPost() {
                 </p>
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-black text-[15px] font-bold rounded-full hover:bg-white/90 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
@@ -765,7 +765,7 @@ export default function BlogPost() {
                 <p className="text-black/70 text-base leading-relaxed m-0">
                   The better tools do both. Computer vision can estimate your proportions from a photo, and behavioural signals build a picture of your taste that is usually more accurate than self-description.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all"
@@ -788,7 +788,7 @@ export default function BlogPost() {
                 <p className="text-black/70 text-base leading-relaxed m-0">
                   It depends what you need.{" "}
                   <a
-                    href="https://hoihf7.short.gy/slidez-ai"
+                    href="/download"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-black font-semibold underline decoration-black/20 hover:decoration-black transition-all"

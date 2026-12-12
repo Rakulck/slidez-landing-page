@@ -251,7 +251,7 @@ export default function Page() {
               title: "Open Slidez AI Stylist",
               lead: "Upload your photo, generate outfits with AI Stylist, and try clothes before buying.",
               label: "Open Slidez AI Stylist",
-              href: "https://linkly.link/2FWYm",
+              href: "/download",
               note: "Free on iOS and Android",
               leftImage: "/ai-stylist/look-6.png",
               rightImage: "/ai-stylist/person-hoodie-clean.png",
