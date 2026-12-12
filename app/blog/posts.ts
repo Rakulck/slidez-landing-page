@@ -16,6 +16,24 @@ export type BlogPost = {
 /** Newest first. The first post leads the page. */
 export const POSTS: BlogPost[] = [
   {
+    href: "/blog/how-to-style-sneakers",
+    category: "Style Guide",
+    date: "December 2026",
+    title: "How to Style Sneakers With Different Outfits",
+    excerpt: "How to style sneakers with any outfit: which sneaker type suits which look, pairing with jeans, dresses and skirts, office rules, and colors that work.",
+    image: "/how-to-style-sneakers.jpg",
+    alt: "How to Style Sneakers With Different Outfits",
+  },
+  {
+    href: "/blog/business-casual-dress-code",
+    category: "Style Guide",
+    date: "December 2026",
+    title: "What to Wear for a Business Casual Dress Code",
+    excerpt: "What to wear for a business casual dress code: essential pieces, outfit ideas for women and men, the jeans and sneakers questions, and mistakes to avoid.",
+    image: "/business-casual-dress-code.jpg",
+    alt: "What to Wear for a Business Casual Dress Code",
+  },
+  {
     href: "/blog/how-to-choose-accessories-for-an-outfit",
     category: "Style Guide",
     date: "November 2026",
