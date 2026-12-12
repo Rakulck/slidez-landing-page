@@ -355,7 +355,6 @@ export default function Page() {
         {/* ── Fold 1: Hero Section with Interactive Stylist Tool ── */}
         <StylistToolHeroSection
           ariaLabel="Free AI outfit generator"
-          eyebrow="AI Outfit Generator · Smart Style Creator"
           title="Free AI Outfit Generator"
           subtitle="Create personalized outfits instantly with an AI outfit generator app. Discover endless outfit inspiration, generate complete looks with our AI outfit creator, and try on styles before you buy."
           submitLabel="Generate outfit"
@@ -513,7 +512,10 @@ export default function Page() {
               How Slidez&apos;s AI Outfit Generator Works
             </h2>
             <p className="text-black/50 text-base sm:text-lg text-center max-w-xl mx-auto mb-14 leading-relaxed">
-              Turn any idea into a fully styled, photorealistic outfit in four easy steps.
+              Turn any idea into a fully styled, photorealistic outfit in four easy steps.{" "}
+              <Link href="/ai-stylist" className="text-black font-medium underline underline-offset-4 hover:text-black/60 transition-colors">
+                How AI styling works
+              </Link>
             </p>
 
             <ol className="space-y-6">

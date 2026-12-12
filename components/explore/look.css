@@ -1,0 +1,244 @@
+/* /explore/[id] — one look: photo, try it on, suggested and similar looks.
+   Base (.ex, .ex-glass, .ex-lk, cards) comes from explore.css. */
+
+.lk-wrap { max-width: 1312px; margin: 0 auto; padding: 0 64px; }
+.lk-eyebrow {
+  font: 12px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0.04em;
+  color: #9a9892;
+  text-transform: uppercase;
+}
+
+.ex .lk-back { display: inline-flex; align-items: center; gap: 8px; margin-top: 88px; font-weight: 500; font-size: 14px; color: #6b6b6b; }
+.ex .lk-back:hover { color: #0a0a0a; }
+.lk-back svg { width: 16px; height: 16px; transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+.lk-back:hover svg { transform: translateX(-3px); }
+
+/* ===== the look ===== */
+/* Photo and panel share one height (--stage-h), so their tops and bottoms line up.
+   Type: 28 title / 15 input / 14 text / 12 eyebrow. Buttons are 44px tall. */
+.lk-head { --stage-h: clamp(480px, calc(100svh - 200px), 640px); --img-max: 500px; width: fit-content; max-width: 100%; margin: 0 auto; }
+.lk-look { display: grid; grid-template-columns: auto minmax(0, 440px); gap: 56px; margin-top: 16px; align-items: start; }
+/* the photo keeps its own shape (never cropped), with "In this look" under it */
+.lk-left { width: min(var(--img-max), calc(var(--stage-h) * var(--r))); }
+.lk-shot { margin: 0; }
+.lk-shot img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); border-radius: 16px; }
+.lk-side { display: flex; flex-direction: column; width: 440px; max-width: 100%; height: var(--stage-h); }
+.lk-h1 { margin-top: 12px; font: 600 28px/1.15 var(--font-geist-sans), "Geist", sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
+
+/* ===== try it on ===== */
+.lk-tryon { flex: 1; display: flex; flex-direction: column; margin-top: 16px; border-top: 1px solid rgba(10, 10, 10, 0.1); }
+.lk-tryon .sx-upw { margin-top: 8px; gap: 10px; }
+.lk-pick { margin: 16px 0 12px; text-align: center; line-height: 18px; text-wrap: balance; } /* grey label, from .lk-eyebrow */
+
+/* the V: the chosen one stands in front; the rest step back and up on both sides.
+   It takes all the height the panel has left, and the avatars scale to it. */
+.lk-who { flex: 1; min-height: 180px; position: relative; container-type: size; touch-action: pan-y; overflow: hidden; }
+.lk-m {
+  --H: min(calc(100cqh - 34px), 380px);
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  width: calc(var(--H) * 0.5);
+  height: var(--H);
+  margin-left: calc(var(--H) * -0.25);
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1));
+  transform-origin: 50% 100%;
+  opacity: var(--o, 1);
+  z-index: var(--z, 1);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+.lk-m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; -webkit-user-drag: none; }
+.lk-m::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -10px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0));
+}
+.lk-m.d0 { --z: 5; cursor: default; }
+.lk-m.dp1 { --x: calc(var(--H) * 0.4); --y: calc(var(--H) * -0.09); --s: 0.76; --z: 4; }
+.lk-m.dm1 { --x: calc(var(--H) * -0.4); --y: calc(var(--H) * -0.09); --s: 0.76; --z: 4; }
+.lk-m.dp2 { --x: calc(var(--H) * 0.72); --y: calc(var(--H) * -0.18); --s: 0.58; --o: 0.9; --z: 3; }
+.lk-m.dm2 { --x: calc(var(--H) * -0.72); --y: calc(var(--H) * -0.18); --s: 0.58; --o: 0.9; --z: 3; }
+.lk-m.far { --s: 0.44; --y: calc(var(--H) * -0.22); --o: 0; pointer-events: none; }
+.lk-m.photo img { object-fit: cover; object-position: 50% 20%; border-radius: 12px; }
+.lk-m.photo::before { display: none; }
+
+/* the AI Stylist prompt: travelling black arc, round black button */
+@property --lk-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.lk-pr {
+  position: relative;
+  height: 56px;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px 0 20px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.03), 0 8px 8px rgba(0, 0, 0, 0.03), 0 16px 16px rgba(0, 0, 0, 0.03), 0 32px 48px rgba(0, 0, 0, 0.06);
+}
+.lk-pr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--lk-a), #0a0a0a 0deg 30deg, rgba(10, 10, 10, 0.1) 50deg 330deg, #0a0a0a 350deg 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: lk-spin 4.2s linear infinite;
+}
+.lk-pr:focus-within::before { background: #0a0a0a; animation: none; }
+@keyframes lk-spin { to { --lk-a: 360deg; } }
+.lk-spark { flex: none; width: 16px; height: 16px; }
+.lk-pr input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font-weight: 400; font-size: 15px; letter-spacing: -0.01em; text-overflow: ellipsis; }
+.ex .lk-pr input:focus-visible { outline: 0; }
+.lk-go { position: relative; flex: none; width: 44px; height: 44px; border-radius: 22px; border: 0; background: #0a0a0a; display: grid; place-items: center; cursor: pointer; transition: opacity 0.2s; }
+.lk-go:hover { opacity: 0.85; }
+.lk-go:active { transform: scale(0.97); }
+.lk-go svg { width: 18px; height: 18px; }
+/* draw the eye to the arrow: a breathing glow, two rings rippling out, and a nudging icon */
+.lk-go { animation: lk-glow 1.8s ease-in-out infinite; }
+.lk-go::before,
+.lk-go::after { content: ""; position: absolute; inset: 0; border: 2px solid #0a0a0a; border-radius: inherit; opacity: 0; pointer-events: none; animation: lk-ripple 1.8s ease-out infinite; }
+.lk-go::after { animation-delay: 0.9s; }
+.lk-go svg { animation: lk-nudge 1.8s ease-in-out infinite; }
+@keyframes lk-glow {
+  0%, 100% { box-shadow: 0 0 6px 0 rgba(10, 10, 10, 0.25); }
+  50% { box-shadow: 0 0 22px 7px rgba(10, 10, 10, 0.32); }
+}
+@keyframes lk-ripple {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+@keyframes lk-nudge {
+  0%, 60%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(0, -3px); }
+}
+
+/* speech bubble under the prompt, pointing up at the arrow */
+.lk-prwrap { position: relative; }
+.lk-cue {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: #0a0a0a;
+  color: #fff;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+  animation: lk-bob 1.8s ease-in-out infinite;
+}
+.lk-cue::before { content: ""; position: absolute; bottom: 100%; right: 21px; border: 7px solid transparent; border-bottom-color: #0a0a0a; }
+@keyframes lk-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.lk-err { margin-top: 12px; text-align: center; font-size: 14px; color: #b42318; }
+
+/* the pieces: each opens Explore searched for it */
+.lk-pieces { margin-top: 20px; }
+.lk-chips { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 8px; }
+.ex .lk-chips a { position: relative; padding: 6px 0; font-size: 14px; color: #6b6b6b; transition: color 0.15s ease; }
+.ex .lk-chips a:hover { color: #0a0a0a; }
+.lk-chips a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: #0a0a0a; transform: scaleX(0); transform-origin: right; transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1); }
+.lk-chips a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* ===== suggested + similar ===== */
+.lk-more { margin-top: 96px; }
+.lk-more + .lk-more { margin-top: 80px; }
+.lk-mh { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.lk-mh h2 { font: 600 22px/1.2 var(--font-geist-sans), "Geist", sans-serif; letter-spacing: -0.035em; }
+.lk-mh p { margin-top: 8px; font-size: 14px; color: #6b6b6b; }
+.ex .lk-all { font-weight: 500; font-size: 14px; padding-bottom: 2px; border-bottom: 1px solid #0a0a0a; white-space: nowrap; }
+.ex .lk-all:hover { color: #6b6b6b; border-color: #6b6b6b; }
+
+.lk-tabs {
+  display: flex;
+  gap: 24px;
+  margin-top: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 24px 2px 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+}
+.lk-tabs::-webkit-scrollbar { display: none; }
+
+/* suggested: one row, scrolls sideways, equal heights */
+.lk-rail { --rail-h: 420px; position: relative; margin-top: 20px; }
+.lk-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.lk-track::-webkit-scrollbar { display: none; }
+.lk-track .ex-card { position: relative; flex: none; scroll-snap-align: start; }
+.lk-track .ex-ph { height: var(--rail-h); width: calc(var(--rail-h) * var(--r)); }
+.lk-track .ex-cap { max-width: calc(var(--rail-h) * var(--r)); }
+.lk-arrow { position: absolute; top: calc(var(--rail-h) / 2 - 20px); width: 44px; height: 44px; border-radius: 22px; cursor: pointer; display: grid; place-items: center; z-index: 2; transition: opacity 0.2s; }
+.lk-arrow svg { width: 18px; height: 18px; }
+.lk-arrow.l { left: -22px; }
+.lk-arrow.r { right: -22px; }
+.lk-arrow:disabled { opacity: 0; pointer-events: none; }
+
+/* similar: the Explore masonry */
+.lk-grid { position: relative; margin-top: 28px; margin-bottom: 120px; }
+
+/* missing look */
+.lk-missing { padding: 180px 20px 160px; text-align: center; }
+.lk-missing h1 { font: 600 32px/1.1 var(--font-geist-sans), "Geist", sans-serif; letter-spacing: -0.035em; }
+.lk-missing p { margin-top: 12px; color: #6b6b6b; }
+.lk-missing .ex-btn { margin-top: 24px; }
+
+@media (max-width: 1024px) {
+  .lk-wrap { padding: 0 32px; }
+  .lk-head { --stage-h: 520px; --img-max: 320px; }
+  .lk-look { gap: 32px; }
+  .lk-tryon .sx-upw { gap: 6px; } /* toggle and upload stay on one row */
+  .lk-tryon .sx-up { padding: 0 10px; gap: 6px; }
+  .lk-rail { --rail-h: 340px; }
+}
+/* phones: one column — photo, pieces, then the panel */
+@media (max-width: 760px) {
+  .lk-wrap { padding: 0 16px; }
+  .ex .lk-back { margin-top: 76px; }
+  .lk-head { width: 100%; max-width: 480px; }
+  .lk-look { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 12px; }
+  .lk-left { width: min(100%, calc(56svh * var(--r))); margin: 0 auto; }
+  .lk-side { width: 100%; height: auto; }
+  .lk-h1 { font-size: 24px; }
+  .lk-tryon { flex: none; }
+  .lk-who { flex: none; height: 260px; }
+  .lk-m.dp2,
+  .lk-m.dm2 { --o: 0; pointer-events: none; }
+  .lk-pr input { font-size: 16px; } /* under 16px, iOS zooms in on focus */
+  .lk-tabs { gap: 20px; margin-right: -16px; padding-right: 16px; }
+  .lk-more { margin-top: 80px; }
+  .lk-more + .lk-more { margin-top: 64px; }
+  .lk-mh h2 { font-size: 20px; }
+  .lk-rail { --rail-h: 260px; }
+  .lk-track { gap: 10px; margin-right: -16px; padding-right: 16px; }
+  .lk-track .ex-cap { font-size: 13px; }
+  .lk-arrow { display: none; }
+  .lk-grid { margin-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex .lk-pr::before { background: #0a0a0a; }
+}

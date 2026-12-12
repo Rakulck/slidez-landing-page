@@ -24,7 +24,6 @@ const config = createOutfitPageConfig("Date Night", {
   ogDescription:
     "Get instant date night outfit ideas with the Slidez AI Stylist. From dinner looks to cocktail outfits.",
 
-  heroEyebrow: "Date Night Outfit Ideas:",
   heroH1: "AI Date Night Outfit Planner",
   heroSubtext:
     "Find the best date night outfit ideas for any plan, from intimate dinners to late night cocktails. Describe your plans and let Slidez AI create your perfect look.",

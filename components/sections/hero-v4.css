@@ -53,6 +53,15 @@
   transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
+.pg .btn .apl {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.5em;
+  /* the Apple glyph sits a touch low in its box */
+  transform: translateY(-0.04em);
+}
+
 .pg .btn:hover {
   opacity: 0.85;
   color: #ffffff;
@@ -97,7 +106,7 @@
 /* Top nav + scroll-morphed floating pill */
 .pg .nav {
   position: absolute;
-  top: 0;
+  top: calc(0px - var(--nav-lift, 0px));
   left: 0;
   width: 1440px;
   height: 72px;
@@ -118,14 +127,23 @@
     border-radius 0.9s ease,
     background 0.5s ease,
     border-color 0.5s ease,
-    box-shadow 0.5s ease;
+    box-shadow 0.5s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* scrolling down: slide away; any scroll up brings it back (keyboard focus keeps it on screen) */
+.pg .nav.nav-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
 }
 
 .pg.scrolled .nav {
   grid-template-columns: auto 1fr auto;
-  top: 14px;
-  left: 370px;
-  width: 700px;
+  top: calc(14px - var(--nav-lift, 0px));
+  left: 330px;
+  width: 780px;
   height: 60px;
   padding: 0 5px 0 24px;
   border-radius: 30px;
@@ -159,7 +177,23 @@
 }
 
 .pg .links a {
+  position: relative;
   color: #0a0a0a;
+}
+
+/* the link for the section on screen is underlined */
+.pg .links a[aria-current] {
+  color: #0a0a0a;
+}
+
+.pg .links a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: #0a0a0a;
 }
 
 .pg .links a:hover {
@@ -276,6 +310,14 @@
   pointer-events: none;
 }
 
+.hs-ghost .apl {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.5em;
+  transform: translateY(-0.04em);
+}
+
 /* Hero canvas inside 1440x900 frame */
 .hs {
   flex: none;
@@ -315,7 +357,6 @@
   width: 420px;
   height: 650px;
   z-index: 2;
-  will-change: transform;
 }
 
 .hs .stage.feat {
@@ -333,12 +374,14 @@
   visibility: hidden;
   pointer-events: none;
   user-select: none;
-  will-change: clip-path, opacity;
 }
 
+/* Only the visible/animating looks get their own compositor layer; the other
+   ten stay out of GPU memory instead of all being promoted up front. */
 .hs .stage img.on {
   opacity: 1;
   visibility: visible;
+  will-change: clip-path, opacity;
 }
 
 .hs .floor {
@@ -352,7 +395,6 @@
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0));
   z-index: 1;
   pointer-events: none;
-  will-change: transform;
 }
 
 /* Hero garment callout tags */
@@ -492,8 +534,17 @@
   color: #0a0a0a;
 }
 
-.hs .copy p {
+.hs .copy h2 {
   margin-top: 16px;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 26px;
+  color: #6b6b6b;
+  text-wrap: pretty;
+}
+
+.hs .copy p {
+  margin-top: 12px;
   font-size: 17px;
   line-height: 26px;
   color: #6b6b6b;
@@ -541,10 +592,20 @@
 }
 
 .hs .act .btn {
-  height: 48px;
-  padding: 0 24px;
-  border-radius: 24px;
+  height: 60px;
+  padding: 0 38px;
+  border-radius: 30px;
   background: #0a0a0a;
+  font-size: 18px;
+  letter-spacing: -0.2px;
+  /* depth: a soft neutral lift so the pill reads as the primary action */
+  box-shadow:
+    0 2px 4px rgba(10, 10, 10, 0.12),
+    0 10px 24px rgba(10, 10, 10, 0.2);
+}
+
+.hs .act .btn:hover {
+  opacity: 1;
 }
 
 .hs .act .btn:active {
@@ -934,12 +995,12 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hs.shiftR:not(.away),
-  .hs.shiftR:not(.away) * {
+  html[data-perf="high"] .hs.shiftR:not(.away),
+  html[data-perf="high"] .hs.shiftR:not(.away) * {
     cursor: none !important;
   }
 
-  .hs.shiftR .cur {
+  html[data-perf="high"] .hs.shiftR .cur {
     display: flex;
     opacity: 0;
     position: absolute;
@@ -965,11 +1026,11 @@
     border: 1px solid transparent;
   }
 
-  .hs.shiftR.away .cur {
+  html[data-perf="high"] .hs.shiftR.away .cur {
     opacity: 0 !important;
   }
 
-  .hs.shiftR .cur span {
+  html[data-perf="high"] .hs.shiftR .cur span {
     font-family: var(--font-geist-sans), "Geist", sans-serif;
     font-weight: 500;
     font-size: 12px;
@@ -979,28 +1040,48 @@
     transition: opacity 0.15s ease;
   }
 
-  .hs.shiftR .cur.link {
+  html[data-perf="high"] .hs.shiftR .cur.link {
     width: 44px;
     height: 44px;
     background: transparent;
     border-color: #ffffff;
   }
 
-  .hs.shiftR .cur.look {
+  html[data-perf="high"] .hs.shiftR .cur.look {
     width: 92px;
     height: 32px;
     background: #0a0a0a;
     mix-blend-mode: normal;
   }
 
-  .hs.shiftR .cur.look span {
+  html[data-perf="high"] .hs.shiftR .cur.look span {
     opacity: 1;
     transition-delay: 0.1s;
   }
 
-  .hs.shiftR .cur.down {
+  html[data-perf="high"] .hs.shiftR .cur.down {
     transform: translate(-50%, -50%) scale(0.85);
   }
+}
+
+/* The one model kept on screen through the features: same slot as the hero stage. */
+.pg .feat-model {
+  position: absolute;
+  left: 510px;
+  top: 174px;
+  width: 420px;
+  height: 650px;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Menu button and in-menu account link, phones only */
+.pg .burger,
+.pg .links .menu-account {
+  display: none;
 }
 
 /* Mobile-only stacked feature list hidden on desktop */
@@ -1008,10 +1089,26 @@
   display: none;
 }
 
+.pg > .scroll-anchor {
+  position: absolute;
+  top: var(--anchor-desktop);
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
 /* Responsive tablet & mobile layout */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .pg {
     height: auto;
+  }
+
+  .pg .feat-model {
+    display: none;
+  }
+
+  .pg > .scroll-anchor {
+    top: var(--anchor-mobile);
   }
 
   .pg .pin {
@@ -1027,11 +1124,15 @@
     width: 100%;
     height: auto;
     transform: none !important;
+    /* room for the fixed nav */
+    padding-top: 64px;
   }
 
+  /* fixed (not sticky) so the nav, and its underlined active link, stays on screen for every section */
   .pg .nav,
   .pg.scrolled .nav {
-    position: sticky;
+    position: fixed;
+    z-index: 50;
     top: 0;
     left: 0;
     width: 100%;
@@ -1040,11 +1141,11 @@
     grid-template-columns: auto 1fr auto;
     gap: 12px;
     border-radius: 0;
-    background: rgba(255, 255, 255, 0.88);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+    /* 97% white: a backdrop blur here is invisible but re-blurs on every scroll frame on a phone */
+    background: rgba(255, 255, 255, 0.97);
     border-color: rgba(10, 10, 10, 0.06);
     box-shadow: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
   }
 
   .pg .rg,
@@ -1145,9 +1246,11 @@
     top: auto;
     transform: none;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    gap: 6px 20px;
+    max-width: 360px;
     margin-top: 20px;
   }
 
@@ -1264,13 +1367,344 @@
   }
 }
 
+/* Stacked layouts: keep the floor shadow under the model's feet */
+@media (max-width: 1100px) {
+  .hs .floor {
+    order: 1;
+  }
+
+  .hs .looks,
+  .hs .copy,
+  .hs .act {
+    order: 2;
+  }
+}
+
+/* Tablet and phone: a large model over the masthead. Copy and button sit side by side on tablets. */
+@media (max-width: 1100px) {
+  .hs {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "stage stage"
+      "toggle toggle"
+      "looks looks"
+      "copy act";
+    align-content: center;
+    column-gap: 24px;
+    padding: 8px 32px 24px;
+  }
+
+  .hs .mh {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-size: clamp(150px, 27vw, 290px);
+  }
+
+  .hs .stage {
+    grid-area: stage;
+    justify-self: center;
+    width: min(420px, 80vw);
+    height: clamp(340px, calc(100svh - 340px), 700px);
+  }
+
+  .hs .floor {
+    grid-area: stage;
+    align-self: end;
+    justify-self: center;
+    margin: 0 0 12px;
+  }
+
+  .hs .tgw {
+    grid-area: toggle;
+    justify-self: center;
+    margin-top: 8px;
+  }
+
+  .hs .looks {
+    grid-area: looks;
+    justify-self: center;
+    max-width: none;
+    margin-top: 12px;
+  }
+
+  .hs .copy {
+    grid-area: copy;
+    width: auto;
+    margin-top: 20px;
+    text-align: left;
+  }
+
+  .hs .copy p {
+    margin: 8px 0 0;
+  }
+
+  .hs .act {
+    grid-area: act;
+    align-self: end;
+    margin: 0;
+  }
+}
+
+/* Phones: links move into a menu behind a glass button; the hero stacks in one column */
 @media (max-width: 520px) {
+  /* no bar or divider line: only the wordmark and menu button float over the page */
+  .pg .nav,
+  .pg.scrolled .nav {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 0 12px;
+    background: transparent;
+    border-color: transparent;
+    /* a blurred parent would stop the children's blur from seeing the page */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    pointer-events: none;
+  }
+
+  .pg .nav:not(.nav-hidden) > * {
+    pointer-events: auto;
+  }
+
+  .pg .rg {
+    display: none;
+  }
+
+  .pg .links .menu-account {
+    display: block;
+  }
+
+  .pg .links button.menu-account {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: #0a0a0a;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .pg .links button.menu-account:active {
+    background: rgba(10, 10, 10, 0.05);
+  }
+
+  .pg .burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: #0a0a0a;
+    cursor: pointer;
+  }
+
+  .pg .wm {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 18px;
+  }
+
+  /* shared glossy finish */
+  .pg .wm,
+  .pg .burger {
+    border-radius: 22px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(255, 255, 255, 0.48) 55%,
+      rgba(255, 255, 255, 0.66) 100%
+    );
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(10, 10, 10, 0.07);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      inset 0 -2px 4px rgba(0, 0, 0, 0.04),
+      0 2px 4px rgba(0, 0, 0, 0.04),
+      0 8px 22px rgba(0, 0, 0, 0.1);
+  }
+
   .pg .links {
     display: none;
   }
 
-  .pg .nav,
-  .pg.scrolled .nav {
-    grid-template-columns: 1fr auto;
+  .pg .nav.menu-open .links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: min(240px, calc(100vw - 24px));
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 22px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.82),
+      rgba(255, 255, 255, 0.62)
+    );
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(10, 10, 10, 0.07);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 16px 40px rgba(0, 0, 0, 0.14);
+    transform-origin: top right;
+    animation: hs-menu-in 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .pg .links a {
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+
+  .pg .links a:active,
+  .pg .links a[aria-current] {
+    background: rgba(10, 10, 10, 0.05);
+  }
+
+  .pg .links a[aria-current]::after {
+    display: none;
+  }
+
+  /* download sits under the character, the gender toggle at the bottom, occasions down the side */
+  .hs {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "stage"
+      "act"
+      "copy"
+      "toggle";
+    padding: 8px 20px 24px;
+  }
+
+  .hs .mh {
+    font-size: clamp(92px, 28vw, 146px);
+  }
+
+  .hs .stage {
+    width: min(420px, 90vw);
+    height: clamp(280px, calc(100svh - 448px), 600px);
+  }
+
+  .hs .looks {
+    grid-area: stage;
+    justify-self: end;
+    align-self: end;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    max-width: none;
+    margin: 0 -6px 36px 0;
+    z-index: 3;
+  }
+
+  .hs .tgw {
+    margin-top: 14px;
+  }
+
+  .hs .copy {
+    justify-self: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hs .copy p {
+    margin: 12px auto 0;
+  }
+
+  .hs .act {
+    justify-self: center;
+    margin-top: 10px;
   }
 }
+
+@keyframes hs-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg .nav.menu-open .links {
+    animation: none;
+  }
+}
+
+/* Phones and tablets with motion: the hero frame stays pinned while the story scrolls over it.
+   Short landscape screens and reduced motion keep the plain hero + stacked feature sections. */
+.pg-mobile-story {
+  display: none;
+}
+
+@media (max-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .pg {
+    height: calc(var(--ms-beats) * 62vh + 100vh);
+    height: calc(var(--ms-beats) * 62svh + 100svh);
+  }
+
+  .pg .pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .pg .frame {
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .pg-mobile-story {
+    display: block;
+  }
+
+  .pg-mobile-features {
+    display: none;
+  }
+
+  /* the hero fills exactly one screen; the character takes whatever height is left */
+  .hs {
+    box-sizing: border-box;
+    height: calc(100vh - 64px);
+    height: calc(100svh - 64px);
+    min-height: 0;
+    align-content: stretch;
+    grid-template-rows: minmax(0, 1fr) auto auto auto;
+  }
+
+  .hs .stage {
+    width: auto;
+    height: 100%;
+    max-height: calc(min(90vw, 420px) * 650 / 420);
+    aspect-ratio: 420 / 650;
+    transform-origin: 0 0;
+  }
+
+  /* these are driven by scroll position, so no easing of their own */
+  .hs .mh,
+  .hs .copy,
+  .hs .looks,
+  .hs .tgw,
+  .hs .act,
+  .hs .floor {
+    transition: none;
+  }
+}
+

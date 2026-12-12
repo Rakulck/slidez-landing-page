@@ -39,6 +39,12 @@ import { trackWebEvent, webDevice } from "@/lib/webAnalytics";
 import { auth, firestoreDb } from "@/lib/firebaseClient";
 import { addDoc, arrayUnion, collection, doc, increment, serverTimestamp, setDoc } from "firebase/firestore";
 import AuthGate from "@/components/features/ai-stylist/AuthGate";
+import HeroStage from "@/components/features/ai-stylist/HeroStage";
+import {
+  STAGE_MODELS,
+  STAGE_UPLOAD_ID,
+  type StageModel,
+} from "@/lib/stylist-hero-models";
 
 /* ── Typewriter ───────────────────────────────────────────────── */
 
@@ -461,6 +467,9 @@ const CHIP_PROMPTS: Record<string, string> = {
   Winter:       "Winter outfit, cosy and warm but still stylish",
   Party:        "Going to a party, make it fun and bold",
   Beach:        "Going to the beach, light and breezy",
+  "Dinner date":    "Smart-casual dinner date, polished but relaxed",
+  "Office casual":  "Office casual, comfortable but put together",
+  "Weekend layers": "Relaxed weekend outfit with easy layers",
 };
 
 
@@ -591,6 +600,10 @@ type StylistToolProps = {
   externalPrompt?: string;
   /** Increment each time you want to inject a new prompt. */
   externalPromptKey?: number;
+  /** Applied with externalPrompt: which model set to show on the hero stage. */
+  externalGender?: Gender;
+  /** Applied with externalPrompt: the visitor's photo (data URL), put in front on the hero stage. */
+  externalPhoto?: string;
   /** Override the submit button label. Defaults to "Generate Outfit Ideas". */
   submitLabel?: string;
   /** Override the chip set. Defaults to DEFAULT_CHIPS. */
@@ -603,6 +616,8 @@ type StylistToolProps = {
   alwaysShowPicker?: boolean;
   /** Notifies parent of WTW light-flow screen changes (input / loading / result). */
   onFlowScreenChange?: (screen: WtwFlowScreen) => void;
+  /** Render the V-shape hero stage (models, glass toggle, prompt pill) instead of the compact picker. */
+  heroStage?: boolean;
 };
 
 /* ── Page Reload Persistence ────────────────────────────────────── */
@@ -668,12 +683,15 @@ function loadTryOnFromStorage(): SavedTryOnPayload | null {
 export default function StylistTool({
   externalPrompt,
   externalPromptKey,
+  externalGender,
+  externalPhoto,
   submitLabel = "Generate Outfit Ideas",
   chips = DEFAULT_CHIPS,
   prompts = DEFAULT_PROMPTS,
   lightTheme = false,
   alwaysShowPicker = false,
   onFlowScreenChange,
+  heroStage = false,
 }: StylistToolProps = {}) {
   const [gender, setGender] = useState<Gender>("Women");
   const [input, setInput] = useState("");
@@ -715,11 +733,13 @@ export default function StylistTool({
   const inputRef = useRef<HTMLInputElement>(null);
   const tryOnRunSeqRef = useRef(0);
   const [pickerSelectedId, setPickerSelectedId] = useState<string | null>(
-    alwaysShowPicker ? "model-brown-w" : null
+    heroStage ? STAGE_MODELS.Women[0].id : alwaysShowPicker ? "model-brown-w" : null
   );
   const [pickerSelectedSrc, setPickerSelectedSrc] = useState<string | null>(
-    alwaysShowPicker ? DEFAULT_WTW_WOMAN_SRC : null
+    heroStage ? STAGE_MODELS.Women[0].src : alwaysShowPicker ? DEFAULT_WTW_WOMAN_SRC : null
   );
+  // Hero stage: the visitor's own photo stays in the lineup (in front) once uploaded.
+  const [stageUpload, setStageUpload] = useState<string | null>(null);
 
   // Auto-show tooltip on mount, dismiss after 4s
   useEffect(() => {
@@ -941,6 +961,20 @@ export default function StylistTool({
     setResults(false);
     setChipResults(null);
     setActiveChip(null);
+    if (externalGender) {
+      const model = STAGE_MODELS[externalGender][0];
+      setGender(externalGender);
+      setStageUpload(null);
+      setPickerSelectedId(model?.id ?? null);
+      setPickerSelectedSrc(model?.src ?? null);
+      setSelectedModelSrc(model?.src ?? null);
+    }
+    if (externalPhoto) {
+      setStageUpload(externalPhoto);
+      setPickerSelectedId(STAGE_UPLOAD_ID);
+      setPickerSelectedSrc(externalPhoto);
+      setSelectedModelSrc(externalPhoto);
+    }
     setTimeout(() => inputRef.current?.focus(), 50);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [externalPromptKey]);
@@ -1246,6 +1280,7 @@ export default function StylistTool({
   };
 
   const handleClearUploadedPhoto = () => {
+    setStageUpload(null);
     setPickerSelectedId(null);
     setPickerSelectedSrc(null);
     setSelectedModelSrc(null);
@@ -1268,6 +1303,7 @@ export default function StylistTool({
       const mimeType = file_.type || "image/jpeg";
 
       if (alwaysShowPicker) {
+        setStageUpload(dataUrl);
         setPickerSelectedId("upload");
         setPickerSelectedSrc(dataUrl);
         setSelectedModelSrc(dataUrl);
@@ -1369,8 +1405,10 @@ export default function StylistTool({
     setOutfitImageMimeType("image/jpeg");
     setOutfitImagePreview(null);
     setProductItems([]);
-    setPickerSelectedId(null);
-    setPickerSelectedSrc(null);
+    const resetModel = heroStage ? STAGE_MODELS[gender][0] : null;
+    setPickerSelectedId(resetModel?.id ?? null);
+    setPickerSelectedSrc(resetModel?.src ?? null);
+    setStageUpload(null);
     setShowAuthGate(false);
     setPendingResults(null);
     setGateError(null);
@@ -1398,6 +1436,60 @@ export default function StylistTool({
     else if (wtwShowLoading) onFlowScreenChange("loading");
     else onFlowScreenChange("input");
   }, [wtwLightFlow, wtwShowResult, wtwShowLoading, onFlowScreenChange]);
+
+  /* ── Hero stage (V-shape models + prompt pill) ─────────────── */
+  const stageModels: StageModel[] = [
+    ...STAGE_MODELS[gender],
+    {
+      id: STAGE_UPLOAD_ID,
+      src: stageUpload,
+      alt: stageUpload ? "Your photo" : "Upload your photo",
+      name: stageUpload ? "Your photo" : "Upload your photo",
+    },
+  ];
+  const stageActive = Math.max(0, stageModels.findIndex((m) => m.id === pickerSelectedId));
+
+  const selectStageModel = (m: StageModel | undefined) => {
+    if (!m) return;
+    setPickerSelectedId(m.id);
+    setPickerSelectedSrc(m.src);
+    setSelectedModelSrc(m.src);
+  };
+
+  const handleStageGender = (g: Gender) => {
+    setGender(g);
+    setStageUpload(null);
+    selectStageModel(STAGE_MODELS[g][0]);
+  };
+
+  const renderHeroStage = () => (
+    <>
+      <input ref={photoFileRef} type="file" accept="image/*" className="hidden" onChange={handlePhotoFileChange} />
+      <HeroStage
+        gender={gender}
+        onGender={handleStageGender}
+        models={stageModels}
+        activeIndex={stageActive}
+        onSelect={(i) => selectStageModel(stageModels[i])}
+        onUploadClick={handlePhotoUpload}
+        onClearUploadedPhoto={handleClearUploadedPhoto}
+        input={input}
+        onInput={(v) => {
+          setInput(v);
+          if (results) setResults(false);
+        }}
+        inputRef={inputRef}
+        placeholder={placeholder || "What should I wear to dinner?"}
+        submitLabel={submitLabel}
+        loading={loading}
+        onSubmit={handleLightCTA}
+        chips={chips}
+        activeChip={activeChip}
+        onChip={handleChip}
+        announce={stageModels[stageActive]?.alt}
+      />
+    </>
+  );
 
   const renderInputSection = () => (
     <>
@@ -1723,7 +1815,7 @@ export default function StylistTool({
                 transition={WTW_SCREEN_TRANSITION}
                 className="w-full"
               >
-                {renderInputSection()}
+                {heroStage ? renderHeroStage() : renderInputSection()}
               </motion.div>
             )}
 

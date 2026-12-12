@@ -79,7 +79,7 @@ export const OUTFIT_SLIDES: OutfitSlide[] = [
     gender: "Men",
     brand: "Mango",
     brandLogo: "/hero-carousel/paywall_mango_logo.png",
-    modelImage: "/hero-carousel/paywall_men3_model.png",
+    modelImage: "/hero-carousel/paywall_men3_model.webp",
     pods: [
       { src: "/hero-carousel/paywall_men3_jacket.png", label: "Blazer", pos: "top-left" },
       { src: "/hero-carousel/paywall_men3_sunglasses.png", label: "Glasses", pos: "top-right" },
@@ -93,7 +93,7 @@ export const OUTFIT_SLIDES: OutfitSlide[] = [
     gender: "Women",
     brand: "H&M",
     brandLogo: "/hero-carousel/paywall_hm_logo.png",
-    modelImage: "/hero-carousel/paywall_hm_model.png",
+    modelImage: "/hero-carousel/paywall_hm_model.webp",
     pods: [
       { src: "/hero-carousel/paywall_hm_jacket.png", label: "Utility Jacket", pos: "top-left" },
       { src: "/hero-carousel/paywall_hm_top.png", label: "Top", pos: "top-right" },
@@ -107,7 +107,7 @@ export const OUTFIT_SLIDES: OutfitSlide[] = [
     gender: "Men",
     brand: "H&M",
     brandLogo: "/hero-carousel/paywall_hm_logo.png",
-    modelImage: "/hero-carousel/paywall_men4_model.png",
+    modelImage: "/hero-carousel/paywall_men4_model.webp",
     pods: [
       { src: "/hero-carousel/paywall_men4_quarterzip.png", label: "Quarter-Zip", pos: "top-left" },
       { src: "/hero-carousel/paywall_men4_tote.png", label: "Tote Bag", pos: "top-right" },
@@ -121,7 +121,7 @@ export const OUTFIT_SLIDES: OutfitSlide[] = [
     gender: "Women",
     brand: "Slidez AI",
     brandLogo: "/hero-carousel/onboarding_ai_stylist_brand.png",
-    modelImage: "/hero-carousel/onboarding_ai_stylist_model.png",
+    modelImage: "/hero-carousel/onboarding_ai_stylist_model.webp",
     pods: [
       { src: "/hero-carousel/onboarding_ai_stylist_coat.png", label: "Trench Coat", pos: "top-left" },
       { src: "/hero-carousel/onboarding_ai_stylist_skirt.png", label: "Pleated Skirt", pos: "top-right" },

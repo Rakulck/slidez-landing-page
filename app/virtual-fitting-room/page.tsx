@@ -448,7 +448,6 @@ export default function VirtualFittingRoomPage() {
         {/* ── Fold 1: Hero Section (H1 + 2-line Byline + Stylist Tool) ── */}
         <StylistToolHeroSection
           ariaLabel="Virtual fitting room"
-          eyebrow="AI Virtual Fitting Room · Free Online Try-On"
           title="Virtual Fitting Room for Online Clothes Shopping"
           subtitle={
             <div className="space-y-2 max-w-2xl mx-auto text-black/60 text-base sm:text-lg">

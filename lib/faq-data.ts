@@ -1,56 +1,62 @@
 export const faqs = [
-  // Product
   {
-    question: "What is Slidez AI Stylist?",
+    question: "What is Slidez?",
     answer:
-      "Slidez is an AI stylist that helps you generate complete outfits and try them on virtually before buying. It lets you see how clothes look on your body so online shopping feels like trying clothes in a real store.",
+      "Slidez is an AI fashion stylist that helps you discover outfit ideas, build complete looks, and find pieces you can shop from real brands.",
   },
   {
-    question: "How does the virtual try-on work?",
+    question: "Can Slidez help me decide what to wear today?",
     answer:
-      "Slidez uses AI-powered virtual try-on technology. Upload your photo and the AI maps clothing onto your body so you can preview how outfits look before buying them.",
+      "Yes. Tell Slidez what’s on your calendar, from a day at work to a first date. Add a dress code or a style you like, and Slidez will put together an outfit for your plans.",
   },
   {
-    question: "Can Slidez generate complete outfits?",
+    question: "How does the AI outfit generator work?",
     answer:
-      "Yes. Slidez AI Stylist can generate complete outfits including clothes, accessories, and styling combinations based on your preferences.",
-  },
-
-  // Unique Features
-
-  // High-Intent / SEO
-  {
-    question: "Can Slidez suggest outfits based on clothes I already own?",
-    answer:
-      "Yes. Upload a photo of a clothing item and Slidez AI Stylist will generate outfit combinations that match it. This helps you discover what pieces, colors, and accessories go well with items you already have.",
+      "Describe the look you want in a short prompt. Try “smart casual for dinner, with a brown jacket and dark jeans.” Slidez uses your details to build a complete outfit with pieces you can shop.",
   },
   {
-    question: "How can I see how clothes look on me before buying?",
+    question: "Where can I find outfit inspiration in Slidez?",
     answer:
-      "With Slidez you can upload your photo and try clothes virtually using AI. This lets you see how outfits look on your body before purchasing, giving you the experience of trying products just like in a real store.",
+      "Open Explore to browse outfit ideas for work, date nights, weekends, travel, and going out. Pick a look you like and Slidez will build a shoppable outfit inspired by it.",
   },
   {
-    question: "How do I know if an outfit will look good on me?",
+    question: "How do I share a look from Instagram, Pinterest, or TikTok?",
     answer:
-      "Choosing outfits online can be difficult because you can't see how they look on your body. Slidez solves this by using AI virtual try-on technology that lets you upload your photo and instantly preview how clothes and full outfits look on you before buying.",
+      "Tap Share on a supported photo post and choose Slidez. You can also save a screenshot and upload it in the app. Slidez will help you find pieces to recreate the look.",
   },
-
-  // Discovery / Style
   {
-    question: "Can AI suggest what I should wear today?",
+    question: "Can I find clothes from a picture or screenshot?",
     answer:
-      "Slidez AI Stylist can generate daily outfit ideas based on trends, your preferences, and different occasions.",
+      "Yes. Upload a photo or screenshot to Slidez. Start with a single piece, like a jacket, or share the whole outfit to find pieces for the full look.",
   },
-
-  // Trust
   {
-    question: "Do I need body measurements?",
+    question: "Will Slidez find the exact clothes in an outfit photo?",
     answer:
-      "No. Slidez primarily works with photos and AI modeling so you don't need detailed body measurements.",
+      "Slidez can show the original item when it finds a match. When an exact match is unavailable, it looks for pieces with similar colors, cuts, or details from real brands.",
+  },
+  {
+    question: "Can I build an outfit around one piece?",
+    answer:
+      "Yes. Describe the piece you want to style, like a black leather jacket, and tell Slidez where you’re wearing it. The stylist will suggest pieces to wear with it.",
+  },
+  {
+    question: "Do I need to upload a photo of myself to get outfit ideas?",
+    answer:
+      "No. Describe your plans, pick an outfit in Explore, or share a photo of a look you like.",
+  },
+  {
+    question: "Can I shop the pieces Slidez recommends?",
+    answer:
+      "Yes. Open a recommended piece to visit the retailer’s product page.",
   },
   {
     question: "Is Slidez free to use?",
     answer:
-      "Yes. Slidez offers free features including outfit generation and virtual try-on, with more advanced AI styling features coming soon.",
+      "The app is free to download, and you can try the AI outfit generator on the web. Some features in the app require a subscription.",
+  },
+  {
+    question: "Can I preview an outfit on my photo?",
+    answer:
+      "Yes. Use virtual try-on to preview how a look might appear on your photo.",
   },
 ];

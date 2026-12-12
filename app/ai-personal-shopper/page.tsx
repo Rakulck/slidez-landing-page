@@ -428,7 +428,6 @@ export default function AIPersonalShopperPage() {
         {/* ── Fold 1: Hero Section ──────────────────────────── */}
         <StylistToolHeroSection
           ariaLabel="AI personal shopper"
-          eyebrow="AI Personal Shopper · Free to Use"
           title="AI Personal Shopper for Smarter Fashion Shopping"
           subtitle={
             <>

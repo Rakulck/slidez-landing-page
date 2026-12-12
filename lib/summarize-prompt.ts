@@ -167,9 +167,9 @@ export const KNOWN_METADATA: Record<
       "Meet your AI Stylist. Slidez generates outfit ideas, visualizes looks on you, and helps you shop smarter. Free on iOS & Android.",
   },
   "/ai-stylist": {
-    title: "What Is an AI Stylist? How AI Fashion Styling Works",
+    title: "What Is an AI Stylist? How It Works | Slidez",
     description:
-      "An AI stylist generates personalized outfit recommendations based on your occasion, vibe, and style. Learn how it works and try Slidez free on iOS and Android.",
+      "See how an AI stylist builds a complete outfit from your plans or a look you love. Explore outfit ideas and shop pieces from real brands with Slidez.",
   },
   "/ai-personal-shopper": {
     title: "AI Personal Shopper: Your Smart Fashion Shopping Assistant",

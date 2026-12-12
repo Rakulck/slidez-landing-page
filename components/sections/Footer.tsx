@@ -6,6 +6,7 @@ const links = [
   {
     group: "Product",
     items: [
+      { label: "Explore", href: "/explore" },
       { label: "AI Stylist", href: "/ai-stylist" },
       { label: "AI Personal Shopper", href: "/ai-personal-shopper" },
       { label: "Outfit Generator", href: "/ai-outfit-generator" },
@@ -51,12 +52,17 @@ export default function Footer() {
     <footer data-nav-theme="dark-bg" className="relative bg-[#080808] border-t border-white/[0.06] px-6 pt-16 pb-10 overflow-hidden">
       {/* Background signature logo */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-        <Image
-          src="/logo.png"
+        {/* Faint 6% watermark: a small pre-sized WebP is plenty (the 1.4 MB logo.png was decoded at 1200px).
+            Plain alpha, no blend mode: on this near-black footer it looks the same without a blend group. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo-bg.webp"
           alt=""
-          width={1200}
-          height={1200}
-          className="w-[90vw] max-w-[1100px] opacity-[0.06] mix-blend-screen"
+          width={640}
+          height={640}
+          loading="lazy"
+          decoding="async"
+          className="w-[90vw] max-w-[1100px] opacity-[0.06]"
           aria-hidden="true"
         />
       </div>

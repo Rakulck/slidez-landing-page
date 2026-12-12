@@ -69,7 +69,7 @@ export default function FAQ() {
     <section
       id="faq"
       data-nav-theme="light-bg"
-      aria-label="AI Stylist and Virtual Try-On FAQs"
+      aria-label="Slidez FAQs"
       className="bg-[#ffffff] py-24 px-6 border-t border-black/[0.06]"
     >
       <div className="max-w-2xl mx-auto">
@@ -85,7 +85,7 @@ export default function FAQ() {
             FAQ
           </p>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-black leading-tight">
-            AI Stylist & Virtual Try-On FAQs
+            Frequently Asked Questions
           </h2>
         </motion.div>
 

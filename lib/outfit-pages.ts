@@ -60,7 +60,6 @@ export type OutfitPageConfig = {
   ogDescription: string;
 
   // Hero
-  heroEyebrow?: string; // defaults to "AI Stylist" in the template
   heroH1: string;
   heroSubtext: string;
 
@@ -310,7 +309,6 @@ export function createOutfitPageConfig(
     ],
     ogTitle:        `${keyword} Outfit Ideas – AI Stylist | Slidez`,
     ogDescription:  `Get instant ${keyword} outfit ideas with the Slidez AI Stylist and virtual try-on.`,
-    heroEyebrow:    "AI Stylist",
     heroH1:         `${keyword} Outfit Ideas`,
     heroSubtext:    `Get instant ${keyword} outfit ideas based on your style, mood, or occasion.`,
     styleCards:     DEFAULT_STYLE_CARDS,

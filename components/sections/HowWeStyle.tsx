@@ -7,6 +7,150 @@ import "./how-we-style.css";
 const SWATCHES = ["#10100f", "#595858", "#9a8d84"] as const;
 const EXPLORE_HREF = "/ai-stylist";
 
+type Pt = readonly [number, number];
+type Span = readonly [number, number];
+type Piece = { src: string; alt: string };
+
+/**
+ * Per-look content for the embedded overlay, in Hero's 1440×900 frame space.
+ * Keys are `${gender}-${lookKey}` as selected in Hero.
+ */
+type HwsLook = {
+  swatches: readonly [string, string, string];
+  colorDot: Pt;
+  /* proportion brackets: vertical stroke x, tick end x, and two y spans */
+  fitX: readonly [number, number];
+  fits: readonly [Span, Span];
+  layerFrom: Pt;
+  layerDot: Pt;
+  /* "flat": the coat/knit garment flats; "chip": two round piece close-ups;
+     "outfit": one full flat-lay of the whole look */
+  pieceKind: "flat" | "chip" | "outfit";
+  pieces: readonly Piece[];
+  /* overrides the shared layering heading for this look only */
+  layerTitle?: string;
+};
+
+/** Homepage copy for the three notes, the same for every look. */
+const HWS_COPY = {
+  color: "Pair tones that work together and let one color stand out.",
+  fit: "Balance the lengths and shapes of pieces, like a cropped jacket with wide-leg trousers.",
+  layerTitle: "Layering",
+  layer: "Combine pieces that sit well together, like a simple tee under a structured coat.",
+} as const;
+
+const CHIP_FROM: Pt = [924, 378];
+const outfit = (id: string, alt: string): Piece => ({
+  src: `/how-we-style/outfits/${id}.webp`,
+  alt,
+});
+const chip = (id: string, alt: string): Piece => ({
+  src: `/how-we-style/chips/${id}.webp`,
+  alt,
+});
+
+const OFFICE_LOOK: HwsLook = {
+  swatches: SWATCHES,
+  colorDot: [693, 477],
+  fitX: [579, 599],
+  fits: [
+    [531, 608],
+    [616, 719],
+  ],
+  layerFrom: [915, 417],
+  layerDot: [768, 362],
+  pieceKind: "flat",
+  pieces: [
+    { src: "/how-we-style/coat.webp", alt: "Black wool coat" },
+    { src: "/how-we-style/knit.webp", alt: "Black ribbed turtleneck" },
+  ],
+};
+
+const HWS_LOOKS: Record<string, HwsLook> = {
+  "w-office": OFFICE_LOOK,
+  "w-errands": {
+    swatches: ["#4a2427", "#e9e1d8", "#1a1d27"],
+    colorDot: [665, 400],
+    fitX: [505, 600],
+    fits: [
+      [305, 440],
+      [448, 780],
+    ],
+    layerFrom: CHIP_FROM,
+    layerDot: [713, 372],
+    pieceKind: "chip",
+    pieces: [
+      chip("w-errands-a", "Burgundy leather bomber, close up"),
+      chip("w-errands-b", "Cream ribbed knit top, close up"),
+    ],
+  },
+  "w-weekend": {
+    layerTitle: "Combination",
+    swatches: ["#b98a85", "#d6bcb4", "#8e5c55"],
+    colorDot: [685, 470],
+    fitX: [505, 600],
+    fits: [
+      [305, 405],
+      [412, 790],
+    ],
+    layerFrom: CHIP_FROM,
+    layerDot: [762, 372],
+    pieceKind: "chip",
+    pieces: [
+      chip("w-weekend-a", "Rose sequin top, close up"),
+      chip("w-weekend-b", "Champagne satin skirt, close up"),
+    ],
+  },
+  "m-errands": {
+    swatches: ["#bfae9b", "#e2dbd3", "#f3f2f4"],
+    colorDot: [652, 395],
+    fitX: [505, 600],
+    fits: [
+      [275, 520],
+      [526, 785],
+    ],
+    layerFrom: CHIP_FROM,
+    layerDot: [720, 345],
+    pieceKind: "outfit",
+    pieces: [
+      outfit("m-errands", "Beige puffer jacket, cream knit, cream trousers and white sneakers"),
+    ],
+  },
+  "m-office": {
+    swatches: ["#121315", "#ddd5cf", "#9a8f88"],
+    colorDot: [660, 400],
+    fitX: [505, 600],
+    fits: [
+      [290, 508],
+      [514, 790],
+    ],
+    layerFrom: CHIP_FROM,
+    layerDot: [726, 370],
+    pieceKind: "outfit",
+    pieces: [
+      outfit("m-office", "Black bomber jacket, cream rib knit, grey pleated trousers, sunglasses and white sneakers"),
+    ],
+  },
+  "m-weekend": {
+    swatches: ["#161616", "#ecebf0", "#8597ad"],
+    colorDot: [665, 400],
+    fitX: [505, 600],
+    fits: [
+      [285, 490],
+      [496, 775],
+    ],
+    layerFrom: CHIP_FROM,
+    layerDot: [708, 390],
+    pieceKind: "outfit",
+    pieces: [
+      outfit("m-weekend", "Black leather jacket, white tee, light-wash jeans, sunglasses, watch and white sneakers"),
+    ],
+  },
+};
+
+const bracket = ([x, end]: readonly [number, number], [a, b]: Span) =>
+  `M${end} ${a}H${x}V${b}H${end}`;
+
 type RevealKind = "fade" | "draw" | "show" | "rise" | "left" | "right";
 type TimelineEntry = readonly [
   HTMLElement | SVGElement | null,
@@ -75,8 +219,12 @@ export type HowWeStyleOverlayHandle = {
  * Embedded desktop overlay rendered directly inside Hero's sticky `.frame`
  * as Feature 01 of the continuous scroll experience.
  */
-export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
-  function HowWeStyleOverlay(_, ref) {
+export const HowWeStyleOverlay = forwardRef<
+  HowWeStyleOverlayHandle,
+  { lookId?: string }
+>(
+  function HowWeStyleOverlay({ lookId = "w-office" }, ref) {
+    const look = HWS_LOOKS[lookId] ?? OFFICE_LOOK;
     const rootRef = useRef<HTMLElement>(null);
     const fallbackModelRef = useRef<HTMLImageElement>(null);
     const swRefs = useRef<(HTMLElement | null)[]>([]);
@@ -120,6 +268,11 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
         mq.removeEventListener("change", onChange);
       };
     }, []);
+
+    // New look content: re-apply the reveal state on the next render() call.
+    useEffect(() => {
+      lastKeyRef.current = "";
+    }, [lookId]);
 
     useImperativeHandle(ref, () => ({
       render(
@@ -193,11 +346,11 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
         <header className="hws-head">
           <p className="hws-eyebrow">HOW WE STYLE</p>
           <h2 className="hws-h" id="hws-h-desktop">
-            Every piece. Considered.
+            Every Piece. Considered.
           </h2>
           <p className="hws-desc">
-            Our AI styling considers how colors, proportions,
-            <br /> and layers work together across your outfit.
+            Slidez styles the whole outfit, from how the colors pair
+            <br /> to how the layers sit together.
           </p>
         </header>
 
@@ -206,7 +359,7 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
         <img
           ref={fallbackModelRef}
           className="hws-ov-model"
-          src="/hero-carousel/onboarding_ai_stylist_model.png"
+          src="/hero-carousel/onboarding_ai_stylist_model.webp"
           width={444}
           height={788}
           alt=""
@@ -228,8 +381,8 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
             pathLength={1}
             x1="536"
             y1="424"
-            x2="693"
-            y2="477"
+            x2={look.colorDot[0]}
+            y2={look.colorDot[1]}
           />
           <path
             ref={(el) => {
@@ -237,7 +390,7 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
             }}
             className="hws-draw"
             pathLength={1}
-            d="M599 531H579V608H599"
+            d={bracket(look.fitX, look.fits[0])}
           />
           <path
             ref={(el) => {
@@ -245,7 +398,7 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
             }}
             className="hws-draw"
             pathLength={1}
-            d="M599 616H579V719H599"
+            d={bracket(look.fitX, look.fits[1])}
           />
           <line
             ref={(el) => {
@@ -253,34 +406,51 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
             }}
             className="hws-draw"
             pathLength={1}
-            x1="915"
-            y1="417"
-            x2="768"
-            y2="362"
+            x1={look.layerFrom[0]}
+            y1={look.layerFrom[1]}
+            x2={look.layerDot[0]}
+            y2={look.layerDot[1]}
           />
         </svg>
 
         <div className="hws-flats" aria-hidden="false">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={coatRef}
-            className="hws-coat"
-            src="/how-we-style/coat.webp"
-            width={166}
-            height={304}
-            alt="Black wool coat"
-            decoding="async"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={knitRef}
-            className="hws-knit"
-            src="/how-we-style/knit.webp"
-            width={172}
-            height={214}
-            alt="Black ribbed turtleneck"
-            decoding="async"
-          />
+          {look.pieceKind === "outfit" ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              ref={coatRef}
+              className="hws-outfit"
+              src={look.pieces[0].src}
+              alt={look.pieces[0].alt}
+              decoding="async"
+            />
+          ) : (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                ref={coatRef}
+                className={
+                  look.pieceKind === "flat" ? "hws-coat" : "hws-chip hws-chip-a"
+                }
+                src={look.pieces[0].src}
+                width={look.pieceKind === "flat" ? 166 : 320}
+                height={look.pieceKind === "flat" ? 304 : 320}
+                alt={look.pieces[0].alt}
+                decoding="async"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                ref={knitRef}
+                className={
+                  look.pieceKind === "flat" ? "hws-knit" : "hws-chip hws-chip-b"
+                }
+                src={look.pieces[1].src}
+                width={look.pieceKind === "flat" ? 172 : 320}
+                height={look.pieceKind === "flat" ? 214 : 320}
+                alt={look.pieces[1].alt}
+                decoding="async"
+              />
+            </>
+          )}
         </div>
 
         <svg
@@ -294,8 +464,8 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
               dotRefs.current[0] = el;
             }}
             className="hws-dot"
-            cx="693"
-            cy="477"
+            cx={look.colorDot[0]}
+            cy={look.colorDot[1]}
             r="4.5"
           />
           <circle
@@ -303,16 +473,16 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
               dotRefs.current[1] = el;
             }}
             className="hws-dot"
-            cx="768"
-            cy="362"
+            cx={look.layerDot[0]}
+            cy={look.layerDot[1]}
             r="4.5"
           />
         </svg>
 
         <div className="hws-sw" aria-hidden="true">
-          {SWATCHES.map((hex, i) => (
+          {look.swatches.map((hex, i) => (
             <i
-              key={hex}
+              key={i}
               ref={(el) => {
                 swRefs.current[i] = el;
               }}
@@ -323,15 +493,15 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
 
         <div className="hws-note hws-n1">
           <h3 ref={n1HRef}>Color matching</h3>
-          <p ref={n1PRef}>A palette that works together.</p>
+          <p ref={n1PRef}>{HWS_COPY.color}</p>
         </div>
         <div className="hws-note hws-n2">
           <h3 ref={n2HRef}>Balanced proportions</h3>
-          <p ref={n2PRef}>Fits and lengths considered together.</p>
+          <p ref={n2PRef}>{HWS_COPY.fit}</p>
         </div>
         <div className="hws-note hws-n3">
-          <h3 ref={n3HRef}>Thoughtful layering</h3>
-          <p ref={n3PRef}>Shapes and textures that complement each other.</p>
+          <h3 ref={n3HRef}>{look.layerTitle ?? HWS_COPY.layerTitle}</h3>
+          <p ref={n3PRef}>{HWS_COPY.layer}</p>
         </div>
 
         <Link
@@ -351,7 +521,11 @@ export const HowWeStyleOverlay = forwardRef<HowWeStyleOverlayHandle>(
  * Standalone responsive "How we style" section.
  * Used in Hero's mobile flow (<= 900px) and also works standalone on desktop.
  */
-export default function HowWeStyle() {
+export default function HowWeStyle({
+  figure,
+}: {
+  figure?: { src: string; alt: string };
+}) {
   const secRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const swRefs = useRef<(HTMLElement | null)[]>([]);
@@ -376,7 +550,7 @@ export default function HowWeStyle() {
     ).matches;
     if (reduce) return;
 
-    const phone = window.matchMedia("(max-width: 960px)");
+    const phone = window.matchMedia("(max-width: 1100px)");
     sec.classList.add("hws-scrolly");
 
     drawRefs.current.forEach((d) => {
@@ -408,6 +582,9 @@ export default function HowWeStyle() {
 
     const render = () => {
       queued = false;
+      // Hidden copy (the pinned story/overlay is showing instead): nothing to animate, and
+      // measuring it would force a reflow on every scroll frame.
+      if (!sec.offsetParent) return;
       if (phone.matches) {
         const vh = window.innerHeight;
         for (const [el, how] of timeline) {
@@ -460,21 +637,24 @@ export default function HowWeStyle() {
               <header className="hws-head">
                 <p className="hws-eyebrow">HOW WE STYLE</p>
                 <h2 className="hws-h" id="hws-h">
-                  Every piece. Considered.
+                  Every Piece. Considered.
                 </h2>
                 <p className="hws-desc">
-                  Our AI styling considers how colors, proportions,
-                  <br /> and layers work together across your outfit.
+                  Slidez styles the whole outfit, from how the colors pair
+                  <br /> to how the layers sit together.
                 </p>
               </header>
 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="hws-model"
-                src="/how-we-style/model.webp"
+                src={figure?.src ?? "/how-we-style/model.webp"}
                 width={420}
                 height={655}
-                alt="A woman in a long black coat, black turtleneck, grey plaid mini skirt, sheer tights and black knee boots"
+                alt={
+                  figure?.alt ??
+                  "A woman in a long black coat, black turtleneck, grey plaid mini skirt, sheer tights and black knee boots"
+                }
                 loading="lazy"
                 decoding="async"
               />
@@ -590,17 +770,15 @@ export default function HowWeStyle() {
 
               <div className="hws-note hws-n1">
                 <h3 ref={n1HRef}>Color matching</h3>
-                <p ref={n1PRef}>A palette that works together.</p>
+                <p ref={n1PRef}>{HWS_COPY.color}</p>
               </div>
               <div className="hws-note hws-n2">
                 <h3 ref={n2HRef}>Balanced proportions</h3>
-                <p ref={n2PRef}>Fits and lengths considered together.</p>
+                <p ref={n2PRef}>{HWS_COPY.fit}</p>
               </div>
               <div className="hws-note hws-n3">
-                <h3 ref={n3HRef}>Thoughtful layering</h3>
-                <p ref={n3PRef}>
-                  Shapes and textures that complement each other.
-                </p>
+                <h3 ref={n3HRef}>{HWS_COPY.layerTitle}</h3>
+                <p ref={n3PRef}>{HWS_COPY.layer}</p>
               </div>
 
               <Link className="hws-cta" href={EXPLORE_HREF}>
@@ -613,3 +791,5 @@ export default function HowWeStyle() {
     </section>
   );
 }
+
+export { HWS_LOOKS, HWS_COPY, OFFICE_LOOK, bracket };

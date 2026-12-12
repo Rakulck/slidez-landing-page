@@ -356,7 +356,6 @@ export default function Page() {
         {/* ── Fold 1: Hero Section with Interactive Stylist Tool ── */}
         <StylistToolHeroSection
           ariaLabel="Free AI clothes recommender"
-          eyebrow="AI Clothes Recommender · Personalized Fashion"
           title="Free AI Clothes Recommender"
           subtitle="Find clothes that match your style with an AI clothes recommender. Get personalized fashion recommendations, discover coordinated looks, and try clothes on before you buy."
           submitLabel="Recommend outfits"

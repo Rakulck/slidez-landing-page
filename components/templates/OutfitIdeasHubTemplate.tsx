@@ -183,13 +183,11 @@ function GlowOrb() {
 /* ── Component ────────────────────────────────────────────────── */
 
 type OutfitIdeasHubTemplateProps = {
-  heroEyebrow?: string;
   heroH1?: string;
   heroSubtext?: ReactNode;
 };
 
 export default function OutfitIdeasHubTemplate({
-  heroEyebrow = "AI Outfit Generator",
   heroH1 = "Outfit Ideas for Any Occasion",
   heroSubtext = (
     <>
@@ -217,7 +215,6 @@ export default function OutfitIdeasHubTemplate({
       ───────────────────────────────────────────────────────── */}
       <StylistToolHeroSection
         ariaLabel="AI outfit generator"
-        eyebrow={heroEyebrow}
         title={heroH1}
         subtitle={heroSubtext}
         sectionRef={sectionRef}

@@ -91,6 +91,24 @@
   pointer-events: none;
 }
 
+/* one stacked look per occasion; the active one cross-fades in */
+.ais-look {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  pointer-events: none;
+}
+
+.ais-look.on {
+  opacity: 1;
+}
+
 /* prompt across her lower half */
 .ais-prompt {
   left: calc(var(--u) * 555);
@@ -246,33 +264,6 @@
   clip-path: inset(0);
 }
 
-.ais-pause {
-  margin-top: calc(var(--u) * 22);
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--u) * 8);
-  border: 0;
-  background: none;
-  padding: calc(var(--u) * 6) 0;
-  font: 500 calc(var(--u) * 15) / 1 var(--ais-sans);
-  color: #767676;
-  cursor: pointer;
-}
-
-.ais-pause:hover {
-  color: #000000;
-}
-
-.ais-pause svg {
-  width: calc(var(--u) * 14);
-  height: calc(var(--u) * 14);
-}
-
-.ais-pause:focus-visible {
-  outline: 2px solid #000000;
-  outline-offset: 4px;
-}
-
 /* note on her left: positioned cleanly above left brand tags */
 .ais-note {
   left: calc(var(--u) * 182);
@@ -312,6 +303,25 @@
   height: 100%;
   z-index: 4;
   pointer-events: none;
+}
+
+/* one tag set per look, swapped together with the figure */
+.ais-tagset {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.35s;
+}
+
+.ais-tagset.on {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    visibility 0s;
 }
 
 .ais-tdot {
@@ -473,7 +483,7 @@
 }
 
 /* ---------- phones: same content stacked, prompt stays on the character ---------- */
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .ais {
     padding: 72px 20px;
   }
@@ -607,7 +617,7 @@
   }
 }
 
-@media (min-width: 961px) {
+@media (min-width: 1101px) {
   .ais-figure {
     display: contents;
   }
@@ -733,18 +743,6 @@
   margin-top: -55px;
 }
 
-.ais-overlay .ais-pause {
-  margin-top: 18px;
-  gap: 7px;
-  padding: 5px 0;
-  font: 500 14px / 1 var(--ais-sans);
-}
-
-.ais-overlay .ais-pause svg {
-  width: 13px;
-  height: 13px;
-}
-
 /* Left note (positioned cleanly above left brand tags) */
 .ais-overlay .ais-note {
   left: 164px;
@@ -768,6 +766,15 @@
   top: 0;
   width: 1440px;
   height: 900px;
+}
+
+/* Per-occasion figure in the same slot as Hero's centered .stage (bottom: 76px) */
+.ais-overlay .ais-figs {
+  left: 510px;
+  top: 174px;
+  width: 420px;
+  height: 650px;
+  pointer-events: none;
 }
 
 /* Compact brand tags in 1440×900 coordinate space (smaller arrows & tighter badges than Hero) */
@@ -826,7 +833,7 @@
   height: 18px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .ais-overlay {
     display: none;
   }
@@ -837,4 +844,16 @@
   .ais-overlay * {
     transition: none !important;
   }
+}
+
+/* link to the explainer page, inline at the end of the intro */
+.ais-learn {
+  color: #0a0a0a;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+.ais-learn:hover {
+  opacity: 0.7;
 }

@@ -485,7 +485,6 @@ export default function AITravelOutfitGeneratorPage() {
         {/* ── Fold 1: Hero Section ──────────────────────────── */}
         <StylistToolHeroSection
           ariaLabel="AI travel outfit generator"
-          eyebrow="AI Travel Outfit Generator · Free to Use"
           title="AI Travel Outfit Generator"
           subtitle={
             <>

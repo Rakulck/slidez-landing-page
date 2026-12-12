@@ -8,8 +8,15 @@ import {
   useCallback,
 } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { trackDownloadClick } from "@/lib/gtag";
 import { useAuth } from "@/hooks/useAuth";
+import { signOutUser } from "@/lib/auth";
+import NavAccount, { startGoogleSignIn } from "./NavAccount";
+import {
+  useStepScroll,
+  type ScrollStop,
+} from "@/hooks/useStepScroll";
 import ShareInspiration, {
   ShareInspirationOverlay,
   type ShareInspirationOverlayHandle,
@@ -22,10 +29,16 @@ import AiStylist, {
   AiStylistOverlay,
   type AiStylistOverlayHandle,
 } from "./AiStylist";
+import HeroMobileStory, {
+  HERO_BEATS,
+  STORY_ACT_B,
+  STORY_TOTAL_BEATS,
+} from "./HeroMobileStory";
 import "./hero-v4.css";
 
 type Gender = "w" | "m";
-type LookKey = "errands" | "office" | "weekend";
+type LookKey =
+  "errands" | "office" | "weekend" | "brunch" | "date" | "vacation";
 type ScrollDir = "d" | "u";
 
 type GarmentTag = {
@@ -35,6 +48,8 @@ type GarmentTag = {
   item: string;
   brand: string;
   logo: string;
+  /** Line length on the AI Stylist screen, when its short default lands the label on the figure. */
+  aisLine?: number;
 };
 
 type LookAsset = {
@@ -54,17 +69,60 @@ const HWS_EXIT_END = 2650;
 const AIS_ENTER = 2650;
 const AIS_PLAY_START = 2850;
 const AIS_HOLD_END = 3750;
+// AI Stylist beats inside the hold: header + left text are in at AIS_PLAY_START,
+// then the garment tags, then the prompt bar + occasion list.
+const AIS_TAGS_START = 2950;
+const AIS_TAGS_END = 3150;
+const AIS_PROMPT_START = 3300;
+const AIS_PROMPT_END = 3500;
 const AIS_EXIT_END = 3950;
 const SHARE_ENTER = 3950;
 const SHARE_PLAY_START = 4150;
 const SHARE_PLAY_LEN = 3100;
+
+// Desktop step-scroll: one scroll per beat. `at` is where the beat rests;
+// `from`–`to` is the range where it is fully settled (from the overlay
+// timelines in HowWeStyle / AiStylist / ShareInspiration).
+const STEP_STOPS: ScrollStop[] = [
+  { at: 0, from: 0, to: HWS_ENTER, featureEnd: true }, // hero
+  { at: 1050, from: 1050, to: 1178 }, // How We Style: colour swatches
+  { at: 1500, from: 1498, to: 1642 }, // How We Style: proportions
+  { at: 2100, from: 2074, to: HWS_HOLD_END, featureEnd: true }, // How We Style: layering
+  { at: AIS_PLAY_START, from: AIS_PLAY_START, to: 2950 }, // AI Stylist: text
+  { at: 3225, from: 3150, to: 3300 }, // AI Stylist: tags
+  { at: 3625, from: 3500, to: AIS_HOLD_END, featureEnd: true }, // AI Stylist: prompt + occasions
+  { at: 5080, from: 5018, to: 5142 }, // Share: discover
+  { at: 6200, from: 6134, to: 6382 }, // Share: share
+  { at: 7150, from: 7033, to: SHARE_PLAY_START + SHARE_PLAY_LEN, featureEnd: true }, // Share: recreate
+];
 const STAGE_WIDTH = 1440;
 const TAG_LINE_LENGTH = 60; // 80% shorter than ~300px
 const TAG_GAP = 10;
 const WIPE_EASE = "cubic-bezier(.77,0,.175,1)";
 const WIPE_DURATION = 700;
-const CTA_TEXT = "Download app";
+const CTA_TEXT = "Download App";
+const APPLE_PATH =
+  "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701";
+
+/** Apple logo, sized in em so it scales with the button text. */
+function AppleIcon() {
+  return (
+    <svg
+      className="apl"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={APPLE_PATH} fill="currentColor" />
+    </svg>
+  );
+}
 const DOWNLOAD_URL = "https://linkly.link/2FWYm";
+// Keep in sync with .hs .act .btn / .pg .ndl .btn in hero-v4.css
+const HERO_CTA_FONT = 18;
+const HERO_CTA_RADIUS = 30;
+const NAV_CTA_FONT = 14;
+const NAV_CTA_RADIUS = 24;
 
 const LOOK_ORDER: { key: LookKey; label: string }[] = [
   { key: "errands", label: "Errands" },
@@ -77,30 +135,32 @@ const LOOKS: Record<Gender, LookAsset[]> = {
     {
       key: "errands",
       label: "Errands",
-      src: "/hero-carousel/paywall_hm_model.png",
-      alt: "Light-wash denim jacket, yellow top, relaxed jeans, and white sneakers",
+      src: "/hero-carousel/look_w_errands.webp",
+      alt: "Burgundy faux-leather bomber jacket, cream ribbed knit top, dark wash wide-leg jeans, and black ankle boots",
       tags: [
         {
           side: "L",
-          top: 415,
-          dotX: 642,
-          item: "Denim jacket",
+          top: 358,
+          dotX: 690,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Leather bomber jacket",
           brand: "H&M",
           logo: "/hero-carousel/paywall_hm_logo.png",
         },
         {
           side: "R",
-          top: 540,
-          dotX: 764,
-          item: "Relaxed jeans",
+          top: 460,
+          dotX: 745,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Wide-leg jeans",
           brand: "Zara",
           logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
         },
         {
           side: "L",
-          top: 595,
-          dotX: 634,
-          item: "Shoulder bag",
+          top: 563,
+          dotX: 641,
+          item: "Top-handle bag",
           brand: "Mango",
           logo: "/hero-carousel/paywall_mango_logo.png",
         },
@@ -109,7 +169,7 @@ const LOOKS: Record<Gender, LookAsset[]> = {
     {
       key: "office",
       label: "Office",
-      src: "/hero-carousel/onboarding_ai_stylist_model.png",
+      src: "/hero-carousel/onboarding_ai_stylist_model.webp",
       alt: "Tailored black coat, black turtleneck, plaid mini skirt, and knee-high leather boots",
       tags: [
         {
@@ -141,32 +201,130 @@ const LOOKS: Record<Gender, LookAsset[]> = {
     {
       key: "weekend",
       label: "Weekend",
-      src: "/hero-carousel/paywall_mango_model.png",
-      alt: "Black halter top, terracotta satin wrap maxi skirt, and quilted mini bag",
+      src: "/hero-carousel/look_w_weekend.webp",
+      alt: "Blush sequin one-shoulder crop top, satin wrap maxi skirt with a leg slit, and a quilted top-handle bag",
       tags: [
         {
           side: "L",
-          top: 412,
-          dotX: 664,
-          item: "Halter top",
-          brand: "Lululemon",
-          logo: "/hero-carousel/paywall_lululemon_logo.png",
+          top: 358,
+          dotX: 692,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Sequin halter top",
+          brand: "Zara",
+          logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
         },
         {
           side: "R",
-          top: 512,
-          dotX: 778,
-          item: "Quilted bag",
+          top: 481,
+          dotX: 752,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Satin wrap skirt",
+          brand: "Mango",
+          logo: "/hero-carousel/paywall_mango_logo.png",
+        },
+        {
+          side: "R",
+          top: 551,
+          dotX: 789,
+          item: "Quilted top-handle bag",
+          brand: "Lululemon",
+          logo: "/hero-carousel/paywall_lululemon_logo.png",
+        },
+      ],
+    },
+    {
+      key: "brunch",
+      label: "Brunch",
+      src: "/hero-carousel/look_w_brunch.webp",
+      alt: "Ivory tweed halter vest, wide-leg cream trousers, top-handle bag, and pointed pumps",
+      tags: [
+        {
+          side: "L",
+          top: 351,
+          dotX: 698,
+          item: "Tweed vest",
+          brand: "Mango",
+          logo: "/hero-carousel/paywall_mango_logo.png",
+        },
+        {
+          side: "R",
+          top: 528,
+          dotX: 800,
+          item: "Wide-leg trousers",
           brand: "Zara",
           logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
         },
         {
           side: "L",
-          top: 585,
-          dotX: 666,
-          item: "Satin wrap skirt",
+          top: 548,
+          dotX: 629,
+          item: "Top-handle bag",
+          brand: "H&M",
+          logo: "/hero-carousel/paywall_hm_logo.png",
+        },
+      ],
+    },
+    {
+      key: "date",
+      label: "Date night",
+      src: "/hero-carousel/look_w_date_night.webp",
+      alt: "Gold chainmail cami, black high-rise flare jeans, and black leather shoulder bag",
+      tags: [
+        {
+          side: "L",
+          top: 366,
+          dotX: 680,
+          item: "Chainmail cami",
           brand: "Mango",
           logo: "/hero-carousel/paywall_mango_logo.png",
+        },
+        {
+          side: "R",
+          top: 588,
+          dotX: 784,
+          item: "Flare jeans",
+          brand: "Zara",
+          logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
+        },
+        {
+          side: "L",
+          top: 578,
+          dotX: 621,
+          item: "Shoulder bag",
+          brand: "H&M",
+          logo: "/hero-carousel/paywall_hm_logo.png",
+        },
+      ],
+    },
+    {
+      key: "vacation",
+      label: "Vacation",
+      src: "/hero-carousel/look_w_vacation.webp",
+      alt: "Cream crochet crop top, cuffed denim shorts, straw bucket hat, and flip-flops",
+      tags: [
+        {
+          side: "L",
+          top: 765,
+          dotX: 655,
+          item: "Flip-flops",
+          brand: "H&M",
+          logo: "/hero-carousel/paywall_hm_logo.png",
+        },
+        {
+          side: "R",
+          top: 341,
+          dotX: 780,
+          item: "Crochet top",
+          brand: "Mango",
+          logo: "/hero-carousel/paywall_mango_logo.png",
+        },
+        {
+          side: "L",
+          top: 472,
+          dotX: 656,
+          item: "Denim shorts",
+          brand: "Zara",
+          logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
         },
       ],
     },
@@ -175,22 +333,33 @@ const LOOKS: Record<Gender, LookAsset[]> = {
     {
       key: "errands",
       label: "Errands",
-      src: "/hero-carousel/paywall_men4_model.png",
-      alt: "Navy quarter-zip pullover, cream relaxed trousers, white sneakers, and canvas tote",
+      src: "/hero-carousel/look_m_errands.webp",
+      alt: "Beige hooded puffer jacket, cream crew-neck sweater, cream tailored trousers, and white sneakers",
       tags: [
         {
           side: "L",
-          top: 415,
-          dotX: 640,
-          item: "Quarter-zip",
+          top: 390,
+          dotX: 660,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Puffer jacket",
           brand: "Lululemon",
           logo: "/hero-carousel/paywall_lululemon_logo.png",
         },
         {
           side: "R",
-          top: 550,
-          dotX: 766,
-          item: "Pleated trousers",
+          top: 600,
+          dotX: 765,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Tailored trousers",
+          brand: "Zara",
+          logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
+        },
+        {
+          side: "L",
+          top: 795,
+          dotX: 705,
+          aisLine: TAG_LINE_LENGTH,
+          item: "White sneakers",
           brand: "H&M",
           logo: "/hero-carousel/paywall_hm_logo.png",
         },
@@ -199,7 +368,42 @@ const LOOKS: Record<Gender, LookAsset[]> = {
     {
       key: "office",
       label: "Office",
-      src: "/hero-carousel/paywall_men3_model.png",
+      src: "/hero-carousel/look_m_office.webp",
+      alt: "Black wool bomber jacket, cream knit sweater, pleated taupe trousers, and white sneakers",
+      tags: [
+        {
+          side: "L",
+          top: 390,
+          dotX: 660,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Wool bomber jacket",
+          brand: "Zara",
+          logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
+        },
+        {
+          side: "R",
+          top: 600,
+          dotX: 760,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Pleated trousers",
+          brand: "Mango",
+          logo: "/hero-carousel/paywall_mango_logo.png",
+        },
+        {
+          side: "L",
+          top: 800,
+          dotX: 705,
+          aisLine: TAG_LINE_LENGTH,
+          item: "White sneakers",
+          brand: "H&M",
+          logo: "/hero-carousel/paywall_hm_logo.png",
+        },
+      ],
+    },
+    {
+      key: "date",
+      label: "Date night",
+      src: "/hero-carousel/paywall_men3_model.webp",
       alt: "Brown leather jacket, black turtleneck, tailored black trousers, and Chelsea boots",
       tags: [
         {
@@ -231,22 +435,97 @@ const LOOKS: Record<Gender, LookAsset[]> = {
     {
       key: "weekend",
       label: "Weekend",
-      src: "/hero-carousel/paywall_men2_model.png",
-      alt: "Black vintage leather racing jacket, black denim, and black sneakers",
+      src: "/hero-carousel/look_m_weekend.webp",
+      alt: "Black leather moto jacket, white tee, light-wash straight jeans, and white sneakers",
       tags: [
         {
           side: "L",
-          top: 415,
-          dotX: 638,
-          item: "Racing jacket",
+          top: 380,
+          dotX: 665,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Leather jacket",
+          brand: "H&M",
+          logo: "/hero-carousel/paywall_hm_logo.png",
+        },
+        {
+          side: "R",
+          top: 600,
+          dotX: 765,
+          aisLine: TAG_LINE_LENGTH,
+          item: "Light-wash jeans",
+          brand: "Zara",
+          logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
+        },
+        {
+          side: "L",
+          top: 790,
+          dotX: 660,
+          aisLine: TAG_LINE_LENGTH,
+          item: "White sneakers",
+          brand: "Mango",
+          logo: "/hero-carousel/paywall_mango_logo.png",
+        },
+      ],
+    },
+    {
+      key: "brunch",
+      label: "Brunch",
+      src: "/hero-carousel/look_m_brunch.webp",
+      alt: "Open blue striped shirt over a white tee, white tailored trousers, and white sneakers",
+      tags: [
+        {
+          side: "L",
+          top: 406,
+          dotX: 659,
+          item: "Striped shirt",
           brand: "Zara",
           logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
         },
         {
           side: "R",
-          top: 555,
-          dotX: 766,
-          item: "Black denim",
+          top: 558,
+          dotX: 767,
+          item: "Tailored trousers",
+          brand: "H&M",
+          logo: "/hero-carousel/paywall_hm_logo.png",
+        },
+        {
+          side: "L",
+          top: 745,
+          dotX: 661,
+          item: "White sneakers",
+          brand: "Mango",
+          logo: "/hero-carousel/paywall_mango_logo.png",
+        },
+      ],
+    },
+    {
+      key: "vacation",
+      label: "Vacation",
+      src: "/hero-carousel/look_m_vacation.webp",
+      alt: "Navy camp-collar shirt, white drawstring shorts, and white leather sneakers",
+      tags: [
+        {
+          side: "L",
+          top: 396,
+          dotX: 651,
+          item: "Camp shirt",
+          brand: "Mango",
+          logo: "/hero-carousel/paywall_mango_logo.png",
+        },
+        {
+          side: "R",
+          top: 522,
+          dotX: 767,
+          item: "Drawstring shorts",
+          brand: "Zara",
+          logo: "/hero-carousel/onboarding_ai_stylist_brand.png",
+        },
+        {
+          side: "L",
+          top: 740,
+          dotX: 668,
+          item: "Leather sneakers",
           brand: "H&M",
           logo: "/hero-carousel/paywall_hm_logo.png",
         },
@@ -254,6 +533,10 @@ const LOOKS: Record<Gender, LookAsset[]> = {
     },
   ],
 };
+
+/** Fallback character shown through every feature section before the active look is known. */
+const DEFAULT_LOOK: Record<Gender, LookKey> = { w: "office", m: "errands" };
+const FEATURE_LOOK = LOOKS.w.find((look) => look.key === DEFAULT_LOOK.w)!;
 
 type TransitionState = {
   id: number;
@@ -275,7 +558,7 @@ const spring = (t: number) =>
 const springKeyframes = (
   from: Record<string, number>,
   to: Record<string, number>,
-  n = 60
+  n = 60,
 ): Keyframe[] =>
   Array.from({ length: n + 1 }, (_, i) => {
     const p = spring(i / n);
@@ -295,8 +578,14 @@ const rectBox = (r: DOMRect) => ({
 
 export default function Hero() {
   const { user, loading: authLoading } = useAuth();
+  const [narrowNav, setNarrowNav] = useState(false);
+  const [narrowActive, setNarrowActive] = useState<"ai" | "how" | null>(null);
+  // The nav slides away while scrolling down and returns on any scroll up.
+  const [navHidden, setNavHidden] = useState(false);
+  const navHoldUntilRef = useRef(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [gender, setGender] = useState<Gender>("w");
-  const [activeLook, setActiveLook] = useState<LookKey>("office");
+  const [activeLook, setActiveLook] = useState<LookKey>(DEFAULT_LOOK.w);
   const [toggleAnim, setToggleAnim] = useState<"toR" | "toL" | null>(null);
   const [transition, setTransition] = useState<TransitionState>(null);
   const [scene, setScene] = useState<SceneState>({
@@ -316,7 +605,7 @@ export default function Hero() {
   const hwsOverlayRef = useRef<HowWeStyleOverlayHandle>(null);
   const shareOverlayRef = useRef<ShareInspirationOverlayHandle>(null);
   const aisOverlayRef = useRef<AiStylistOverlayHandle>(null);
-  const isDefaultLookRef = useRef(true);
+  const featModelRef = useRef<HTMLImageElement>(null);
   const scanRef = useRef<HTMLDivElement>(null);
   const curRef = useRef<HTMLDivElement>(null);
   const imgRefs = useRef<Record<string, HTMLImageElement | null>>({});
@@ -326,6 +615,7 @@ export default function Hero() {
   const dirRef = useRef<ScrollDir>("d");
   const dockedRef = useRef(false);
   const scaleRef = useRef(1);
+  const resyncRef = useRef<(() => void) | null>(null);
 
   const busyRef = useRef(false);
   const seqRef = useRef(0);
@@ -349,7 +639,7 @@ export default function Hero() {
       fromLook: LookKey,
       toGender: Gender,
       toLook: LookKey,
-      allowInterrupt = false
+      allowInterrupt = false,
     ) => {
       if (!allowInterrupt && busyRef.current) return;
       if (fromGender === toGender && fromLook === toLook) return;
@@ -374,7 +664,7 @@ export default function Hero() {
         toLook,
       });
     },
-    [cancelActiveAnims]
+    [cancelActiveAnims],
   );
 
   // Synchronized dual clip-path & scanline animation before paint (zero flicker/ghosting)
@@ -396,21 +686,15 @@ export default function Hero() {
 
     if (fromEl && fromEl !== toEl) {
       const exitAnim = fromEl.animate(
-        [
-          { clipPath: "inset(0% 0 0 0)" },
-          { clipPath: "inset(100% 0 0 0)" },
-        ],
-        { duration: WIPE_DURATION, easing: WIPE_EASE, fill: "forwards" }
+        [{ clipPath: "inset(0% 0 0 0)" }, { clipPath: "inset(100% 0 0 0)" }],
+        { duration: WIPE_DURATION, easing: WIPE_EASE, fill: "forwards" },
       );
       anims.push(exitAnim);
     }
 
     const wipeAnim = toEl.animate(
-      [
-        { clipPath: "inset(0 0 100% 0)" },
-        { clipPath: "inset(0 0 0% 0)" },
-      ],
-      { duration: WIPE_DURATION, easing: WIPE_EASE, fill: "forwards" }
+      [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }],
+      { duration: WIPE_DURATION, easing: WIPE_EASE, fill: "forwards" },
     );
     anims.push(wipeAnim);
 
@@ -422,7 +706,7 @@ export default function Hero() {
           { opacity: 1, offset: 0.9 },
           { top: "100%", opacity: 0 },
         ],
-        { duration: WIPE_DURATION, easing: WIPE_EASE }
+        { duration: WIPE_DURATION, easing: WIPE_EASE },
       );
       anims.push(scanAnim);
     }
@@ -437,7 +721,17 @@ export default function Hero() {
       setTransition(null);
     };
 
+    // If the animation timeline stalls (throttled tab, emulator), onfinish never fires
+    // and the incoming image would stay clipped away. A timer guarantees the swap lands.
+    const safety = window.setTimeout(() => {
+      if (seqRef.current !== currentId) return;
+      activeAnimsRef.current = [];
+      busyRef.current = false;
+      setTransition(null);
+    }, WIPE_DURATION + 400);
+
     return () => {
+      window.clearTimeout(safety);
       anims.forEach((anim) => {
         anim.onfinish = null;
         anim.cancel();
@@ -455,10 +749,6 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    isDefaultLookRef.current = gender === "w" && activeLook === "office";
-  }, [gender, activeLook]);
-
-  useEffect(() => {
     return () => {
       cancelActiveAnims();
     };
@@ -468,7 +758,7 @@ export default function Hero() {
     (nextLook: LookKey) => {
       runWipe(gender, activeLook, gender, nextLook, false);
     },
-    [gender, activeLook, runWipe]
+    [gender, activeLook, runWipe],
   );
 
   const handleGenderClick = useCallback(
@@ -478,9 +768,9 @@ export default function Hero() {
       requestAnimationFrame(() => {
         setToggleAnim(nextGender === "m" ? "toR" : "toL");
       });
-      runWipe(gender, activeLook, nextGender, activeLook, true);
+      runWipe(gender, activeLook, nextGender, DEFAULT_LOOK[nextGender], true);
     },
-    [gender, activeLook, runWipe]
+    [gender, activeLook, runWipe],
   );
 
   const handleCycleLook = useCallback(() => {
@@ -488,6 +778,13 @@ export default function Hero() {
     const next = LOOK_ORDER[(idx + 1) % LOOK_ORDER.length].key;
     runWipe(gender, activeLook, gender, next, false);
   }, [gender, activeLook, runWipe]);
+
+  useStepScroll(pgRef, { stops: STEP_STOPS });
+
+  // The scene loop only runs on scroll; re-run it when the look/gender props the overlays render from change.
+  useEffect(() => {
+    resyncRef.current?.();
+  }, [gender, activeLook]);
 
   // Pinned scene loop + 1440x900 fit scaling + spring navbar CTA docking
   useEffect(() => {
@@ -503,7 +800,7 @@ export default function Hero() {
     let dockAnims: Animation[] = [];
     let rafId = 0;
 
-    const isMobileViewport = () => window.innerWidth <= 900;
+    const isMobileViewport = () => window.innerWidth <= 1100;
 
     const fit = () => {
       if (isMobileViewport()) {
@@ -515,11 +812,14 @@ export default function Hero() {
       const k = Math.min(
         1,
         window.innerHeight / H,
-        window.innerWidth / STAGE_WIDTH
+        window.innerWidth / STAGE_WIDTH,
       );
       scaleRef.current = k;
       frm.style.transform = `translateX(-50%) scale(${k})`;
-      frm.style.top = `${Math.max(0, (window.innerHeight - H * k) / 2)}px`;
+      const offset = Math.max(0, (window.innerHeight - H * k) / 2);
+      frm.style.top = `${offset}px`;
+      // The frame is centred vertically; lift the nav back to the top of the window.
+      pg.style.setProperty("--nav-lift", `${offset / k}px`);
     };
 
     const cleanupGhost = () => {
@@ -577,14 +877,30 @@ export default function Hero() {
 
       const ghost = document.createElement("div");
       ghost.className = "hs-ghost";
-      ghost.textContent = CTA_TEXT;
+      const ghostLabel = document.createElement("span");
+      ghostLabel.textContent = CTA_TEXT;
+      const ghostIcon = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg",
+      );
+      ghostIcon.setAttribute("viewBox", "0 0 24 24");
+      ghostIcon.setAttribute("class", "apl");
+      ghostIcon.setAttribute("aria-hidden", "true");
+      const ghostPath = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path",
+      );
+      ghostPath.setAttribute("d", APPLE_PATH);
+      ghostPath.setAttribute("fill", "currentColor");
+      ghostIcon.appendChild(ghostPath);
+      ghost.append(ghostLabel, ghostIcon);
       Object.assign(ghost.style, {
         left: `${fromRect.left}px`,
         top: `${fromRect.top}px`,
         width: `${fromRect.width}px`,
         height: `${fromRect.height}px`,
-        fontSize: `${14 * k}px`,
-        borderRadius: `${24 * k}px`,
+        fontSize: `${(docking ? HERO_CTA_FONT : NAV_CTA_FONT) * k}px`,
+        borderRadius: `${(docking ? HERO_CTA_RADIUS : NAV_CTA_RADIUS) * k}px`,
       });
       document.body.appendChild(ghost);
 
@@ -601,10 +917,30 @@ export default function Hero() {
           delay: docking ? 90 : 0,
           easing: "linear",
           fill: "forwards",
-        }
+        },
       );
 
-      dockAnims = [ga, wa];
+      // Text size and corner radius morph along with the flight so the swap
+      // between the large hero pill and the compact nav pill has no pop.
+      const ta = ghost.animate(
+        [
+          {
+            fontSize: `${(docking ? HERO_CTA_FONT : NAV_CTA_FONT) * k}px`,
+            borderRadius: `${(docking ? HERO_CTA_RADIUS : NAV_CTA_RADIUS) * k}px`,
+          },
+          {
+            fontSize: `${(docking ? NAV_CTA_FONT : HERO_CTA_FONT) * k}px`,
+            borderRadius: `${(docking ? NAV_CTA_RADIUS : HERO_CTA_RADIUS) * k}px`,
+          },
+        ],
+        {
+          duration: docking ? 700 : 600,
+          easing: "cubic-bezier(0.32, 0.72, 0, 1)",
+          fill: "forwards",
+        },
+      );
+
+      dockAnims = [ga, wa, ta];
 
       wa.onfinish = () => {
         nw.style.width = `${docking ? bw : 0}px`;
@@ -633,9 +969,22 @@ export default function Hero() {
       }
     };
 
-    const tick = () => {
+    // Document-space top of the pinned scene. Cached so a scroll frame never has to
+    // read layout (the old per-frame getBoundingClientRect forced a reflow every frame).
+    let pgDocTop = 0;
+    let lastS = -1;
+    const measure = () => {
+      pgDocTop = pg.getBoundingClientRect().top + window.scrollY;
+      lastS = -1;
+    };
+
+    // Runs only when the page scrolls or resizes (rAF-coalesced), not on every frame.
+    const sync = () => {
+      rafId = 0;
       if (!isMobileViewport()) {
-        const s = Math.max(0, -pg.getBoundingClientRect().top);
+        const s = Math.max(0, window.scrollY - pgDocTop);
+        if (s === lastS) return;
+        lastS = s;
         let st = 0;
         if (s >= SHARE_ENTER) st = 3;
         else if (s >= AIS_ENTER) st = 2;
@@ -652,65 +1001,71 @@ export default function Hero() {
           setScene({ step: st, dir: nextDir });
         }
 
-        const stageEl = stageRef.current;
-        let nextStageOpacity = "";
-
-        // Drive embedded How We Style overlay (step 1) in sync with Hero's centered .stage
+        // Drive embedded How We Style overlay (step 1)
         const hwsApi = hwsOverlayRef.current;
-        if (hwsApi && stageEl) {
-          const needFallback = !isDefaultLookRef.current;
+        if (hwsApi) {
           if (s < HWS_ENTER || s >= HWS_EXIT_END) {
             hwsApi.render(s < HWS_ENTER ? 0 : 1, 0, false, false);
           } else if (s < HWS_PLAY_START) {
             const inT = (s - HWS_ENTER) / (HWS_PLAY_START - HWS_ENTER);
-            hwsApi.render(0, inT, inT > 0.5, needFallback);
-            if (needFallback) nextStageOpacity = String(1 - inT);
+            hwsApi.render(0, inT, inT > 0.5, false);
           } else if (s <= HWS_HOLD_END) {
             const p = Math.min(1, (s - HWS_PLAY_START) / HWS_PLAY_LEN);
-            hwsApi.render(p, 1, true, needFallback);
-            if (needFallback) nextStageOpacity = "0";
+            hwsApi.render(p, 1, true, false);
           } else {
             const exitT = (s - HWS_HOLD_END) / (HWS_EXIT_END - HWS_HOLD_END);
-            hwsApi.render(1, 1 - exitT, false, needFallback);
-            if (needFallback) nextStageOpacity = String(exitT);
+            hwsApi.render(1, 1 - exitT, false, false);
           }
         }
 
-        // Drive embedded AI Stylist overlay (step 2) in sync with Hero's centered .stage
+        // Drive embedded AI Stylist overlay (step 2)
         const aisApi = aisOverlayRef.current;
         if (aisApi) {
+          const beat = (a: number, b: number) =>
+            Math.min(1, Math.max(0, (s - a) / (b - a)));
+          const tagsT = beat(AIS_TAGS_START, AIS_TAGS_END);
+          const promptT = beat(AIS_PROMPT_START, AIS_PROMPT_END);
           if (s < AIS_ENTER || s >= AIS_EXIT_END) {
-            aisApi.render(0, false);
+            aisApi.render(0, false, 0, 0);
           } else if (s < AIS_PLAY_START) {
             const inT = (s - AIS_ENTER) / (AIS_PLAY_START - AIS_ENTER);
-            aisApi.render(inT, inT > 0.5);
+            aisApi.render(inT, inT > 0.5, 0, 0);
           } else if (s <= AIS_HOLD_END) {
-            aisApi.render(1, true);
+            aisApi.render(1, true, tagsT, promptT);
           } else {
             const exitT = (s - AIS_HOLD_END) / (AIS_EXIT_END - AIS_HOLD_END);
-            aisApi.render(1 - exitT, false);
+            aisApi.render(1 - exitT, false, 1, 1);
           }
         }
 
         // Drive embedded Share Inspiration overlay (step 3 — holds cleanly into FAQ unpin)
         const shareApi = shareOverlayRef.current;
-        if (shareApi && stageEl) {
-          const needFallback = !isDefaultLookRef.current;
+        if (shareApi) {
           if (s < SHARE_ENTER) {
             shareApi.render(0, 0, false, false);
           } else if (s < SHARE_PLAY_START) {
             const inT = (s - SHARE_ENTER) / (SHARE_PLAY_START - SHARE_ENTER);
-            shareApi.render(0, inT, inT > 0.5, needFallback);
-            if (needFallback) nextStageOpacity = String(1 - inT);
+            shareApi.render(0, inT, inT > 0.5, false);
           } else {
             const p = Math.min(1, (s - SHARE_PLAY_START) / SHARE_PLAY_LEN);
-            shareApi.render(p, 1, true, needFallback);
-            if (needFallback) nextStageOpacity = "0";
+            shareApi.render(p, 1, true, false);
           }
         }
 
+        // One character through every feature: whichever look is active in the
+        // hero stage stays in place, with no fade or swap between How We Style,
+        // AI Stylist and Share — the active model fades in over the stage as
+        // How We Style enters, then holds for the rest of the scroll.
+        const featT = Math.min(
+          1,
+          Math.max(0, (s - HWS_ENTER) / (HWS_PLAY_START - HWS_ENTER)),
+        );
+        const stageEl = stageRef.current;
         if (stageEl) {
-          stageEl.style.opacity = nextStageOpacity;
+          stageEl.style.opacity = featT > 0 ? String(1 - featT) : "";
+        }
+        if (featModelRef.current) {
+          featModelRef.current.style.opacity = String(featT);
         }
 
         if (!dockedRef.current && s > H * 0.5) {
@@ -719,18 +1074,37 @@ export default function Hero() {
           setDock(false);
         }
       }
+    };
 
-      rafId = requestAnimationFrame(tick);
+    const ask = () => {
+      if (!rafId) rafId = requestAnimationFrame(sync);
+    };
+    // Overlays re-render with a new look/gender: repaint them at the current scroll.
+    resyncRef.current = () => {
+      lastS = -1;
+      ask();
+    };
+    const onResize = () => {
+      fit();
+      measure();
+      ask();
     };
 
     fit();
+    measure();
     initDock();
-    window.addEventListener("resize", fit);
-    rafId = requestAnimationFrame(tick);
+    sync();
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", onResize);
+    // Fonts/images above the scene can shift it once they land.
+    window.addEventListener("load", onResize);
 
     return () => {
-      window.removeEventListener("resize", fit);
-      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", ask);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("load", onResize);
+      resyncRef.current = null;
+      if (rafId) cancelAnimationFrame(rafId);
       cleanupGhost();
     };
   }, []);
@@ -742,9 +1116,16 @@ export default function Hero() {
     if (!sec || !cur) return;
 
     const finePointer = window.matchMedia(
-      "(hover: hover) and (pointer: fine)"
+      "(hover: hover) and (pointer: fine)",
     ).matches;
-    if (!finePointer || prefersReducedMotion()) return;
+    // The custom cursor is a high-end-device extra (see the device tier script in app/layout.tsx);
+    // the CSS only hides the native cursor on that tier, so skip the listeners elsewhere.
+    if (
+      !finePointer ||
+      prefersReducedMotion() ||
+      document.documentElement.dataset.perf !== "high"
+    )
+      return;
 
     const onPointerMove = (e: PointerEvent) => {
       if (sec.classList.contains("away")) {
@@ -785,70 +1166,229 @@ export default function Hero() {
     };
   }, []);
 
+  // Narrow widths: the sections are stacked, so find the one just under the sticky nav.
+  useEffect(() => {
+    const pg = pgRef.current;
+    if (!pg) return;
+    let raf = 0;
+    const compute = () => {
+      raf = 0;
+      const narrow = window.innerWidth <= 1100;
+      setNarrowNav(narrow);
+      if (!narrow) return;
+
+      const navH = navRef.current?.offsetHeight ?? 64;
+      const pgTop = pg.getBoundingClientRect().top;
+
+      // Pinned phone story: the whole .pg is the scroll track. Anchors land where each act begins.
+      const story = pg.querySelector<HTMLElement>(".pg-mobile-story");
+      const pin = pg.querySelector<HTMLElement>(".pin");
+      if (story && pin && getComputedStyle(story).display !== "none") {
+        const span = Math.max(1, pg.offsetHeight - pin.offsetHeight);
+        for (const [id, b] of [
+          ["how-it-works", STORY_ACT_B.how],
+          ["ai-stylist", STORY_ACT_B.ai],
+          ["share-inspiration", STORY_ACT_B.share],
+        ] as const) {
+          const anchor = document.getElementById(id);
+          if (!anchor) continue;
+          const top = Math.round(((HERO_BEATS + b) / STORY_TOTAL_BEATS) * span);
+          anchor.style.setProperty("--anchor-mobile", `${top}px`);
+        }
+        const pgRect = pg.getBoundingClientRect();
+        const nowB = (-pgRect.top / span) * STORY_TOTAL_BEATS - HERO_BEATS;
+        const pinned = pgRect.top <= 0 && pgRect.bottom > window.innerHeight * 0.5;
+        setNarrowActive(pinned ? (nowB < 3 ? (nowB > -0.5 ? "how" : null) : nowB < 6 ? "ai" : null) : null);
+        return;
+      }
+
+      // Stacked layout: point each anchor at its real section, just under the sticky nav.
+      for (const [id, sel] of [
+        ["how-it-works", ".pg-mobile-hws"],
+        ["ai-stylist", ".pg-mobile-ais"],
+        ["share-inspiration", ".pg-mobile-share"],
+      ] as const) {
+        const anchor = document.getElementById(id);
+        const sec = pg.querySelector(sel);
+        if (!anchor || !sec) continue;
+        const top = Math.max(0, Math.round(sec.getBoundingClientRect().top - pgTop - navH));
+        anchor.style.setProperty("--anchor-mobile", `${top}px`);
+      }
+      const probe = 140;
+      const inView = (sel: string) => {
+        const el = pg.querySelector(sel);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.top <= probe && r.bottom > probe;
+      };
+      setNarrowActive(
+        inView(".pg-mobile-hws") ? "how" : inView(".pg-mobile-ais") ? "ai" : null,
+      );
+    };
+    const onChange = () => {
+      if (!raf) raf = requestAnimationFrame(compute);
+    };
+    compute();
+    // Arrived with #how-it-works (e.g. from another page): the anchor has only just moved, so go again.
+    const hash = window.location.hash.slice(1);
+    if (window.innerWidth <= 1100 && hash) {
+      requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
+    }
+    // Hide on scroll down / show on scroll up. Jumps from a nav link or a #hash arrival are held.
+    let lastY = window.scrollY;
+    navHoldUntilRef.current = performance.now() + 1200;
+    const onNavScroll = () => {
+      const y = window.scrollY;
+      // Desktop keeps it for the whole first step, while the download button docks into it.
+      const keepUntil = window.innerWidth > 1100 ? 1100 : 80;
+      if (y <= keepUntil || performance.now() < navHoldUntilRef.current) {
+        setNavHidden(false);
+        lastY = y;
+      } else if (Math.abs(y - lastY) > 6) {
+        setNavHidden(y > lastY);
+        lastY = y;
+      }
+    };
+    window.addEventListener("scroll", onChange, { passive: true });
+    window.addEventListener("scroll", onNavScroll, { passive: true });
+    window.addEventListener("resize", onChange);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onChange);
+      window.removeEventListener("scroll", onNavScroll);
+      window.removeEventListener("resize", onChange);
+    };
+  }, []);
+
+  // Phone menu: closes on scroll, resize, Escape or a tap outside the nav.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = () => setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) close();
+    };
+    window.addEventListener("scroll", close, { passive: true });
+    window.addEventListener("resize", close);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("scroll", close);
+      window.removeEventListener("resize", close);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
+
   const isSignedIn = !authLoading && !!user && !user.isAnonymous;
-  const accountLabel =
-    user?.displayName?.trim().split(" ")[0] ||
-    user?.email?.split("@")[0] ||
-    "Account";
 
   const currentGenderLooks = LOOKS[gender];
+  // The feature sections mirror whichever look is active in the hero stage.
+  const heroLook =
+    currentGenderLooks.find((look) => look.key === activeLook) ??
+    FEATURE_LOOK;
   const isHeroAway = scene.step > 0;
+  // Which nav link matches the section on screen: desktop reads the pinned scene,
+  // narrow widths read the stacked sections.
+  const activeLink: "ai" | "how" | null = narrowNav
+    ? narrowActive
+    : scene.step === 1
+      ? "how"
+      : scene.step === 2
+        ? "ai"
+        : null;
 
   return (
-    <div ref={pgRef} className="pg" data-dir={scene.dir}>
-      {/* Scroll anchor targets for nav & deep links */}
+    <div
+      ref={pgRef}
+      className="pg"
+      data-dir={scene.dir}
+      style={{ ["--ms-beats" as string]: STORY_TOTAL_BEATS }}
+    >
+      {/* Scroll anchor targets for nav & deep links. Desktop: the step-scroll
+          stop where each feature starts. Mobile: unchanged positions. */}
       <div
         id="how-it-works"
+        className="scroll-anchor"
         aria-hidden="true"
         style={{
-          position: "absolute",
-          top: HWS_PLAY_START,
-          left: 0,
-          height: 1,
-          width: 1,
+          ["--anchor-desktop" as string]: `${1050}px`,
+          ["--anchor-mobile" as string]: `${HWS_PLAY_START}px`,
         }}
       />
       <div
         id="ai-stylist"
+        className="scroll-anchor"
         aria-hidden="true"
         style={{
-          position: "absolute",
-          top: AIS_PLAY_START,
-          left: 0,
-          height: 1,
-          width: 1,
+          ["--anchor-desktop" as string]: `${AIS_PLAY_START}px`,
+          ["--anchor-mobile" as string]: `${AIS_PLAY_START}px`,
         }}
       />
       <div
         id="share-inspiration"
+        className="scroll-anchor"
         aria-hidden="true"
         style={{
-          position: "absolute",
-          top: SHARE_PLAY_START,
-          left: 0,
-          height: 1,
-          width: 1,
+          ["--anchor-desktop" as string]: `${5080}px`,
+          ["--anchor-mobile" as string]: `${SHARE_PLAY_START}px`,
         }}
       />
 
       <div className="pin">
         <div ref={frameRef} className="frame">
           {/* Morphing Top Navigation (Nav B -> Scrolled Floating Pill) */}
-          <nav ref={navRef} className="nav" aria-label="Main navigation">
+          <nav
+            ref={navRef}
+            className={`nav${navHidden ? " nav-hidden" : ""}${menuOpen ? " menu-open" : ""}`}
+            aria-label="Main navigation"
+          >
             <Link className="wm" href="/">
               Slidez
             </Link>
 
-            <div className="links">
-              <a href="#how-it-works">How it works</a>
+            <div
+              id="hero-menu"
+              className="links"
+              onClick={() => {
+                setMenuOpen(false);
+                // a link jump scrolls a long way: keep the nav (and its underline) on screen
+                navHoldUntilRef.current = performance.now() + 1500;
+                setNavHidden(false);
+              }}
+            >
+              <Link href="/explore">Explore</Link>
+              <Link
+                href="/ai-stylist"
+                aria-current={activeLink === "ai" ? "location" : undefined}
+              >
+                AI Stylist
+              </Link>
+              <a
+                href="#how-it-works"
+                aria-current={activeLink === "how" ? "location" : undefined}
+              >
+                How it works
+              </a>
               <Link href="/blog">Blogs</Link>
-              <a href="#faq">FAQs</a>
+              {!authLoading && (
+                <button
+                  type="button"
+                  className="menu-account"
+                  onClick={() => {
+                    if (isSignedIn) void signOutUser();
+                    else void startGoogleSignIn();
+                  }}
+                >
+                  {isSignedIn ? "Sign out" : "Sign in with Google"}
+                </button>
+              )}
             </div>
 
             <div ref={rgRef} className="r rg glass">
-              <Link className="signin" href="/login">
-                {isSignedIn ? accountLabel : "Sign in"}
-              </Link>
+              <NavAccount buttonClassName="signin" />
               <div ref={ndlRef} className="ndl">
                 <a
                   ref={nbRef}
@@ -858,9 +1398,21 @@ export default function Hero() {
                   data-track="nav_download_app_clicked"
                 >
                   {CTA_TEXT}
+                  <AppleIcon />
                 </a>
               </div>
             </div>
+
+            <button
+              type="button"
+              className="burger glass"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="hero-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </nav>
 
           {/* Hero Section */}
@@ -933,7 +1485,7 @@ export default function Hero() {
                     transition !== null &&
                     transition.toGender === g &&
                     transition.toLook === look.key;
-                  const isInitialLcp = g === "w" && look.key === "office";
+                  const isInitialLcp = g === "w" && look.key === DEFAULT_LOOK.w;
                   const isOn = isCurrent || isLeaving;
 
                   return (
@@ -954,7 +1506,7 @@ export default function Hero() {
                       }}
                     />
                   );
-                })
+                }),
               )}
 
               <div ref={scanRef} className="scan" aria-hidden="true" />
@@ -1033,7 +1585,7 @@ export default function Hero() {
                       })}
                     </div>
                   );
-                })
+                }),
               )}
             </div>
 
@@ -1042,7 +1594,7 @@ export default function Hero() {
               {LOOK_ORDER.map(({ key, label }) => {
                 const isOn = activeLook === key;
                 const peekAsset = currentGenderLooks.find(
-                  (item) => item.key === key
+                  (item) => item.key === key,
                 );
                 return (
                   <button
@@ -1071,14 +1623,14 @@ export default function Hero() {
             {/* Bottom-left Editorial Copy */}
             <div className="copy">
               <h1>
-                Your AI stylist,
+                Your AI
                 <br />
-                any look on you
+                Fashion Stylist
               </h1>
-              <p>
-                Pick the day ahead and see the outfit on you before you get
-                dressed.
-              </p>
+              <h2>
+                Tell us what you&rsquo;re dressing for. Get a complete outfit
+                with pieces you can shop.
+              </h2>
             </div>
 
             {/* Bottom-right Staggered-Roll Download CTA */}
@@ -1100,6 +1652,7 @@ export default function Hero() {
                     </span>
                   ))}
                 </span>
+                <AppleIcon />
               </a>
             </div>
 
@@ -1109,27 +1662,53 @@ export default function Hero() {
             </div>
           </section>
 
+          {/* The one character shown through all features: whichever look is
+              active in the hero stage (see `tick`). Same slot as the stage. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            ref={featModelRef}
+            className="feat-model"
+            src={heroLook.src}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+          />
+
           {/* Immersive Feature 01: How we style scrollytelling overlay */}
-          <HowWeStyleOverlay ref={hwsOverlayRef} />
+          <HowWeStyleOverlay
+            ref={hwsOverlayRef}
+            lookId={`${gender}-${activeLook}`}
+          />
 
           {/* Immersive Feature 02: AI Stylist occasion prompt overlay */}
-          <AiStylistOverlay ref={aisOverlayRef} />
+          <AiStylistOverlay
+            ref={aisOverlayRef}
+            gender={gender}
+            fixedTags={heroLook.tags}
+          />
 
           {/* Immersive Feature 03: Share Inspiration scrollytelling overlay */}
-          <ShareInspirationOverlay ref={shareOverlayRef} />
+          <ShareInspirationOverlay ref={shareOverlayRef} gender={gender} />
+
+          {/* Phones and tablets: the hero's own character stays pinned; features animate around it on scroll */}
+          <HeroMobileStory
+            gender={gender}
+            lookId={`${gender}-${activeLook}`}
+            look={heroLook}
+          />
         </div>
       </div>
 
-      {/* Mobile Stacked Feature Sections (<= 900px) */}
+      {/* Stacked feature sections: the reduced-motion fallback on phones and tablets */}
       <div className="pg-mobile-features">
         <div className="pg-mobile-hws">
-          <HowWeStyle />
+          <HowWeStyle figure={heroLook} />
         </div>
         <div className="pg-mobile-ais">
-          <AiStylist />
+          <AiStylist gender={gender} figure={heroLook} />
         </div>
         <div className="pg-mobile-share">
-          <ShareInspiration />
+          <ShareInspiration gender={gender} figure={heroLook} />
         </div>
       </div>
     </div>

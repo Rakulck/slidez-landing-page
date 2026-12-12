@@ -350,3 +350,35 @@
 .animate-wtw-dot-bounce {
   animation: wtw-dot-bounce 1.8s ease-in-out infinite;
 }
+
+/* ---- Device tier: glass blur only on "high" devices ----------------------------------
+   backdrop-filter re-blurs everything behind it every frame the page scrolls or animates,
+   which is what stutters low-end phones and laptops. Elsewhere the glass keeps its look
+   with a more opaque fill instead of a blur. Tier is set in app/layout.tsx. */
+html:not([data-perf="high"]) .pg .glass,
+html:not([data-perf="high"]) .pg .wm,
+html:not([data-perf="high"]) .pg .burger,
+html:not([data-perf="high"]) .pg .nav,
+html:not([data-perf="high"]) .pg .links,
+html:not([data-perf="high"]) .na-menu {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html:not([data-perf="high"]) .pg .glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.88));
+}
+html:not([data-perf="high"]) .pg.scrolled .nav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+}
+html:not([data-perf="high"]) .pg .wm,
+html:not([data-perf="high"]) .pg .burger {
+  background: rgba(255, 255, 255, 0.95);
+}
+html:not([data-perf="high"]) .na-menu {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.93));
+}
+@media (max-width: 520px) {
+  html:not([data-perf="high"]) .pg .nav.menu-open .links {
+    background: rgba(255, 255, 255, 0.97);
+  }
+}

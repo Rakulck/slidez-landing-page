@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect, type ReactNode, type RefObject } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import StylistTool from "@/components/features/ai-stylist/StylistTool";
 import type { WtwFlowScreen } from "@/components/features/ai-stylist/wtw";
+import "./hero-stage.css";
 
 export type StylistToolHeroSectionProps = {
   ariaLabel: string;
-  eyebrow: string;
   title: ReactNode;
   subtitle: ReactNode;
   submitLabel?: string;
@@ -15,15 +14,27 @@ export type StylistToolHeroSectionProps = {
   prompts?: string[];
   externalPrompt?: string;
   externalPromptKey?: number;
+  externalGender?: "Women" | "Men";
+  externalPhoto?: string;
   titleRef?: RefObject<HTMLHeadingElement | null>;
   sectionRef?: RefObject<HTMLElement | null>;
+  /** Width of the tool while it is loading / showing a result. */
   maxWidthClassName?: string;
+  /** Wider subtitle (two lines) and slightly larger models. */
+  large?: boolean;
 };
 
-/** Primary hero: light UI, model picker, cinematic loading + result flow. */
+/** The hero is laid out on a 1440px frame, like the home page hero, and zoomed to fit the window. */
+const FRAME_WIDTH = 1440;
+const PHONE_MAX = 700;
+const MIN_ZOOM = 0.6;
+
+/**
+ * Primary hero shared by every stylist / landing page: header, V-shape model stage,
+ * prompt pill and occasions, then the cinematic loading + result flow.
+ */
 export default function StylistToolHeroSection({
   ariaLabel,
-  eyebrow,
   title,
   subtitle,
   submitLabel = "Style me",
@@ -31,11 +42,16 @@ export default function StylistToolHeroSection({
   prompts,
   externalPrompt,
   externalPromptKey,
+  externalGender,
+  externalPhoto,
   titleRef,
   sectionRef,
   maxWidthClassName = "max-w-[720px]",
+  large = false,
 }: StylistToolHeroSectionProps) {
   const [flowScreen, setFlowScreen] = useState<WtwFlowScreen>("input");
+  const frameRef = useRef<HTMLDivElement>(null);
+  const isInput = flowScreen === "input";
 
   // If a try-on result was active before reload, immediately stay on the result screen
   useEffect(() => {
@@ -56,70 +72,72 @@ export default function StylistToolHeroSection({
     } catch {}
   }, []);
 
+  // Fit the whole input screen (header, models, prompt, occasions) in the window's width and height.
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || !isInput) return;
+
+    const fit = () => {
+      const w = document.documentElement.clientWidth;
+      if (w <= PHONE_MAX) {
+        frame.style.removeProperty("--sx-k");
+        return;
+      }
+      const sectionPadTop = frame.parentElement
+        ? parseFloat(getComputedStyle(frame.parentElement).paddingTop) || 0
+        : 0;
+      frame.style.setProperty("--sx-k", "1");
+      const h = frame.getBoundingClientRect().height;
+      const availH = Math.max(320, window.innerHeight - sectionPadTop);
+      const k = Math.max(MIN_ZOOM, Math.min(1, w / FRAME_WIDTH, availH / h));
+      frame.style.setProperty("--sx-k", String(k));
+    };
+
+    fit();
+    window.addEventListener("resize", fit);
+    void document.fonts?.ready.then(fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [isInput]);
+
   return (
     <section
       ref={sectionRef}
       data-nav-theme="light-bg"
       aria-label={ariaLabel}
-      className={`relative flex flex-col items-center text-center px-4 sm:px-6 bg-[#ffffff] ${
-        flowScreen === "loading"
-          ? "min-h-[calc(100vh-72px)] justify-center py-20 pb-16"
-          : flowScreen === "input"
-            ? "pt-24 sm:pt-28 md:pt-32 pb-4 sm:pb-6 min-h-0"
-            : "pt-28 pb-16 min-h-[920px]"
+      className={`sx relative ${large ? "sx-lg" : ""} ${
+        isInput
+          ? "sx-input"
+          : `flex flex-col items-center text-center px-4 sm:px-6 ${
+              flowScreen === "loading"
+                ? "min-h-[calc(100vh-72px)] justify-center py-20 pb-16"
+                : "pt-28 pb-16 min-h-[920px]"
+            }`
       }`}
     >
       <div
-        className={
-          flowScreen === "loading"
-            ? "h-0 overflow-hidden"
-            : flowScreen === "input"
-              ? "w-full mb-4 sm:mb-5"
-              : "h-0 overflow-hidden"
-        }
+        ref={frameRef}
+        className={isInput ? "sx-fr" : `w-full ${maxWidthClassName} mx-auto`}
       >
-        <AnimatePresence mode="wait">
-          {flowScreen === "input" && (
-            <motion.div
-              key="hero-copy"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-2 sm:mb-2.5">
-                {eyebrow}
-              </p>
+        {isInput && (
+          <header>
+            <h1 ref={titleRef} className="sx-h1">
+              {title}
+            </h1>
+            <div className="sx-lead">{subtitle}</div>
+          </header>
+        )}
 
-              <h1
-                ref={titleRef}
-                style={{
-                  fontSize: "clamp(2.25rem, 5.2vw, 3.75rem)",
-                  lineHeight: "1.06",
-                  letterSpacing: "-0.03em",
-                }}
-                className="font-bold text-[#0d0d0d] mb-2.5 sm:mb-3 max-w-2xl mx-auto"
-              >
-                {title}
-              </h1>
-
-              <div className="text-base sm:text-lg text-neutral-500 max-w-lg mx-auto leading-relaxed font-normal">
-                {subtitle}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      <div className={`w-full ${maxWidthClassName} mx-auto`}>
         <StylistTool
           externalPrompt={externalPrompt}
           externalPromptKey={externalPromptKey}
+          externalGender={externalGender}
+          externalPhoto={externalPhoto}
           submitLabel={submitLabel}
           chips={chips}
           prompts={prompts}
           lightTheme
           alwaysShowPicker
+          heroStage
           onFlowScreenChange={setFlowScreen}
         />
       </div>

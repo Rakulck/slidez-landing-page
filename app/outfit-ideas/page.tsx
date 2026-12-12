@@ -33,7 +33,6 @@ const config: OutfitPageConfig = {
   ogDescription:
     "Describe your style or occasion and generate complete outfit ideas instantly with Slidez AI Stylist.",
 
-  heroEyebrow: "AI Outfit Generator",
   heroH1: "Outfit Ideas for Any Occasion",
   heroSubtext:
     "Describe your occasion or style. Slidez AI Stylist creates complete outfit ideas instantly — from casual days to date nights and work looks.",
@@ -88,7 +87,6 @@ export default function OutfitIdeasPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
       <OutfitIdeasHubTemplate
-        heroEyebrow={config.heroEyebrow}
         heroH1={config.heroH1}
         heroSubtext={config.heroSubtext}
       />

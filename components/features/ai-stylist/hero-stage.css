@@ -1,0 +1,451 @@
+/* AI stylist hero stage — same tokens as the home page hero (Geist, #0a0a0a, #6b6b6b, #9a9892, 1440px frame).
+   The section is laid out at 1440px and zoomed to fit the window; phones get their own real sizes. */
+
+.sx {
+  font-family: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  color: #0a0a0a;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+.sx button,
+.sx input {
+  font: inherit;
+  color: inherit;
+}
+.sx :focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 3px;
+}
+.sx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sx-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.28));
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+    0 2px 2px rgba(0, 0, 0, 0.03), 0 8px 8px rgba(0, 0, 0, 0.03), 0 16px 16px rgba(0, 0, 0, 0.03);
+}
+
+/* ── section + frame ───────────────────────────────────────── */
+.sx.sx-input {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  /* unzoomed clearance for the fixed 72px top nav; override .sx padding from stylist-sections.css */
+  max-width: none;
+  padding: 72px 0 0;
+}
+.sx-input .sx-fr {
+  flex: none;
+  width: 1440px;
+  /* breathing room below the fixed nav; bottom clears the 40px the next section overlaps */
+  padding: 56px 0 84px;
+  text-align: center;
+  zoom: var(--sx-k, 1);
+}
+
+/* ── header ────────────────────────────────────────────────── */
+.sx-h1 {
+  margin: 0 auto;
+  max-width: 1120px;
+  font-weight: 600;
+  font-size: 4rem;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #0a0a0a;
+  text-wrap: balance;
+}
+.sx-lead {
+  margin: 18px auto 0;
+  max-width: 660px;
+  font-size: 1.375rem;
+  line-height: 1.45;
+  color: #6b6b6b;
+  text-wrap: pretty;
+}
+
+/* ── Woman / Man (the hero's glass toggle) ─────────────────── */
+.sx-tg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 9999px;
+}
+.sx-tg .sx-knob {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: 80px;
+  border-radius: 9999px;
+  background: rgba(10, 10, 10, 0.06);
+}
+.sx-tg[data-g="Men"] .sx-knob {
+  transform: translateX(80px);
+}
+.sx-tg button {
+  position: relative;
+  z-index: 1;
+  width: 80px;
+  min-height: 34px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #6b6b6b;
+  transition: color 0.15s ease;
+}
+.sx-tg button:hover,
+.sx-tg button[aria-pressed="true"] {
+  color: #0a0a0a;
+}
+@keyframes sx-knobR {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(28px) scaleX(1.45); }
+  100% { transform: translateX(80px); }
+}
+@keyframes sx-knobL {
+  0% { transform: translateX(80px); }
+  45% { transform: translateX(52px) scaleX(1.45); }
+  100% { transform: translateX(0); }
+}
+.sx-tg.toR .sx-knob { animation: sx-knobR 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+.sx-tg.toL .sx-knob { animation: sx-knobL 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* ── the V ─────────────────────────────────────────────────── */
+.sx-v {
+  position: relative;
+  height: 610px;
+  margin-top: 12px;
+  touch-action: pan-y;
+}
+.sx-m {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: 370px;
+  height: 572px;
+  margin-left: -185px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1));
+  transform-origin: 50% 100%;
+  opacity: var(--o, 1);
+  z-index: var(--z, 1);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+.sx-m img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  /* the model photos have a near-white backdrop: blend it into the page */
+  mix-blend-mode: multiply;
+  /* feather the photo's edges so no box shows */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+.sx-m::before {
+  content: "";
+  position: absolute;
+  left: 53px;
+  right: 53px;
+  bottom: -12px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0));
+}
+/* ── uploaded photo: a real portrait, shown as a card (no cutout treatment) ── */
+.sx-m--photo {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.08), 0 24px 48px rgba(0, 0, 0, 0.1);
+}
+.sx-m--photo::before { content: none; }
+.sx-m--photo img {
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* ── empty upload card: in the V, before a photo is picked ─── */
+.sx-m--empty {
+  background: rgba(10, 10, 10, 0.025);
+  border: 1.5px dashed rgba(10, 10, 10, 0.16);
+  box-shadow: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+.sx-m--empty:hover,
+.sx-m--empty.d0:hover {
+  background: rgba(10, 10, 10, 0.045);
+  border-color: rgba(10, 10, 10, 0.28);
+}
+.sx-m-upload {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  color: #6b6b6b;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-align: center;
+}
+.sx-m-upload svg { width: 28px; height: 28px; }
+.sx-m--empty:hover .sx-m-upload,
+.sx-m--empty.d0 .sx-m-upload { color: #0a0a0a; }
+
+/* ── remove (×) on the uploaded photo card ────────────────── */
+.sx-m-clear {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.55);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.sx-m-clear:hover { background: rgba(10, 10, 10, 0.75); }
+.sx-m-clear svg { width: 14px; height: 14px; }
+
+.sx-m.d0 { --z: 5; cursor: default; }
+.sx-m.dp1 { --x: 222px; --y: -60px; --s: 0.76; --z: 4; }
+.sx-m.dm1 { --x: -222px; --y: -60px; --s: 0.76; --z: 4; }
+.sx-m.dp2 { --x: 408px; --y: -122px; --s: 0.58; --o: 0.9; --z: 3; }
+.sx-m.dm2 { --x: -408px; --y: -122px; --s: 0.58; --o: 0.9; --z: 3; }
+.sx-m.far { --s: 0.44; --y: -170px; --o: 0; pointer-events: none; }
+
+.sx-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.sx-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.14);
+  transition: background 0.3s ease;
+}
+.sx-dots i.on { background: #0a0a0a; }
+
+/* ── gender toggle: centered glass pill between the models and the prompt ── */
+.sx-upw {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 18px;
+}
+
+/* ── the prompt: a black arc travels round the border ──────── */
+@property --sx-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.sx-pr {
+  position: relative;
+  width: 900px;
+  height: 80px;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 10px 0 32px;
+  border-radius: 40px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 8px rgba(0, 0, 0, 0.05), 0 12px 24px rgba(0, 0, 0, 0.07),
+    0 28px 56px rgba(0, 0, 0, 0.1), 0 48px 96px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s ease;
+}
+.sx-pr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  pointer-events: none;
+  background: conic-gradient(from var(--sx-a), #0a0a0a 0deg 30deg, rgba(10, 10, 10, 0.14) 50deg 330deg, #0a0a0a 350deg 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: sx-spin 4.2s linear infinite;
+}
+.sx-pr:focus-within {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.07), 0 20px 40px rgba(0, 0, 0, 0.1),
+    0 40px 80px rgba(0, 0, 0, 0.12);
+}
+/* active: a solid, thicker black border */
+.sx-pr:focus-within::before { background: #0a0a0a; animation: none; padding: 3.5px; }
+@keyframes sx-spin { to { --sx-a: 360deg; } }
+.sx-pr .sx-spark { flex: none; width: 22px; height: 22px; }
+.sx-pr input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+/* the pill itself shows focus (black border); no square outline on the input */
+.sx .sx-pr input:focus-visible { outline: 0; }
+.sx-pr input::placeholder { color: #9a9892; }
+.sx-pr .sx-go {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 30px;
+  border: 0;
+  background: #0a0a0a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.sx-pr .sx-go:hover { opacity: 0.85; }
+.sx-pr .sx-go:active { transform: scale(0.97); }
+.sx-pr .sx-go:disabled { opacity: 0.5; cursor: progress; }
+.sx-pr .sx-go svg { width: 22px; height: 22px; }
+.sx-pr .sx-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  animation: sx-rot 0.8s linear infinite;
+}
+@keyframes sx-rot { to { transform: rotate(360deg); } }
+
+/* ── occasions: the hero's look buttons, in a row ──────────── */
+.sx-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 18px;
+}
+.sx-occ {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+}
+.sx-lk {
+  position: relative;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 15px;
+  color: #6b6b6b;
+  padding: 4px 0;
+  transition: color 0.15s ease;
+}
+.sx-lk:hover,
+.sx-lk[aria-pressed="true"] { color: #0a0a0a; }
+.sx-lk::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #0a0a0a;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sx-lk[aria-pressed="true"]::after { transform: scaleX(1); transform-origin: left; }
+
+.sx-err {
+  margin: 14px auto 0;
+  max-width: 560px;
+  font-size: 14px;
+  color: #b42318;
+}
+
+/* ── large variant: two-line subtitle, models ~8% bigger (desktop only) ── */
+@media (min-width: 701px) {
+  .sx-lg .sx-lead { max-width: 900px; text-wrap: balance; }
+  .sx-lg .sx-v { height: 660px; }
+  .sx-lg .sx-m { width: 400px; height: 618px; margin-left: -200px; }
+  .sx-lg .sx-m::before { left: 57px; right: 57px; }
+}
+
+/* ── phones: real sizes, no zoom ───────────────────────────── */
+@media (max-width: 700px) {
+  .sx.sx-input {
+    padding: 0;
+  }
+  .sx-input .sx-fr {
+    width: 100%;
+    zoom: 1 !important;
+    padding: 132px 20px 64px;
+  }
+  .sx-h1 { font-size: 2.5rem; }
+  .sx-lead { margin-top: 12px; font-size: 1.125rem; line-height: 1.45; }
+  .sx-v {
+    height: min(400px, 100vw, calc(100svh - 470px));
+    min-height: 240px;
+  }
+  .sx-m {
+    --h: min(360px, 90vw, calc(100svh - 510px));
+    height: max(210px, var(--h));
+    width: calc(max(210px, var(--h)) * 0.646);
+    margin-left: calc(max(210px, var(--h)) * -0.323);
+    bottom: 24px;
+  }
+  .sx-m::before { left: 20%; right: 20%; }
+  .sx-m.dp1 { --x: min(122px, 31vw); --y: -36px; --s: 0.72; }
+  .sx-m.dm1 { --x: max(-122px, -31vw); --y: -36px; --s: 0.72; }
+  .sx-m.dp2, .sx-m.dm2 { --o: 0; pointer-events: none; }
+  .sx-pr { width: 100%; height: 64px; padding: 0 8px 0 20px; margin-top: 16px; border-radius: 32px; gap: 12px; }
+  .sx-pr .sx-spark { width: 20px; height: 20px; }
+  .sx-pr input { font-size: 16px; }
+  .sx-pr .sx-go { width: 48px; height: 48px; border-radius: 24px; }
+  .sx-row { margin-top: 12px; }
+  .sx-occ { gap: 6px 22px; }
+  .sx-upw { margin-top: 14px; }
+  .sx-m-upload { gap: 6px; font-size: 0.75rem; padding: 0 12px; }
+  .sx-m-upload svg { width: 22px; height: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-pr::before { background: #0a0a0a; animation: none; }
+  .sx-m, .sx-tg .sx-knob { transition: none; animation: none !important; }
+  .sx-pr .sx-spin { animation-duration: 2s; }
+}

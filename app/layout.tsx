@@ -34,14 +34,12 @@ const CHROME_EXTENSION_URL = "https://chromewebstore.google.com/detail/kdcmgmfnn
 // TODO: replace with the live App Store URL once the iOS app is published, then add it to sameAs/appStore fields below.
 const APP_STORE_URL = "";
 
-const TITLE = "Slidez – AI Stylist & Virtual Try-On App";
+const TITLE = "Slidez: AI Fashion Stylist & Clothing Discovery";
 const DESCRIPTION =
-  "Meet your AI Stylist. Slidez generates outfit ideas, visualizes looks on you, and helps you shop smarter. Free on iOS & Android.";
-const OG_TITLE = "Slidez: AI Stylist & Try-On";
-const OG_DESCRIPTION =
-  "Generate outfits & try clothes virtually with Slidez AI.";
-const TWITTER_TITLE =
-  "Slidez: AI Outfit Stylist & Virtual Fitting Room App";
+  "Find outfit inspiration, create looks with an AI stylist, or share an outfit photo from Instagram, Pinterest, or TikTok. Shop the pieces from real brands.";
+const OG_TITLE = TITLE;
+const OG_DESCRIPTION = DESCRIPTION;
+const TWITTER_TITLE = TITLE;
 const OG_IMAGE = `${BASE_URL}/opengraph-image`;
 
 export const metadata: Metadata = {
@@ -159,8 +157,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        {/* Device tier, set before first paint (override with ?perf=high, ?perf=low or ?perf=auto): "high" keeps the glass blur and custom cursor, everything else gets the cheap path. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var n=navigator,c=n.connection||{},m=n.deviceMemory,k=n.hardwareConcurrency||4,q=(location.search.match(/[?&]perf=(high|low|auto)/)||[])[1],L=localStorage;if(q==='auto')L.removeItem('perf');else if(q)L.setItem('perf',q);var o=L.getItem('perf'),f=matchMedia('(pointer:fine)').matches,h=f?k>=6&&(m===undefined||m>=4):k>=8&&(m===undefined||m>=8);document.documentElement.dataset.perf=o||(h&&!c.saveData?'high':'low')}catch(e){try{document.documentElement.dataset.perf='low'}catch(_){}}",
+          }}
+        />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
         <script

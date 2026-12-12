@@ -62,7 +62,6 @@ export default function OutfitIdeasTemplate({ config }: { config: OutfitPageConf
 
         <StylistToolHeroSection
           ariaLabel={`${config.heroH1} generator`}
-          eyebrow={config.heroEyebrow ?? "AI Stylist · Virtual Try-On"}
           title={config.heroH1}
           subtitle={config.heroSubtext}
           submitLabel="Style me"

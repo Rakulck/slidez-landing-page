@@ -95,7 +95,7 @@ export default function BlogPost() {
 
             <div id="what-is-it" className="mb-16 scroll-mt-32">
               <h2 className="text-[2rem] font-bold text-black mb-6 tracking-tight">What Is an AI Stylist App?</h2>
-              <p className="mb-6">An AI stylist app is a mobile application that uses artificial intelligence to act as your personal fashion assistant.</p>
+              <p className="mb-6">An AI stylist app is a mobile application that uses artificial intelligence to act as your personal fashion assistant. For a closer look at the process, see <Link href="/ai-stylist" className="text-black font-medium underline underline-offset-4 hover:text-black/60 transition-colors">How AI styling works</Link>.</p>
               <p className="mb-6">It learns your style, body type, color preferences, lifestyle, and wardrobe, then suggests outfits, recommends new pieces to buy, and helps you make better fashion decisions every day.</p>
               <p className="mb-4">Think of it as a personal stylist living inside your phone. Instead of guessing what to wear, you open the app and get instant outfit ideas based on:</p>
               <ul className="list-none pl-2 mb-8 space-y-3 text-black/70">

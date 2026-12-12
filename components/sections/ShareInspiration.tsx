@@ -6,23 +6,105 @@ import "./share-inspiration.css";
 
 const DOWNLOAD_URL = "https://linkly.link/2FWYm";
 
-const PIECES = [
-  {
-    src: "/share-inspiration/g-bomber.png",
-    name: "Leather jacket",
-    brand: "Mango",
+type Gender = "w" | "m";
+
+type ShareContent = {
+  modelSrc: string;
+  modelAlt: string;
+  fallbackModelSrc: string;
+  pin: { src: string; alt: string; caption: string };
+  tiktok: { src: string; alt: string; handle: string; caption: string };
+  google: {
+    query: string;
+    r1: { src: string; alt: string };
+    r2: { src: string; alt: string };
+  };
+  instagram: { handle: string; src: string; alt: string };
+  pieces: readonly [
+    { src: string; name: string; brand: string },
+    { src: string; name: string; brand: string },
+    { src: string; name: string; brand: string },
+  ];
+};
+
+const CONTENT: Record<Gender, ShareContent> = {
+  w: {
+    modelSrc: "/share-inspiration/model-w.webp",
+    modelAlt:
+      "A woman in a long black coat, black turtleneck, grey plaid mini skirt, sheer tights and black knee boots",
+    fallbackModelSrc: "/hero-carousel/onboarding_ai_stylist_model.webp",
+    pin: {
+      src: "/share-inspiration/insp-1-w.webp",
+      alt: "Pinterest pin: camel trench coat with wide black trousers",
+      caption: "Camel coat and wide trousers",
+    },
+    tiktok: {
+      src: "/share-inspiration/insp-8-w.webp",
+      alt: "TikTok photo post: black blazer over a navy knit",
+      handle: "@ninastyle",
+      caption: "Blazer weather 4 ways",
+    },
+    google: {
+      query: "cream knit outfit",
+      r1: {
+        src: "/share-inspiration/insp-6-w.webp",
+        alt: "Google Images result: cream cable knit with belted trousers",
+      },
+      r2: {
+        src: "/share-inspiration/insp-2-w.webp",
+        alt: "Google Images result: navy knit with olive trousers",
+      },
+    },
+    instagram: {
+      handle: "clara.wears",
+      src: "/share-inspiration/insp-5-w.webp",
+      alt: "Instagram post: brown leather jacket, black top and light trousers",
+    },
+    pieces: [
+      { src: "/share-inspiration/g-bomber-w.webp", name: "Leather jacket", brand: "Mango" },
+      { src: "/share-inspiration/g-crew-w.webp", name: "Crewneck knit", brand: "COS" },
+      { src: "/share-inspiration/g-jeans-w.webp", name: "Wide-leg jeans", brand: "Zara" },
+    ],
   },
-  {
-    src: "/share-inspiration/g-crew.png",
-    name: "Crewneck knit",
-    brand: "COS",
+  m: {
+    modelSrc: "/share-inspiration/model-m.webp",
+    modelAlt:
+      "A man in a black wool bomber jacket, cream knit sweater, and taupe tailored trousers",
+    fallbackModelSrc: "/hero-carousel/look_m_office.webp",
+    pin: {
+      src: "/share-inspiration/insp-1-m.webp",
+      alt: "Pinterest pin: navy polo with white tailored trousers",
+      caption: "Navy polo and white trousers",
+    },
+    tiktok: {
+      src: "/share-inspiration/insp-8-m.webp",
+      alt: "TikTok photo post: black racing jacket over black denim",
+      handle: "@ethanfits",
+      caption: "Jacket weather 4 ways",
+    },
+    google: {
+      query: "smart casual outfit",
+      r1: {
+        src: "/share-inspiration/insp-6-m.webp",
+        alt: "Google Images result: light blue shirt with white trousers",
+      },
+      r2: {
+        src: "/share-inspiration/insp-2-m.webp",
+        alt: "Google Images result: navy quarter-zip with cream trousers",
+      },
+    },
+    instagram: {
+      handle: "marcus.wears",
+      src: "/share-inspiration/insp-5-m.webp",
+      alt: "Instagram post: brown leather jacket, black turtleneck and black trousers",
+    },
+    pieces: [
+      { src: "/share-inspiration/g-bomber-m.webp", name: "Leather jacket", brand: "Mango" },
+      { src: "/share-inspiration/g-crew-m.webp", name: "Knit turtleneck", brand: "Zara" },
+      { src: "/share-inspiration/g-jeans-m.webp", name: "Tailored trousers", brand: "H&M" },
+    ],
   },
-  {
-    src: "/share-inspiration/g-jeans.png",
-    name: "Wide-leg jeans",
-    brand: "Zara",
-  },
-] as const;
+};
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -72,11 +154,11 @@ export type ShareInspirationOverlayHandle = {
  * as Feature 02 (directly after HowWeStyleOverlay), sharing the exact same
  * header, character anchor, typography, connectors, and bottom CTA pattern.
  */
-export const ShareInspirationOverlay =
-  forwardRef<ShareInspirationOverlayHandle>(function ShareInspirationOverlay(
-    _,
-    ref
-  ) {
+export const ShareInspirationOverlay = forwardRef<
+  ShareInspirationOverlayHandle,
+  { gender?: Gender }
+>(function ShareInspirationOverlay({ gender = "w" }, ref) {
+    const content = CONTENT[gender];
     const rootRef = useRef<HTMLElement>(null);
     const fallbackModelRef = useRef<HTMLImageElement>(null);
 
@@ -95,11 +177,8 @@ export const ShareInspirationOverlay =
     const thumbRef = useRef<HTMLDivElement>(null);
 
     const n1HRef = useRef<HTMLHeadingElement>(null);
-    const n1PRef = useRef<HTMLParagraphElement>(null);
     const n2HRef = useRef<HTMLHeadingElement>(null);
-    const n2PRef = useRef<HTMLParagraphElement>(null);
     const n3HRef = useRef<HTMLHeadingElement>(null);
-    const n3PRef = useRef<HTMLParagraphElement>(null);
 
     const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
     const drawRefs = useRef<(SVGLineElement | null)[]>([]);
@@ -219,11 +298,8 @@ export const ShareInspirationOverlay =
           tileB.style.opacity = "0";
           [
             n1HRef.current,
-            n1PRef.current,
             n2HRef.current,
-            n2PRef.current,
             n3HRef.current,
-            n3PRef.current,
           ].forEach((el) => rise(el, 1, 0));
           itemRefs.current.forEach((li) => rise(li, 1, 0));
           drawRefs.current.forEach((d) => {
@@ -279,7 +355,6 @@ export const ShareInspirationOverlay =
         }
 
         rise(n1HRef.current, win(p, 0.1, 0.18));
-        rise(n1PRef.current, win(p, 0.13, 0.21));
 
         /* 2 · Share: share icon wakes, control rises, thumbnail arcs into slot */
         hl.style.setProperty(
@@ -303,7 +378,6 @@ export const ShareInspirationOverlay =
         tileB.style.opacity = String(1 - landed);
 
         rise(n2HRef.current, win(p, 0.46, 0.54));
-        rise(n2PRef.current, win(p, 0.49, 0.57));
 
         /* 3 · Recreate: pieces arrive, guides draw in, dots appear, Recreate note rises */
         itemRefs.current.forEach((li, i) =>
@@ -322,7 +396,6 @@ export const ShareInspirationOverlay =
           }
         });
         rise(n3HRef.current, win(p, 0.84, 0.9));
-        rise(n3PRef.current, win(p, 0.87, 0.93));
       },
     }));
 
@@ -337,11 +410,13 @@ export const ShareInspirationOverlay =
         <header className="shi-head">
           <p className="shi-eyebrow">SHARE INSPIRATION</p>
           <h2 className="shi-h" id="shi-h-desktop">
-            Share a look you love.
+            Share the Look. Find the Pieces.
           </h2>
           <p className="shi-desc">
-            Slidez helps you recreate it. Share outfit photos from
-            <br /> Instagram, Pinterest, TikTok or Google Images.
+            Found an outfit on Instagram, Pinterest, TikTok, or Google Images?
+            Share the outfit photo with Slidez.
+            <br /> We&rsquo;ll find pieces from real brands to help you
+            recreate the look.
           </p>
         </header>
 
@@ -350,7 +425,7 @@ export const ShareInspirationOverlay =
         <img
           ref={fallbackModelRef}
           className="shi-ov-model"
-          src="/hero-carousel/onboarding_ai_stylist_model.png"
+          src={content.fallbackModelSrc}
           width={444}
           height={788}
           alt=""
@@ -363,8 +438,8 @@ export const ShareInspirationOverlay =
           <div className="ph">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/share-inspiration/insp-1.png"
-              alt="Pinterest pin: camel trench coat with wide black trousers"
+              src={content.pin.src}
+              alt={content.pin.alt}
               loading="lazy"
               decoding="async"
             />
@@ -377,15 +452,15 @@ export const ShareInspirationOverlay =
               alt=""
               aria-hidden="true"
             />
-            Camel coat and wide trousers
+            {content.pin.caption}
           </figcaption>
         </figure>
 
         <figure ref={ttRef} className="shi-card shi-tt">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/share-inspiration/insp-8.png"
-            alt="TikTok photo post: black blazer over a navy knit"
+            src={content.tiktok.src}
+            alt={content.tiktok.alt}
             loading="lazy"
             decoding="async"
           />
@@ -399,8 +474,8 @@ export const ShareInspirationOverlay =
             Photo
           </span>
           <span className="cap">
-            <b>@ninastyle</b>
-            Blazer weather 4 ways
+            <b>{content.tiktok.handle}</b>
+            {content.tiktok.caption}
           </span>
         </figure>
 
@@ -412,20 +487,20 @@ export const ShareInspirationOverlay =
               alt=""
               aria-hidden="true"
             />
-            cream knit outfit
+            {content.google.query}
           </div>
           <div className="grid">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/share-inspiration/insp-6.png"
-              alt="Google Images result: cream cable knit with belted trousers"
+              src={content.google.r1.src}
+              alt={content.google.r1.alt}
               loading="lazy"
               decoding="async"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/share-inspiration/insp-2.png"
-              alt="Google Images result: navy knit with olive trousers"
+              src={content.google.r2.src}
+              alt={content.google.r2.alt}
               loading="lazy"
               decoding="async"
             />
@@ -437,7 +512,7 @@ export const ShareInspirationOverlay =
             <span className="av" aria-hidden="true">
               <i />
             </span>
-            <span>clara.wears</span>
+            <span>{content.instagram.handle}</span>
             <svg
               viewBox="0 0 24 24"
               fill="#000"
@@ -453,8 +528,8 @@ export const ShareInspirationOverlay =
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="ph"
-            src="/share-inspiration/insp-5.png"
-            alt="Instagram post: brown leather jacket, black top and light trousers"
+            src={content.instagram.src}
+            alt={content.instagram.alt}
             loading="eager"
             decoding="async"
           />
@@ -490,8 +565,7 @@ export const ShareInspirationOverlay =
         </figure>
 
         <div className="shi-note shi-n1">
-          <h3 ref={n1HRef}>Discover</h3>
-          <p ref={n1PRef}>Save a look you love on any app.</p>
+          <h3 ref={n1HRef}>Find a look</h3>
         </div>
 
         {/* Share: the photo goes to Slidez */}
@@ -505,7 +579,7 @@ export const ShareInspirationOverlay =
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               ref={slotImgRef}
-              src="/share-inspiration/insp-5.png"
+              src={content.instagram.src}
               alt=""
             />
           </span>
@@ -535,12 +609,11 @@ export const ShareInspirationOverlay =
 
         <div ref={thumbRef} className="shi-thumb" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/share-inspiration/insp-5.png" alt="" />
+          <img src={content.instagram.src} alt="" />
         </div>
 
         <div className="shi-note shi-n2">
-          <h3 ref={n2HRef}>Share</h3>
-          <p ref={n2PRef}>Send the photo to Slidez in one tap.</p>
+          <h3 ref={n2HRef}>Share the photo</h3>
         </div>
 
         {/* Recreate: guides & pieces */}
@@ -614,7 +687,7 @@ export const ShareInspirationOverlay =
 
         <div className="shi-pieces">
           <ul>
-            {PIECES.map((piece, i) => (
+            {content.pieces.map((piece, i) => (
               <li
                 key={piece.name}
                 ref={(el) => {
@@ -640,10 +713,7 @@ export const ShareInspirationOverlay =
         </div>
 
         <div className="shi-note shi-n3">
-          <h3 ref={n3HRef}>Recreate</h3>
-          <p ref={n3PRef}>
-            Similar pieces from real brands to recreate the look.
-          </p>
+          <h3 ref={n3HRef}>Shop the pieces</h3>
         </div>
 
         <a
@@ -654,7 +724,7 @@ export const ShareInspirationOverlay =
           data-track="share_inspiration_cta_clicked"
           tabIndex={-1}
         >
-          Share your first look <ArrowIcon />
+          Get the App <ArrowIcon />
         </a>
       </section>
     );
@@ -664,7 +734,14 @@ export const ShareInspirationOverlay =
  * Standalone responsive Share Inspiration section.
  * Used in Hero's mobile flow (<= 900px, no pinning, viewport reveals) and also works standalone on desktop.
  */
-export default function ShareInspiration() {
+export default function ShareInspiration({
+  gender = "w",
+  figure,
+}: {
+  gender?: Gender;
+  figure?: { src: string; alt: string };
+}) {
+  const content = CONTENT[gender];
   const secRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const modelRef = useRef<HTMLDivElement>(null);
@@ -684,11 +761,8 @@ export default function ShareInspiration() {
   const thumbRef = useRef<HTMLDivElement>(null);
 
   const n1HRef = useRef<HTMLHeadingElement>(null);
-  const n1PRef = useRef<HTMLParagraphElement>(null);
   const n2HRef = useRef<HTMLHeadingElement>(null);
-  const n2PRef = useRef<HTMLParagraphElement>(null);
   const n3HRef = useRef<HTMLHeadingElement>(null);
-  const n3PRef = useRef<HTMLParagraphElement>(null);
 
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
   const drawRefs = useRef<(SVGLineElement | null)[]>([]);
@@ -736,7 +810,7 @@ export default function ShareInspiration() {
     ).matches;
     if (reduce) return;
 
-    const phone = window.matchMedia("(max-width: 960px)");
+    const phone = window.matchMedia("(max-width: 1100px)");
     sec.classList.add("shi-scrolly");
 
     drawRefs.current.forEach((d) => {
@@ -789,7 +863,6 @@ export default function ShareInspiration() {
       }
 
       rise(n1HRef.current, win(p, 0.1, 0.18));
-      rise(n1PRef.current, win(p, 0.13, 0.21));
 
       /* 2 · Share */
       hl.style.setProperty(
@@ -813,7 +886,6 @@ export default function ShareInspiration() {
       tileB.style.opacity = String(1 - landed);
 
       rise(n2HRef.current, win(p, 0.46, 0.54));
-      rise(n2PRef.current, win(p, 0.49, 0.57));
 
       /* 3 · Recreate */
       model.style.setProperty("--w", String(win(p, 0.62, 0.74)));
@@ -833,7 +905,6 @@ export default function ShareInspiration() {
         }
       });
       rise(n3HRef.current, win(p, 0.84, 0.9));
-      rise(n3PRef.current, win(p, 0.87, 0.93));
     };
 
     const mobile = () => {
@@ -845,14 +916,11 @@ export default function ShareInspiration() {
 
       const els: (HTMLElement | null)[] = [
         n1HRef.current,
-        n1PRef.current,
         ig,
         send,
         n2HRef.current,
-        n2PRef.current,
         ...itemRefs.current,
         n3HRef.current,
-        n3PRef.current,
       ];
       els.forEach((el) => rise(el, revealT(el)));
 
@@ -866,6 +934,9 @@ export default function ShareInspiration() {
 
     const render = () => {
       queued = false;
+      // Hidden copy (the pinned story/overlay is showing instead): nothing to animate, and
+      // measuring it would force a reflow on every scroll frame.
+      if (!sec.offsetParent) return;
       if (phone.matches) {
         mobile();
         return;
@@ -910,11 +981,13 @@ export default function ShareInspiration() {
               <header className="shi-head">
                 <p className="shi-eyebrow">SHARE INSPIRATION</p>
                 <h2 className="shi-h" id="shi-h">
-                  Share a look you love.
+                  Share the Look. Find the Pieces.
                 </h2>
                 <p className="shi-desc">
-                  Slidez helps you recreate it. Share outfit photos from
-                  <br /> Instagram, Pinterest, TikTok or Google Images.
+                  Found an outfit on Instagram, Pinterest, TikTok, or Google
+                  Images? Share the outfit photo with Slidez.
+                  <br /> We&rsquo;ll find pieces from real brands to help you
+                  recreate the look.
                 </p>
               </header>
 
@@ -922,10 +995,10 @@ export default function ShareInspiration() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="before"
-                  src="/share-inspiration/model.webp"
+                  src={figure?.src ?? content.modelSrc}
                   width={420}
                   height={655}
-                  alt="A woman in a long black coat, black turtleneck, grey plaid mini skirt, sheer tights and black knee boots"
+                  alt={figure?.alt ?? content.modelAlt}
                   loading="lazy"
                   decoding="async"
                 />
@@ -935,8 +1008,8 @@ export default function ShareInspiration() {
                 <div className="ph">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/share-inspiration/insp-1.png"
-                    alt="Pinterest pin: camel trench coat with wide black trousers"
+                    src={content.pin.src}
+                    alt={content.pin.alt}
                     loading="lazy"
                     decoding="async"
                   />
@@ -949,15 +1022,15 @@ export default function ShareInspiration() {
                     alt=""
                     aria-hidden="true"
                   />
-                  Camel coat and wide trousers
+                  {content.pin.caption}
                 </figcaption>
               </figure>
 
               <figure ref={ttRef} className="shi-card shi-tt">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/share-inspiration/insp-8.png"
-                  alt="TikTok photo post: black blazer over a navy knit"
+                  src={content.tiktok.src}
+                  alt={content.tiktok.alt}
                   loading="lazy"
                   decoding="async"
                 />
@@ -971,8 +1044,8 @@ export default function ShareInspiration() {
                   Photo
                 </span>
                 <span className="cap">
-                  <b>@ninastyle</b>
-                  Blazer weather 4 ways
+                  <b>{content.tiktok.handle}</b>
+                  {content.tiktok.caption}
                 </span>
               </figure>
 
@@ -984,20 +1057,20 @@ export default function ShareInspiration() {
                     alt=""
                     aria-hidden="true"
                   />
-                  cream knit outfit
+                  {content.google.query}
                 </div>
                 <div className="grid">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/share-inspiration/insp-6.png"
-                    alt="Google Images result: cream cable knit with belted trousers"
+                    src={content.google.r1.src}
+                    alt={content.google.r1.alt}
                     loading="lazy"
                     decoding="async"
                   />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/share-inspiration/insp-2.png"
-                    alt="Google Images result: navy knit with olive trousers"
+                    src={content.google.r2.src}
+                    alt={content.google.r2.alt}
                     loading="lazy"
                     decoding="async"
                   />
@@ -1009,7 +1082,7 @@ export default function ShareInspiration() {
                   <span className="av" aria-hidden="true">
                     <i />
                   </span>
-                  <span>clara.wears</span>
+                  <span>{content.instagram.handle}</span>
                   <svg
                     viewBox="0 0 24 24"
                     fill="#000"
@@ -1025,8 +1098,8 @@ export default function ShareInspiration() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="ph"
-                  src="/share-inspiration/insp-5.png"
-                  alt="Instagram post: brown leather jacket, black top and light trousers"
+                  src={content.instagram.src}
+                  alt={content.instagram.alt}
                   loading="lazy"
                   decoding="async"
                 />
@@ -1062,8 +1135,7 @@ export default function ShareInspiration() {
               </figure>
 
               <div className="shi-note shi-n1">
-                <h3 ref={n1HRef}>Discover</h3>
-                <p ref={n1PRef}>Save a look you love on any app.</p>
+                <h3 ref={n1HRef}>Find a look</h3>
               </div>
 
               <div
@@ -1076,7 +1148,7 @@ export default function ShareInspiration() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     ref={slotImgRef}
-                    src="/share-inspiration/insp-5.png"
+                    src={content.instagram.src}
                     alt=""
                   />
                 </span>
@@ -1106,12 +1178,11 @@ export default function ShareInspiration() {
 
               <div ref={thumbRef} className="shi-thumb" aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/share-inspiration/insp-5.png" alt="" />
+                <img src={content.instagram.src} alt="" />
               </div>
 
               <div className="shi-note shi-n2">
-                <h3 ref={n2HRef}>Share</h3>
-                <p ref={n2PRef}>Send the photo to Slidez in one tap.</p>
+                <h3 ref={n2HRef}>Share the photo</h3>
               </div>
 
               <svg
@@ -1184,7 +1255,7 @@ export default function ShareInspiration() {
 
               <div className="shi-pieces">
                 <ul>
-                  {PIECES.map((piece, i) => (
+                  {content.pieces.map((piece, i) => (
                     <li
                       key={piece.name}
                       ref={(el) => {
@@ -1210,10 +1281,7 @@ export default function ShareInspiration() {
               </div>
 
               <div className="shi-note shi-n3">
-                <h3 ref={n3HRef}>Recreate</h3>
-                <p ref={n3PRef}>
-                  Similar pieces from real brands to recreate the look.
-                </p>
+                <h3 ref={n3HRef}>Shop the pieces</h3>
               </div>
 
               <a
@@ -1222,7 +1290,7 @@ export default function ShareInspiration() {
                 onClick={trackDownloadClick}
                 data-track="share_inspiration_cta_clicked"
               >
-                Share your first look <ArrowIcon />
+                Get the App <ArrowIcon />
               </a>
             </div>
           </div>
@@ -1231,3 +1299,5 @@ export default function ShareInspiration() {
     </section>
   );
 }
+
+export { CONTENT as SHARE_CONTENT };

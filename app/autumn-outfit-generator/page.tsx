@@ -483,7 +483,6 @@ export default function AIAutumnOutfitGeneratorPage() {
         {/* ── Fold 1: Hero Section ──────────────────────────── */}
         <StylistToolHeroSection
           ariaLabel="AI autumn outfit generator"
-          eyebrow="AI Autumn Outfit Generator · Free to Use"
           title="AI Autumn Outfit Generator"
           subtitle={
             <>

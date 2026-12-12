@@ -192,7 +192,6 @@ export default function WhatToWearTemplate() {
       ───────────────────────────────────────────────────────── */}
       <StylistToolHeroSection
         ariaLabel="What should you wear"
-        eyebrow="AI Stylist · Virtual Try-On"
         title="What should I wear today?"
         subtitle="Describe the moment. Your stylist pulls a look and tries it on your model — instantly."
         sectionRef={sectionRef}

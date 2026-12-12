@@ -47,12 +47,29 @@ if (typeof window !== "undefined") {
 
 // Initialize App Check lazily to avoid blocking module evaluation.
 // This is important for callable Functions protected by App Check.
+// On the home page it pulls in reCAPTCHA (~360 KB) and runs a challenge, so it waits until the page has
+// finished loading and the main thread is idle instead of competing with the hero
+// animation. Callable wrappers still `await initFirebaseAppCheck()` themselves, so an
+// early user action never goes out without a token.
 if (typeof window !== "undefined") {
-  void import("@/lib/firebaseAppCheck").then((m) => m.initFirebaseAppCheck()).catch(() => {
-    // If backend doesn't enforce App Check in this environment, we don't want the whole UI to fail.
-    // However, logging here makes debugging "no API call" much easier.
-    // eslint-disable-next-line no-console
-    console.error("[Slidez] App Check init failed.");
-  });
+  const startAppCheck = () => {
+    void import("@/lib/firebaseAppCheck").then((m) => m.initFirebaseAppCheck()).catch(() => {
+      // If backend doesn't enforce App Check in this environment, we don't want the whole UI to fail.
+      // However, logging here makes debugging "no API call" much easier.
+      // eslint-disable-next-line no-console
+      console.error("[Slidez] App Check init failed.");
+    });
+  };
+  const whenIdle = () => {
+    const ric = (window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    }).requestIdleCallback;
+    if (ric) ric(startAppCheck, { timeout: 4000 });
+    else window.setTimeout(startAppCheck, 2500);
+  };
+  // Only the home page defers: other pages (e.g. Explore) read Firestore on load without awaiting it.
+  if (window.location.pathname !== "/") startAppCheck();
+  else if (document.readyState === "complete") whenIdle();
+  else window.addEventListener("load", whenIdle, { once: true });
 }
 

@@ -142,6 +142,7 @@
 .hws-n1 {
   left: calc(var(--u) * 282);
   top: calc(var(--u) * 429);
+  width: calc(var(--u) * 290);
 }
 
 .hws-n2 {
@@ -249,7 +250,7 @@
 }
 
 /* ---------- phones: same content stacked in reading order, no pinning ---------- */
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .hws-scrolly .hws-scroll {
     height: auto;
   }
@@ -497,6 +498,39 @@
   will-change: opacity, transform;
 }
 
+/* Round piece close-ups, for looks without garment flats */
+.hws-overlay .hws-chip {
+  border-radius: 50%;
+  object-fit: cover;
+  background: #efefef;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  will-change: opacity, transform;
+}
+
+.hws-overlay .hws-chip-a {
+  left: 930px;
+  top: 300px;
+  width: 150px;
+  height: 150px;
+}
+
+/* One full outfit flat-lay (men's looks): sits in the same right-hand slot as the chips */
+.hws-overlay .hws-outfit {
+  left: 934px;
+  top: 262px;
+  height: 288px;
+  width: auto;
+  will-change: opacity, transform;
+}
+
+.hws-overlay .hws-chip-b {
+  left: 1032px;
+  top: 392px;
+  width: 128px;
+  height: 128px;
+  border: 4px solid #ffffff;
+}
+
 /* Notes */
 .hws-overlay .hws-note > * {
   will-change: opacity, transform;
@@ -517,6 +551,7 @@
 .hws-overlay .hws-n1 {
   left: 256px;
   top: 378px;
+  width: 270px;
 }
 
 .hws-overlay .hws-n2 {
@@ -563,7 +598,7 @@
 }
 
 /* Hide embedded desktop overlay on mobile (standalone HowWeStyle renders in mobile flow) */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .hws-overlay {
     display: none;
   }
@@ -589,6 +624,8 @@
   .hws-overlay .hws-note > *,
   .hws-overlay .hws-coat,
   .hws-overlay .hws-knit,
+  .hws-overlay .hws-chip,
+  .hws-overlay .hws-outfit,
   .hws-overlay .hws-dot {
     will-change: auto;
   }

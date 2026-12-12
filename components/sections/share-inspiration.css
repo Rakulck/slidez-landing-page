@@ -640,7 +640,7 @@
 }
 
 /* ---------- phones: same content stacked in reading order, no pinning ---------- */
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .shi {
     padding: 72px 20px;
   }
@@ -990,7 +990,7 @@
 }
 
 /* Hide embedded desktop overlay on mobile (standalone ShareInspiration renders in mobile flow) */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .shi-overlay {
     display: none;
   }
