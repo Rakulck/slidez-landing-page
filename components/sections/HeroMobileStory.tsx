@@ -244,15 +244,22 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
        screen scrolls the story to that beat. Controls stay in the tab order. */
     const onFocusIn = (e: FocusEvent) => {
       if (!(e.target instanceof Element) || !root.offsetHeight) return;
-      const holder = e.target.closest<HTMLElement>("[data-in][data-beat]");
-      const n = holder && nodes.find((x) => x.el === holder);
+      // every animated element from the control up to the story root must be showing
+      const chain: Node[] = [];
+      for (let el: Element | null = e.target; el && el !== root; el = el.parentElement) {
+        const n = nodes.find((x) => x.el === el);
+        if (n) chain.push(n);
+      }
       const span = pg.offsetHeight - pin.offsetHeight;
-      if (!n || span <= 0) return;
+      if (!chain.length || span <= 0) return;
       const top = pg.getBoundingClientRect().top + window.scrollY;
       const b = clamp(-pg.getBoundingClientRect().top / span) * STORY_TOTAL_BEATS - HERO_BEATS;
-      const v = win(b, n.a, n.c) * (1 - (n.o === Infinity ? 0 : win(b, n.o, n.p)));
-      if (v > 0.5) return;
-      const target = Math.min(n.c + 0.02, Number.isFinite(n.o) ? (n.c + n.o) / 2 : Infinity);
+      const showing = (n: Node) =>
+        win(b, n.a, n.c) * (1 - (n.o === Infinity ? 0 : win(b, n.o, n.p))) > 0.5;
+      if (chain.every(showing)) return;
+      const from = Math.max(...chain.map((n) => n.c)) + 0.02;
+      const until = Math.min(...chain.map((n) => n.o)); // Infinity when nothing fades out
+      const target = Number.isFinite(until) ? Math.min(from, (from + until) / 2) : from;
       window.scrollTo({
         top: top + ((target + HERO_BEATS) / STORY_TOTAL_BEATS) * span,
         behavior: "instant",
