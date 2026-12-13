@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DATE_NIGHT_SECTIONS } from "@/lib/curated-collections";
 import OutfitIdeasTemplate from "@/components/templates/OutfitIdeasTemplate";
 import {
   createOutfitPageConfig,
@@ -108,6 +109,9 @@ const config = createOutfitPageConfig("Date Night", {
       a: "Yes. Slidez includes a virtual try-on feature so you can see exactly how a date night outfit looks on you before committing to it. Download the app on iOS or Android.",
     },
   ],
+
+  gallery: DATE_NIGHT_SECTIONS,
+  galleryCta: { href: "/explore?o=Date+Night", label: "See more date night looks in Explore" },
 
   relatedPages: [
     { label: "Outfit Ideas",        href: "/outfit-ideas",        desc: "Browse AI outfit ideas for any style or occasion.", img: "/outfits/rooftop-outfit.jpeg" },

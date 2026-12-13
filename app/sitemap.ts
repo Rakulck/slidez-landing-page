@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { EXPLORE_ENABLED } from "@/lib/features";
+import { OUTFIT_INSPIRATION_SLUGS } from "@/lib/collections";
 
 const CANONICAL = "https://www.slidez.social";
 
@@ -11,6 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Core feature pages
     ...(EXPLORE_ENABLED ? [{ path: "/explore", priority: 0.8, changeFrequency: "weekly" as const }] : []),
+    // configured collection pages: preview only until they are approved to launch
+    ...(EXPLORE_ENABLED
+      ? OUTFIT_INSPIRATION_SLUGS.map((slug) => ({ path: `/outfit-inspiration/${slug}`, priority: 0.7, changeFrequency: "monthly" as const }))
+      : []),
     { path: "/ai-stylist", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/ai-personal-shopper", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/ai-fashion-stylist", priority: 0.9, changeFrequency: "monthly" as const },

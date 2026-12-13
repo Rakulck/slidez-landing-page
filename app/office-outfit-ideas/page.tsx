@@ -1,3 +1,4 @@
+import { OFFICE_SECTIONS } from "@/lib/curated-collections";
 import type { Metadata } from "next";
 import OutfitIdeasTemplate from "@/components/templates/OutfitIdeasTemplate";
 import {
@@ -107,6 +108,9 @@ const config = createOutfitPageConfig("Office", {
       desc: "Use Slidez virtual try-on to see how office outfits look on you before spending on pieces that might not suit your shape or style.",
     },
   ],
+
+  gallery: OFFICE_SECTIONS,
+  galleryCta: { href: "/explore?o=Work", label: "See more work looks in Explore" },
 
   relatedPages: [
     { label: "Outfit Ideas",             href: "/outfit-ideas",             desc: "Browse AI outfit ideas for any style or occasion.", img: "/outfits/rooftop-outfit.jpeg" },

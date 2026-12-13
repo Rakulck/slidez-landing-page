@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { BROWSE_HREF } from "@/lib/features";
+import { BROWSE_HREF, EXPLORE_ENABLED } from "@/lib/features";
+
+// Occasion shortcuts into Explore. Only rendered where /explore exists (not on the live site).
+const OCCASION_LINKS = [
+  { label: "Work", href: "/explore?o=Work" },
+  { label: "Date Night", href: "/explore?o=Date+Night" },
+  { label: "Weekend", href: "/explore?o=Weekend" },
+  { label: "Travel", href: "/explore?o=Travel" },
+  { label: "Winter", href: "/explore?q=winter+outfits" },
+];
 
 export default function ExploreOutfitIdeas() {
   return (
@@ -63,6 +72,22 @@ export default function ExploreOutfitIdeas() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>
+        {EXPLORE_ENABLED && (
+          <nav aria-label="Explore by occasion" className="mt-8">
+            <ul className="flex flex-wrap justify-center gap-2.5">
+              {OCCASION_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="inline-block px-4 py-2 text-sm font-medium text-black/70 border border-black/10 rounded-full hover:text-black hover:border-black/30 transition-colors duration-200"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </section>
   );

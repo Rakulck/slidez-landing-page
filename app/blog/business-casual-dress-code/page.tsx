@@ -335,6 +335,8 @@ export default function BlogPost() {
               <li className="pl-2"><strong>Pleated midi skirt, fitted knit, blazer.</strong> Softer than trousers, equally appropriate.</li>
             </ol>
 
+            <p className="mb-6"><em>Want to see these on real people? <Link href="/office-outfit-ideas" className="text-black underline decoration-black/20 hover:decoration-black transition-all">See business casual outfit ideas</Link>.</em></p>
+
             <p className="mb-6"><strong>The adjustment that matters most:</strong> tuck or half tuck your top. A visible waistline is the main difference between an outfit that reads deliberate and one that reads thrown together, especially under a layer.</p>
 
             <p className="mb-6"><em>For more on styling these pieces, see our guides on <Link href="/blog/how-to-style-a-white-shirt" className="text-black underline decoration-black/20 hover:decoration-black transition-all">how to style a white shirt</Link> and <Link href="/blog/how-to-style-wide-leg-pants" className="text-black underline decoration-black/20 hover:decoration-black transition-all">how to style wide-leg pants</Link>.</em></p>

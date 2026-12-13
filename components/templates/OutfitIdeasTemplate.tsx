@@ -1,5 +1,6 @@
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import CuratedGallery from "@/components/sections/CuratedGallery";
 import StylistToolHeroSection from "@/components/features/ai-stylist/StylistToolHeroSection";
 import { ArrowRight, Sparkles, Zap, ShieldCheck } from "lucide-react";
 import {
@@ -111,6 +112,8 @@ export default function OutfitIdeasTemplate({ config }: { config: OutfitPageConf
             </div>
           </div>
         </section>
+
+        {config.gallery && <CuratedGallery sections={config.gallery} label={`${config.heroH1}: looks to try`} cta={config.galleryCta} />}
 
         {/* ── What Goes With ─────────────────────────────────── */}
         <section

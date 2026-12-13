@@ -1,3 +1,4 @@
+import type { CuratedSection } from "./curated-collections";
 import type { Metadata } from "next";
 
 /* ── Site constants ───────────────────────────────────────────── */
@@ -69,6 +70,11 @@ export type OutfitPageConfig = {
   faqItems: FaqItem[];
   popularIdeas: PopularIdea[];
   relatedPages: RelatedPage[];
+
+  /** Optional hand-picked outfit galleries, shown after "Ways to Style". */
+  gallery?: CuratedSection[];
+  /** Link under the gallery, into Explore. */
+  galleryCta?: { href: string; label: string };
 
   /** Optional override for the "Why Use an AI Stylist" section */
   whyAiStylistHeading?: string;

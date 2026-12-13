@@ -1,3 +1,4 @@
+import { WINTER_SECTIONS } from "@/lib/curated-collections";
 import type { Metadata } from "next";
 import OutfitIdeasTemplate from "@/components/templates/OutfitIdeasTemplate";
 import {
@@ -104,6 +105,9 @@ const config = createOutfitPageConfig("Winter", {
       desc: "Virtual try-on lets you see how winter outfits drape and fit on your body before buying coats, boots, or knits online.",
     },
   ],
+
+  gallery: WINTER_SECTIONS,
+  galleryCta: { href: "/explore?q=winter+outfits", label: "See more winter looks in Explore" },
 
   relatedPages: [
     { label: "Outfit Ideas",            href: "/outfit-ideas",            desc: "Browse AI outfit ideas for any style or occasion.", img: "/outfits/rooftop-outfit.jpeg" },
