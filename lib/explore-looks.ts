@@ -1,8 +1,9 @@
 /**
  * Data seam for /explore.
  *
- * `fetchLooks()` is a stand-in over a sample set of 26 looks. Swap its body for the real
- * inspiration service; the page only needs it to return `Look[]` for the given filters.
+ * `fetchLookPage()` reads live looks from /api/explore/looks, which queries the Algolia
+ * `inspirations` index on the server (lib/explore-algolia.ts). The 26 sample looks below are no
+ * longer part of that path: they only back the standalone /explore/[id] look screen.
  */
 
 export type Audience = "women" | "men";
@@ -14,10 +15,23 @@ export type Look = {
   /** Intrinsic size, used to lay the masonry out before images load. */
   w: number;
   h: number;
+  /** The look's name, shown under the photo. */
   caption: string;
   audience: Audience;
   occasions: string[];
   tags: string[];
+  /** The key pieces, in order. Optional: `lookGarments` falls back to splitting the caption. */
+  garments?: string[];
+  /** A ready-made styling prompt. Optional: `lookPrompt` builds one from the garments. */
+  stylingPrompt?: string;
+  /** Descriptive alt text for the photo. Optional: the caption is used without it. */
+  alt?: string;
+  /** Live records only: shown for both audiences, so the sheet says "Unisex". */
+  unisex?: boolean;
+  /** Live records only: style words (aesthetics and season) for the outfit sheet. */
+  styles?: string[];
+  /** False while w/h are a placeholder; the card reports the real size once the image loads. */
+  sized?: boolean;
 };
 
 export type LookFilters = {
@@ -60,15 +74,93 @@ const SAMPLE: Omit<Look, "src">[] = [
 
 const LOOKS: Look[] = SAMPLE.map((x) => ({ ...x, src: `/explore/${x.id}.webp` }));
 
-/** Stand-in for the inspiration service. Replace the body; keep the signature. */
-export async function fetchLooks({ q, occasion, audience }: LookFilters): Promise<Look[]> {
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  return LOOKS.filter((x) => {
-    if (audience !== "all" && x.audience !== audience) return false;
-    if (occasion !== FOR_YOU && !x.occasions.includes(occasion)) return false;
-    const hay = `${x.caption} ${x.tags.join(" ")} ${x.occasions.join(" ")} ${x.audience}`.toLowerCase();
-    return words.every((w) => hay.includes(w));
-  });
+export type LookPage = {
+  looks: Look[];
+  /** Everything that matches the filters, across all pages. */
+  total: number;
+  page: number;
+  hasMore: boolean;
+};
+
+/** The first batch of looks the server rendered, handed to the client so it does not fetch it again. */
+export type ExploreSeed = {
+  filters: LookFilters;
+  /** Which batch `looks` is (0 = the first 30). */
+  page: number;
+  looks: Look[];
+  total: number;
+  hasMore: boolean;
+};
+
+export type FetchErrorKind = "unavailable" | "network";
+
+/** Thrown for any failed fetch; the page shows its retry state for both kinds. */
+export class ExploreFetchError extends Error {
+  constructor(readonly kind: FetchErrorKind, message: string) {
+    super(message);
+    this.name = "ExploreFetchError";
+  }
+}
+
+/**
+ * One page of live looks. `signal` lets the caller cancel a request that a newer filter has
+ * replaced; an aborted request rejects with an AbortError, which callers ignore.
+ */
+export async function fetchLookPage(
+  { q, occasion, audience }: LookFilters,
+  page: number,
+  signal?: AbortSignal
+): Promise<LookPage> {
+  const params = new URLSearchParams();
+  if (q) params.set("q", q);
+  if (occasion !== FOR_YOU) params.set("o", occasion);
+  if (audience !== "all") params.set("a", audience);
+  if (page > 0) params.set("page", String(page));
+
+  let res: Response;
+  try {
+    res = await fetch(`/api/explore/looks?${params}`, { signal, headers: { Accept: "application/json" } });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") throw err;
+    throw new ExploreFetchError("network", "Could not reach Slidez");
+  }
+  if (!res.ok) throw new ExploreFetchError("unavailable", `Explore responded ${res.status}`);
+
+  let data: Partial<LookPage>;
+  try {
+    data = await res.json();
+  } catch {
+    throw new ExploreFetchError("unavailable", "Explore sent an unreadable response");
+  }
+  if (!data || !Array.isArray(data.looks)) throw new ExploreFetchError("unavailable", "Explore sent an unexpected response");
+  return {
+    looks: data.looks as Look[],
+    total: typeof data.total === "number" ? data.total : data.looks.length,
+    page: typeof data.page === "number" ? data.page : page,
+    hasMore: data.hasMore === true,
+  };
+}
+
+const upperFirst = (t: string) => (t ? t[0].toUpperCase() + t.slice(1) : t);
+
+/**
+ * The pieces in a look, for the outfit sheet. Records that carry `garments` use them as they are;
+ * the sample captions ("Camel trench, black wide trousers") are split into theirs.
+ */
+export function lookGarments(look: Look): string[] {
+  if (look.garments?.length) return look.garments;
+  return look.caption
+    .split(/,\s*|\s+and\s+|\s+(?:over|under)\s+(?:an?\s+)?/i)
+    .map((g) => upperFirst(g.trim()))
+    .filter(Boolean);
+}
+
+/** The prompt the AI Stylist starts from for a look; the visitor can edit it. */
+export function lookPrompt(look: Look, occasion?: string): string {
+  if (look.stylingPrompt?.trim()) return look.stylingPrompt.trim();
+  const pieces = lookGarments(look).map((g) => g.toLowerCase()).join(", ");
+  const when = occasion && occasion !== FOR_YOU ? ` for ${occasion.toLowerCase()}` : "";
+  return `Style this look${when}: ${pieces}`;
 }
 
 /** "Style this look" opens the look screen, keeping the occasion you were filtering by. */
@@ -77,6 +169,7 @@ export const lookUrl = (id: string, occasion?: string) =>
     occasion && occasion !== FOR_YOU ? `?o=${encodeURIComponent(occasion)}` : ""
   }`;
 
+/** Sample looks only (the standalone /explore/[id] screen); live looks open in the sheet. */
 export const getLook = (id: string): Look | undefined => LOOKS.find((x) => x.id === id);
 
 /* Ranking: shared tags count most, then same audience. Swap for the recommendations service. */

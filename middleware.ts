@@ -91,7 +91,14 @@ async function handle(request: NextRequest): Promise<NextResponse> {
   const pathname = request.nextUrl.pathname;
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
 
-  if (LIVE_HOST.test(host) && (pathname === "/explore" || pathname.startsWith("/explore/"))) {
+  // the page and the feed behind it (/api/explore/*) go dark together
+  if (
+    LIVE_HOST.test(host) &&
+    (pathname === "/explore" ||
+      pathname.startsWith("/explore/") ||
+      pathname === "/api/explore" ||
+      pathname.startsWith("/api/explore/"))
+  ) {
     return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
   }
 
