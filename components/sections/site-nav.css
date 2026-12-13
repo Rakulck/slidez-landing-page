@@ -26,6 +26,16 @@
   font-family: var(--font-geist-sans), "Geist", sans-serif;
 }
 
+/* wide windows: same fit-to-window scale as the home hero's nav (--sn-k set in Navbar.tsx) */
+@media (min-width: 1101px) {
+  .sn {
+    right: auto;
+    width: calc(100% / var(--sn-k, 1));
+    transform: scale(var(--sn-k, 1));
+    transform-origin: 0 0;
+  }
+}
+
 /* over a dark section */
 .sn[data-theme="dark"] {
   --sn-fg: #ffffff;
