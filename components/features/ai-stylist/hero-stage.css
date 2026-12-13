@@ -406,53 +406,74 @@
   .sx-lg .sx-m::before { left: 57px; right: 57px; }
 }
 
-/* ── bottom-left copy variant (desktop): the home hero's layout ──
-   Title + subtitle sit bottom-left of the frame; models and prompt are bigger, higher and centered. */
+/* ── home-hero layout variant (desktop) ──
+   Same 1440×900 coordinates as the home hero (components/sections/hero-v4.css, ai-stylist.css):
+   420×650 model stage, copy bottom-left (left/bottom 64, 380 wide, 42px title,
+   17px/26px subtitle), models, gender toggle and 560×66 prompt stacked and shifted right of the copy. */
 @media (min-width: 701px) {
-  .sx-bl.sx-input .sx-fr {
-    position: relative;
-    /* the bottom band is left clear for the copy */
-    padding: 20px 0 160px;
-  }
-  /* anchored to the hero's own bottom-left (like the home hero), zoomed with the frame */
+  .sx-bl.sx-input { padding: 0; }
+  .sx-bl.sx-input .sx-fr { position: relative; height: 900px; padding: 0; }
+  /* the tool's own wrappers must not become the containing block for the stage's absolute pieces */
+  .sx-bl .sx-fr > div > .relative { position: static; }
+
   .sx-bl .sx-copy {
     position: absolute;
     left: 64px;
-    bottom: 76px;
+    bottom: 64px;
+    width: 380px;
     z-index: 3;
     text-align: left;
-    zoom: var(--sx-k, 1);
   }
   .sx-bl .sx-h1 {
     margin: 0;
     max-width: none;
     font-family: var(--font-bodoni-moda), "Bodoni Moda", serif;
     font-weight: 500;
-    font-size: 40px;
+    font-size: 42px;
     line-height: 1.06;
     font-variation-settings: "opsz" 72;
     letter-spacing: -0.02em;
-    white-space: nowrap;
+    text-wrap: balance;
   }
   .sx-bl .sx-lead {
-    margin: 12px 0 0;
-    max-width: 420px;
-    font-size: 16px;
-    line-height: 24px;
+    margin: 16px 0 0;
+    max-width: none;
+    font-size: 17px;
+    line-height: 26px;
     text-wrap: pretty;
   }
-  .sx-bl .sx-v { height: 720px; margin-top: 0; }
-  .sx-bl .sx-m { width: 440px; height: 680px; margin-left: -220px; }
-  .sx-bl .sx-m::before { left: 63px; right: 63px; }
-  .sx-bl .sx-m.dp1 { --x: 244px; --y: -66px; }
-  .sx-bl .sx-m.dm1 { --x: -244px; --y: -66px; }
-  .sx-bl .sx-m.dp2 { --x: 449px; --y: -134px; }
-  .sx-bl .sx-m.dm2 { --x: -449px; --y: -134px; }
-  .sx-bl .sx-pr { width: 1000px; height: 92px; padding: 0 12px 0 36px; border-radius: 46px; gap: 18px; }
-  .sx-bl .sx-pr .sx-spark { width: 26px; height: 26px; }
-  .sx-bl .sx-pr input { font-size: 22px; }
-  .sx-bl .sx-pr .sx-go { width: 68px; height: 68px; border-radius: 34px; }
-  .sx-bl .sx-pr .sx-go svg { width: 24px; height: 24px; }
+
+  /* models + toggle + prompt stack, shifted right of the copy (center x 820) */
+  .sx-bl .sx-v { position: absolute; left: 100px; top: 64px; width: 1440px; height: 650px; margin: 0; }
+  .sx-bl .sx-m { bottom: 0; width: 420px; height: 650px; margin-left: -210px; }
+  .sx-bl .sx-m::before { left: 60px; right: 60px; }
+  .sx-bl .sx-m.dp1 { --x: 252px; --y: -100px; }
+  .sx-bl .sx-m.dm1 { --x: -252px; --y: -100px; }
+  .sx-bl .sx-m.dp2 { --x: 463px; --y: -170px; }
+  .sx-bl .sx-m.dm2 { --x: -463px; --y: -170px; }
+  .sx-bl .sx-dots { display: none; }
+
+  /* gender toggle between the models and the prompt */
+  .sx-bl .sx-upw { position: absolute; left: 100px; right: -100px; top: 724px; margin: 0; z-index: 6; }
+
+  /* prompt below the toggle: 560×66, centered on the models (x 820) */
+  .sx-bl .sx-pr {
+    position: absolute;
+    left: 540px;
+    top: 776px;
+    z-index: 7;
+    width: 560px;
+    height: 66px;
+    margin: 0;
+    gap: 12px;
+    padding: 0 8px 0 24px;
+    border-radius: 33px;
+  }
+  .sx-bl .sx-pr .sx-spark { width: 22px; height: 22px; }
+  .sx-bl .sx-pr input { font-size: 18px; }
+  .sx-bl .sx-pr .sx-go { width: 50px; height: 50px; border-radius: 25px; }
+  .sx-bl .sx-pr .sx-go svg { width: 20px; height: 20px; }
+  .sx-bl .sx-err { position: absolute; left: 1120px; top: 794px; width: 300px; margin: 0; text-align: left; z-index: 7; }
 }
 
 /* ── phones: real sizes, no zoom ───────────────────────────── */
@@ -460,10 +481,6 @@
   .sx.sx-input {
     padding: 0;
   }
-  /* bottom-left variant: the copy lives outside the frame, so stack it above like before */
-  .sx-bl.sx-input { flex-direction: column; }
-  .sx-bl .sx-copy { padding: 132px 20px 0; text-align: center; }
-  .sx-bl.sx-input .sx-fr { padding-top: 24px; }
   .sx-input .sx-fr {
     width: 100%;
     zoom: 1 !important;

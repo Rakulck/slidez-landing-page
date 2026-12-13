@@ -17,8 +17,6 @@ import {
 
 /* ── Data ─────────────────────────────────────────────────────── */
 
-const CHIPS = ["Dinner date", "Office casual", "Weekend layers"];
-
 const PROMPTS = ["What are you dressing for?"];
 
 const OUTFIT_GENERATOR_HREF = "/ai-outfit-generator";
@@ -82,7 +80,7 @@ export default function AiStylistTemplate() {
         subtitle="An AI stylist suggests outfits based on your plans, style, or a look you love. Slidez builds a complete outfit with pieces you can shop from real brands."
         titleRef={heroRef}
         submitLabel="Create an Outfit"
-        chips={CHIPS}
+        chips={[]}
         prompts={PROMPTS}
         externalPrompt={handoff?.prompt}
         externalPromptKey={handoff ? 1 : 0}

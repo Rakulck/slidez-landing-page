@@ -83,22 +83,20 @@ export default function StylistToolHeroSection({
     const frame = frameRef.current;
     if (!frame || !isInput) return;
 
-    const section = frame.parentElement;
     const fit = () => {
       const w = document.documentElement.clientWidth;
       if (w <= PHONE_MAX) {
         frame.style.removeProperty("--sx-k");
-        section?.style.removeProperty("--sx-k");
         return;
       }
-      const sectionPadTop = section ? parseFloat(getComputedStyle(section).paddingTop) || 0 : 0;
+      const sectionPadTop = frame.parentElement
+        ? parseFloat(getComputedStyle(frame.parentElement).paddingTop) || 0
+        : 0;
       frame.style.setProperty("--sx-k", "1");
       const h = frame.getBoundingClientRect().height;
       const availH = Math.max(320, window.innerHeight - sectionPadTop);
       const k = Math.max(MIN_ZOOM, Math.min(1, w / FRAME_WIDTH, availH / h));
       frame.style.setProperty("--sx-k", String(k));
-      // the bottom-left copy sits outside the frame but zooms with it
-      section?.style.setProperty("--sx-k", String(k));
     };
 
     fit();
@@ -131,12 +129,11 @@ export default function StylistToolHeroSection({
             }`
       }`}
     >
-      {isInput && copyBottomLeft && header}
       <div
         ref={frameRef}
         className={isInput ? "sx-fr" : `w-full ${maxWidthClassName} mx-auto`}
       >
-        {isInput && !copyBottomLeft && header}
+        {isInput && header}
 
         <StylistTool
           externalPrompt={externalPrompt}
