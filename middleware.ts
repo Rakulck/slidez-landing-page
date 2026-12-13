@@ -70,7 +70,7 @@ function htmlToMarkdown(html: string): string {
 }
 
 // Host-based guards, independent of how a deployment was built:
-// - the live domains never serve the sample-fixture Explore gallery
+// - the live domains never serve the sample-fixture look screens (/explore/[id])
 // - anything on *.vercel.app (previews, deployment URLs) is kept out of search
 const LIVE_HOST = /^(www\.)?slidez\.social$/;
 
@@ -91,14 +91,8 @@ async function handle(request: NextRequest): Promise<NextResponse> {
   const pathname = request.nextUrl.pathname;
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
 
-  // the page and the feed behind it (/api/explore/*) go dark together
-  if (
-    LIVE_HOST.test(host) &&
-    (pathname === "/explore" ||
-      pathname.startsWith("/explore/") ||
-      pathname === "/api/explore" ||
-      pathname.startsWith("/api/explore/"))
-  ) {
+  // /explore and /api/explore/* are live; only the sample-fixture look screens stay dark
+  if (LIVE_HOST.test(host) && pathname.startsWith("/explore/")) {
     return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
   }
 

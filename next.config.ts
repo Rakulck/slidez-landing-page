@@ -14,7 +14,9 @@ const isLiveSite =
 
 const nextConfig: NextConfig = {
   env: {
-    // Explore runs on sample fixtures: keep it off the live site.
+    // The live Algolia feed (/explore, /api/explore/*) is on everywhere.
+    NEXT_PUBLIC_EXPLORE_FEED_ENABLED: "true",
+    // Sample fixtures, unapproved curated looks and /outfit-inspiration stay off the live site.
     NEXT_PUBLIC_EXPLORE_ENABLED: isLiveSite ? "false" : "true",
   },
   turbopack: {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EXPLORE_ENABLED } from "@/lib/features";
+import { EXPLORE_FEED_ENABLED } from "@/lib/features";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import ExploreClient from "@/components/explore/ExploreClient";
@@ -47,8 +47,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function ExplorePage({ searchParams }: Props) {
-  // live feed: preview only, 404 on the live site
-  if (!EXPLORE_ENABLED) notFound();
+  if (!EXPLORE_FEED_ENABLED) notFound();
 
   const p = parseExploreParams(await searchParams);
 

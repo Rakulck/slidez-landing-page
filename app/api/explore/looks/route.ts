@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { EXPLORE_ENABLED } from "@/lib/features";
+import { EXPLORE_FEED_ENABLED } from "@/lib/features";
 import { ExploreConfigError, searchLooks } from "@/lib/explore-algolia";
 import { MAX_PAGE, OCCASION_FACETS, cleanQuery, type AudienceFilter } from "@/lib/explore-search";
 
@@ -8,7 +8,7 @@ import { MAX_PAGE, OCCASION_FACETS, cleanQuery, type AudienceFilter } from "@/li
  *
  * Live outfit inspiration for /explore, read from the Algolia `inspirations` index with a scoped,
  * search-only key that stays on the server (see lib/explore-algolia.ts). Gated exactly like the
- * page: it 404s wherever /explore does.
+ * page: it 404s wherever the /explore feed is off.
  */
 
 const FOR_YOU = "For You";
@@ -22,7 +22,7 @@ const NO_STORE = "no-store";
 const SHARED = "public, max-age=60, s-maxage=300, stale-while-revalidate=600";
 
 export async function GET(request: NextRequest) {
-  if (!EXPLORE_ENABLED) return json({ error: "not_found" }, 404, NO_STORE);
+  if (!EXPLORE_FEED_ENABLED) return json({ error: "not_found" }, 404, NO_STORE);
 
   const params = request.nextUrl.searchParams;
   const occasion = params.get("o") ?? FOR_YOU;

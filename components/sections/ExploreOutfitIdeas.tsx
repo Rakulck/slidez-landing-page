@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { BROWSE_HREF, EXPLORE_ENABLED } from "@/lib/features";
+import { BROWSE_HREF, EXPLORE_FEED_ENABLED } from "@/lib/features";
 
-// Occasion shortcuts into Explore. Only rendered where /explore exists (not on the live site).
+// Occasion shortcuts into Explore. Only rendered where the /explore feed is on.
 const OCCASION_LINKS = [
   { label: "Work", href: "/explore?o=Work" },
   { label: "Date Night", href: "/explore?o=Date+Night" },
@@ -72,7 +72,7 @@ export default function ExploreOutfitIdeas() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>
-        {EXPLORE_ENABLED && (
+        {EXPLORE_FEED_ENABLED && (
           <nav aria-label="Explore by occasion" className="mt-8">
             <ul className="flex flex-wrap justify-center gap-2.5">
               {OCCASION_LINKS.map((l) => (
