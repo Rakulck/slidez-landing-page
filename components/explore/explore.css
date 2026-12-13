@@ -222,16 +222,26 @@
 .ex-tg button[aria-pressed="true"] { color: #0a0a0a; }
 
 /* grid: masonry, laid out from each image's known size, so nothing shifts as photos load */
-.ex-meta { display: flex; justify-content: center; margin: 20px 0 0; min-height: 20px; }
+.ex-meta { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 20px 0 0; min-height: 20px; }
 .ex-count {
   font: 12px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
   letter-spacing: 0.04em;
   color: #9a9892;
   text-transform: uppercase;
 }
+.ex-coll { margin: 6px 0 0; text-align: center; font-size: 14px; }
+.ex-coll a { color: #0a0a0a; font-weight: 500; text-decoration: none; border-bottom: 1px solid #0a0a0a; padding-bottom: 1px; }
+.ex-coll a:hover { color: #6b6b6b; border-color: #6b6b6b; }
 .ex-grid { position: relative; margin: 20px 0 120px; transition: opacity 0.25s ease; }
 .ex-grid[aria-busy="true"] { opacity: 0.45; }
 .ex-grid[hidden] { display: none; }
+/* before the masonry is measured (the server-rendered first batch): ordinary columns, so the photos,
+   captions and links are laid out without any script */
+.ex-grid.pre { column-count: 2; column-gap: 10px; }
+.ex-grid.pre .ex-card { position: relative; display: block; break-inside: avoid; margin-bottom: 18px; transition: none; }
+@media (min-width: 561px) { .ex-grid.pre { column-count: 3; column-gap: 16px; } .ex-grid.pre .ex-card { margin-bottom: 24px; } }
+@media (min-width: 881px) { .ex-grid.pre { column-count: 4; } }
+@media (min-width: 1181px) { .ex-grid.pre { column-count: 5; } }
 .ex-card { position: absolute; top: 0; left: 0; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
 .ex-card.off { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.2s ease, visibility 0s 0.2s; }
 .ex-card.new { opacity: 0; }
@@ -260,7 +270,11 @@
 }
 
 /* actions: shown on hover or keyboard focus; always shown where there is no hover */
-.ex-act { position: absolute; inset: 0; pointer-events: none; }
+/* the whole photo opens the look (Explore's outfit sheet); Save and the Style pill sit above it */
+.ex-open { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; border-radius: inherit; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ex .ex-open:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.ex-act { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ex-act > .ex-style:not(a) { pointer-events: none; }
 .ex-act > * { pointer-events: auto; opacity: 0; transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 .ex-card:hover .ex-act > *,
 .ex-card:focus-within .ex-act > * { opacity: 1; transform: none; }
@@ -324,6 +338,19 @@
 .ex-do { margin-top: 24px; display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap; }
 .ex-ul { border: 0; background: none; cursor: pointer; font-weight: 500; font-size: 15px; padding: 0 0 2px; border-bottom: 1px solid #0a0a0a; }
 .ex-ul:hover { color: #6b6b6b; border-color: #6b6b6b; }
+.ex-ul { display: inline-block; color: inherit; text-decoration: none; }
+.ex-ul[aria-disabled="true"] { cursor: default; color: #6b6b6b; border-color: transparent; pointer-events: none; }
+.ex-ul:disabled { cursor: default; color: #6b6b6b; border-color: transparent; }
+
+/* "Show more looks": also fires on its own as it nears the viewport */
+.ex-grid:has(+ .ex-more) { margin-bottom: 28px; }
+.ex-more { margin: 0 0 120px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; color: #6b6b6b; }
+.ex-more p { margin: 0; }
+/* The grid grows above the footer as pages arrive. With scroll anchoring on, the browser scrolls to keep
+   the footer where it was, which keeps "Show more looks" in view and pulls in every page. The masonry
+   lays itself out, so there is nothing for the browser to anchor to. */
+html:has(.ex), body:has(.ex) { overflow-anchor: none; }
+@media (max-width: 760px) { .ex-more { margin-bottom: 80px; } }
 
 @media (max-width: 1024px) { .ex-wrap { padding: 0 32px; } }
 @media (max-width: 900px) {

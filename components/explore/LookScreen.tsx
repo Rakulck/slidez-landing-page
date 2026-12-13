@@ -117,7 +117,7 @@ export default function LookScreen({ look, initialOccasion }: { look: Look; init
             <div className="lk-left" style={{ "--r": look.w / look.h } as React.CSSProperties}>
               <figure className="lk-shot">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={look.src} alt={look.caption} width={look.w} height={look.h} />
+                <img src={look.src} alt={look.alt ?? look.caption} width={look.w} height={look.h} />
               </figure>
 
               <div className="lk-pieces">

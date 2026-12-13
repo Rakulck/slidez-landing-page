@@ -1,0 +1,343 @@
+/* Explore's AI Stylist sheet. Mounted inside .ex, so type, resets, glass and focus rings come from explore.css.
+   Desktop: a centred 820px bottom sheet. Phones (<= 760px): full width. Same tokens as the rest of Explore:
+   #0a0a0a ink, #6b6b6b / #9a9892 secondary, #f4f3f0 photo wells, hairlines at 6-12% ink. */
+
+.ls-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.32);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: ls-fade 0.35s ease both;
+}
+.ls-ov[data-state="closed"] { animation: ls-fade-out 0.25s ease both; }
+
+.ls {
+  --ls-tx: -50%;
+  --ls-pad: 36px;
+  position: fixed;
+  z-index: 1001;
+  left: 50%;
+  bottom: var(--ls-kb, 0px); /* lifted above the on-screen keyboard (see useKeyboardInset) */
+  width: min(820px, calc(100% - 48px));
+  /* one steady height on desktop, so the sheet doesn't jump between the picker and the result */
+  height: min(840px, 92dvh);
+  max-height: min(92dvh, calc(var(--ls-vh, 100dvh) - 8px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.12);
+  /* --ls-dy follows the handle while it is dragged */
+  transform: translate(var(--ls-tx), var(--ls-dy, 0px));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); /* springs back if a drag is let go early */
+  animation: ls-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  outline: 0;
+  overflow: hidden;
+}
+.ls[data-drag] { transition: none; }
+.ls[data-state="closed"] { animation: ls-down 0.28s cubic-bezier(0.4, 0, 1, 1) both; }
+@keyframes ls-up { from { transform: translate(var(--ls-tx), 100%); } }
+@keyframes ls-down { from { transform: translate(var(--ls-tx), var(--ls-dy, 0px)); } to { transform: translate(var(--ls-tx), 100%); } }
+@keyframes ls-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ls-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* the handle: drag it down to dismiss */
+.ls-grab { flex: none; display: flex; justify-content: center; padding: 10px 0 2px; cursor: grab; touch-action: none; }
+.ls-grab i { width: 44px; height: 5px; border-radius: 3px; background: rgba(10, 10, 10, 0.16); }
+
+/* top bar: back (once it is styling) / the inspiration / close */
+.ls-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 28px 12px var(--ls-pad);
+  border-bottom: 1px solid rgba(10, 10, 10, 0.06);
+}
+.ls-ib {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: #0a0a0a;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.ls-ib:hover { background: #f4f3f0; }
+.ls-ib svg { width: 20px; height: 20px; }
+
+/* 1. outfit inspiration: secondary */
+.ls-insp { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.ls-insp img { flex: none; width: 36px; height: 46px; border-radius: 8px; object-fit: cover; background: #f4f3f0; }
+.ls-insp > div { min-width: 0; }
+.ls-fi { display: block; font-size: 13px; line-height: 1.2; color: #6b6b6b; }
+.ls-insp b {
+  display: block;
+  margin-top: 5px;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* scrolling body; the prompt and button below it never scroll away */
+.ls-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 var(--ls-pad) 8px;
+}
+.ls-body[data-view="pick"] { display: flex; flex-direction: column; }
+
+/* 2. choose a model */
+.ls-pick { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ls-pick-h {
+  position: absolute;
+  z-index: 7;
+  top: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+.ls-pick-h > * { pointer-events: auto; }
+.ls-pick-h h3 { font: 600 20px/1.2 var(--font-geist-sans), "Geist", sans-serif; letter-spacing: -0.025em; }
+
+/* Woman / Man */
+.ls-tg { --tw: 80px; position: relative; display: flex; flex: none; padding: 4px; border-radius: 24px; }
+.ls-knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: var(--tw);
+  height: 36px;
+  border-radius: 18px;
+  background: rgba(10, 10, 10, 0.06);
+  transform: translateX(calc(var(--i, 0) * var(--tw)));
+}
+.ls-tg button {
+  position: relative;
+  z-index: 1;
+  width: var(--tw);
+  height: 36px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  color: #6b6b6b;
+  transition: color 0.15s ease;
+}
+.ls-tg button:hover,
+.ls-tg button[aria-pressed="true"] { color: #0a0a0a; }
+@keyframes ls-knobR { 45% { transform: translateX(calc(var(--tw) * 0.35)) scaleX(1.45); } 100% { transform: translateX(var(--tw)); } }
+@keyframes ls-knobL { 0% { transform: translateX(var(--tw)); } 45% { transform: translateX(calc(var(--tw) * 0.65)) scaleX(1.45); } 100% { transform: translateX(0); } }
+.ls-tg.toR .ls-knob { animation: ls-knobR 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+.ls-tg.toL .ls-knob { animation: ls-knobL 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* the stage takes whatever height is left; --H (the model height) is worked out from it, so the
+   sheet always fits. --lsb is the room around the models, --lsx the row the upload button needs
+   under them on narrow phones. */
+.ls-stage { --lsb: 44px; --lsx: 0px; position: relative; flex: 1; min-height: 200px; container-type: size; }
+.ls-stage > * { --H: max(150px, min(calc(100cqh - var(--lsb) - var(--lsx)), 620px)); }
+.ls-vv { position: absolute; inset: 0; touch-action: pan-y; }
+.ls-m {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--lsx) + 22px);
+  /* the frame is narrower than the PNG and the image covers it, so the empty side margins are cropped
+     and the person fills the full height (contain would shrink the whole PNG to the frame's width) */
+  width: calc(var(--H) * 0.5);
+  height: var(--H);
+  margin-left: calc(var(--H) * -0.25);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1));
+  transform-origin: 50% 100%;
+  opacity: var(--o, 1);
+  z-index: var(--z, 1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+.ls-m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; pointer-events: none; -webkit-user-drag: none; }
+.ls-m.photo img { object-fit: cover; object-position: 50% 20%; border-radius: 12px; }
+.ls-m::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -10px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0));
+}
+.ls-m.photo::before { display: none; }
+.ls-m.d0 { --z: 5; cursor: default; }
+.ls-m.dp1 { --x: calc(var(--H) * 0.44); --y: calc(var(--H) * -0.09); --s: 0.72; --z: 4; }
+.ls-m.dm1 { --x: calc(var(--H) * -0.44); --y: calc(var(--H) * -0.09); --s: 0.72; --z: 4; }
+.ls-m.far { --s: 0.5; --y: calc(var(--H) * -0.2); --o: 0; pointer-events: none; }
+.ls-m:not(.d0):hover { --o: 0.85; }
+.ls-sel {
+  position: absolute;
+  left: 50%;
+  bottom: var(--lsx);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ls-sel svg { width: 15px; height: 15px; }
+/* upload: the AI Stylist hero's glass pill, on the left of the models */
+.ls-up {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--lsx) + var(--H) * 0.4);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  color: #0a0a0a;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.ls-up:hover { background: rgba(255, 255, 255, 0.9); }
+.ls-up:active { transform: scale(0.97); }
+.ls-up svg { width: 16px; height: 16px; }
+.ls-up input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ls-up:focus-within { outline: 2px solid #0a0a0a; outline-offset: 3px; }
+
+/* 3. style this look: the AI Stylist prompt (a travelling black arc), then one black button */
+@property --ls-sa { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ls-foot { flex: none; padding: 16px var(--ls-pad) calc(28px + env(safe-area-inset-bottom)); background: #fff; }
+.ls-spw {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 22px;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.03), 0 8px 8px rgba(0, 0, 0, 0.03), 0 16px 32px rgba(0, 0, 0, 0.05);
+}
+.ls-spw::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--ls-sa), #0a0a0a 0deg 30deg, rgba(10, 10, 10, 0.12) 50deg 330deg, #0a0a0a 350deg 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ls-spin 4.2s linear infinite;
+}
+.ls-spw:focus-within::before { background: #0a0a0a; animation: none; }
+@keyframes ls-spin { to { --ls-sa: 360deg; } }
+.ls-spw svg { flex: none; width: 17px; height: 17px; color: #0a0a0a; }
+.ls-sp {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 16px; /* under 16px, iOS zooms in on focus */
+  letter-spacing: -0.01em;
+  color: #0a0a0a;
+  text-overflow: ellipsis;
+}
+.ex .ls-sp:focus-visible { outline: 0; }
+.ls-sp::placeholder { color: #9a9892; }
+.ls-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 26px;
+  background: #0a0a0a;
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.ls-go:hover { opacity: 0.85; }
+.ls-go:active { transform: scale(0.99); }
+.ex .ls-go:focus-visible { outline-offset: 3px; border-radius: 26px; }
+
+/* ===== loading + result: the AI Stylist's own screens, inside the sheet ===== */
+.ls-run { position: relative; min-height: 360px; padding-top: 8px; }
+.ls-run[data-flow="input"] .ls-tool { display: none; } /* its own input screen is replaced by the picker above */
+.ls-starting { padding: 120px 0; text-align: center; font-size: 15px; color: #6b6b6b; }
+
+/* ===== phones ===== */
+@media (max-width: 760px) {
+  .ls {
+    --ls-tx: 0px;
+    --ls-pad: 20px;
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-height: min(94dvh, calc(var(--ls-vh, 100dvh) - 4px));
+    border-radius: 22px 22px 0 0;
+  }
+  .ls-top { padding: 4px 12px 10px 20px; }
+  .ls-body { padding-bottom: 6px; }
+  .ls-foot { padding: 10px var(--ls-pad) calc(14px + env(safe-area-inset-bottom)); }
+  .ls-spw { height: 56px; padding: 0 18px; }
+  .ls-go { height: 52px; }
+  /* the sheet is as tall as its content here, so the stage gets a height of its own: what the screen has left */
+  .ls-pick { flex: none; }
+  .ls-pick-h { position: static; margin-top: 16px; pointer-events: auto; }
+  .ls-stage {
+    --lsb: 30px;
+    flex: none;
+    height: min(calc(500px + var(--lsb) + var(--lsx)), max(250px, calc(var(--ls-vh, 100dvh) - 320px - var(--lsx))));
+  }
+  .ls-stage > * { --H: max(150px, min(calc(100cqh - var(--lsb) - var(--lsx)), 500px)); }
+}
+/* narrow phones: the upload button moves under the models */
+@media (max-width: 480px) {
+  .ls-stage { --lsx: 52px; }
+  .ls-up { left: 50%; bottom: 0; transform: translateX(-50%); }
+  .ls-up:active { transform: translateX(-50%) scale(0.97); }
+  .ls-pick-h h3 { font-size: 18px; }
+  .ls-tg { --tw: 66px; }
+  .ls-tg button { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ls, .ls-ov { animation: none !important; transition: none; }
+  .ls-m { transition: none; }
+  .ls-spw::before { animation: none; }
+}
