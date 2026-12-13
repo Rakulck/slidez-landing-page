@@ -51,14 +51,14 @@ const chip = (id: string, alt: string): Piece => ({
 
 const OFFICE_LOOK: HwsLook = {
   swatches: SWATCHES,
-  colorDot: [693, 477],
-  fitX: [579, 599],
+  colorDot: [690, 478],
+  fitX: [563, 585],
   fits: [
-    [531, 608],
-    [616, 719],
+    [538, 624],
+    [633, 748],
   ],
   layerFrom: [915, 417],
-  layerDot: [768, 362],
+  layerDot: [773, 350],
   pieceKind: "flat",
   pieces: [
     { src: "/how-we-style/coat.webp", alt: "Black wool coat" },
@@ -356,9 +356,9 @@ export const HowWeStyleOverlay = forwardRef<
         <img
           ref={fallbackModelRef}
           className="hws-ov-model"
-          src="/hero-carousel/onboarding_ai_stylist_model.webp"
-          width={444}
-          height={788}
+          src="/hero-carousel/onboarding_ai_stylist_model_hero.webp"
+          width={840}
+          height={1300}
           alt=""
           aria-hidden="true"
           decoding="async"
