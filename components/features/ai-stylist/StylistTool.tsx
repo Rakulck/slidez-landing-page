@@ -604,6 +604,15 @@ type StylistToolProps = {
   externalGender?: Gender;
   /** Applied with externalPrompt: the visitor's photo (data URL), put in front on the hero stage. */
   externalPhoto?: string;
+  /** Applied with externalGender: which of that gender's models goes in front (defaults to the first). */
+  externalModelId?: string;
+  /** Start styling as soon as the external prompt is applied, without a tap on the prompt's button. */
+  autoStart?: boolean;
+  /**
+   * Keep the finished result in storage so a reload brings it back (default). Embedded uses,
+   * like the Explore sheet, turn this off so one look's result never shows up for another.
+   */
+  persistResult?: boolean;
   /** Override the submit button label. Defaults to "Generate Outfit Ideas". */
   submitLabel?: string;
   /** Override the chip set. Defaults to DEFAULT_CHIPS. */
@@ -685,6 +694,9 @@ export default function StylistTool({
   externalPromptKey,
   externalGender,
   externalPhoto,
+  externalModelId,
+  autoStart = false,
+  persistResult = true,
   submitLabel = "Generate Outfit Ideas",
   chips = DEFAULT_CHIPS,
   prompts = DEFAULT_PROMPTS,
@@ -732,6 +744,8 @@ export default function StylistTool({
   const photoFileRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const tryOnRunSeqRef = useRef(0);
+  const [autoGo, setAutoGo] = useState(0);
+  const autoStartedRef = useRef(0);
   const [pickerSelectedId, setPickerSelectedId] = useState<string | null>(
     heroStage ? STAGE_MODELS.Women[0].id : alwaysShowPicker ? "model-brown-w" : null
   );
@@ -750,6 +764,7 @@ export default function StylistTool({
 
   // Restore active try-on result across page reloads
   useEffect(() => {
+    if (!persistResult) return;
     const saved = loadTryOnFromStorage();
     if (
       !saved ||
@@ -904,7 +919,7 @@ export default function StylistTool({
     setPendingResults(null);
 
     const itemsToPersist = productsToSave ?? productItems;
-    saveTryOnToStorage({
+    if (persistResult) saveTryOnToStorage({
       query: (query || input).trim(),
       gender,
       tryOnFinalImageUrl: finalImageUrl,
@@ -962,7 +977,7 @@ export default function StylistTool({
     setChipResults(null);
     setActiveChip(null);
     if (externalGender) {
-      const model = STAGE_MODELS[externalGender][0];
+      const model = STAGE_MODELS[externalGender].find((m) => m.id === externalModelId) ?? STAGE_MODELS[externalGender][0];
       setGender(externalGender);
       setStageUpload(null);
       setPickerSelectedId(model?.id ?? null);
@@ -975,9 +990,18 @@ export default function StylistTool({
       setPickerSelectedSrc(externalPhoto);
       setSelectedModelSrc(externalPhoto);
     }
-    setTimeout(() => inputRef.current?.focus(), 50);
+    if (autoStart) setAutoGo(externalPromptKey ?? 1);
+    else setTimeout(() => inputRef.current?.focus(), 50);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [externalPromptKey]);
+
+  // autoStart: runs once the external prompt, model and photo above have all landed in state
+  useEffect(() => {
+    if (!autoGo || autoStartedRef.current === autoGo) return;
+    autoStartedRef.current = autoGo;
+    handleLightCTA();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoGo]);
 
 
   const handleChip = (chip: string) => {
