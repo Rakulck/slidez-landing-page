@@ -1418,6 +1418,16 @@ export default function StylistTool({
     setWtwCinematicActive(false);
   }, []);
 
+  /** Runs the same prompt on the same person again. */
+  const handleRetry = () => {
+    const modelSrc = pickerSelectedSrc ?? selectedModelSrc ?? WTW_PICKER_MODELS[gender][0]?.src;
+    if (!modelSrc || !(query || input).trim()) return;
+    trackWebEvent("try_on_retried");
+    setProductItems([]);
+    setTryOnError(null);
+    void handleModelPick(gender, modelSrc);
+  };
+
   const handleReset = () => {
     clearTryOnFromStorage();
     trackWebEvent("try_on_restarted");
@@ -1833,9 +1843,7 @@ export default function StylistTool({
           className={`relative w-full ${
             wtwShowLoading
               ? "flex items-center justify-center w-full min-h-[min(560px,calc(100vh-220px))]"
-              : wtwShowResult
-                ? "min-h-[640px] pt-2"
-                : ""
+              : ""
           }`}
         >
           <AnimatePresence mode="wait">
@@ -1892,6 +1900,7 @@ export default function StylistTool({
                   productItems={productItems}
                   tryOnError={tryOnError}
                   onRestart={handleReset}
+                  onRetry={handleRetry}
                   isGated={showAuthGate}
                   onSignIn={handleGateSignIn}
                   gateBusy={gateBusy}

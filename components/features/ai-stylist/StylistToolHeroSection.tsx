@@ -122,16 +122,18 @@ export default function StylistToolHeroSection({
       className={
         isInput
           ? `sx sx-input relative ${large ? "sx-lg" : ""} ${copyBottomLeft ? "sx-bl" : ""}`
-          : `relative bg-white text-[#0a0a0a] flex flex-col items-center text-center px-4 sm:px-6 ${
+          : `relative bg-white text-[#0a0a0a] flex flex-col items-center text-center px-5 sm:px-8 lg:px-16 ${
               flowScreen === "loading"
                 ? "min-h-[calc(100vh-72px)] justify-center py-20 pb-16"
-                : "pt-28 pb-16 min-h-[920px]"
+                : "wr-hero pt-[84px] pb-16"
             }`
       }
     >
       <div
         ref={frameRef}
-        className={isInput ? "sx-fr" : `w-full ${maxWidthClassName} mx-auto`}
+        className={
+          isInput ? "sx-fr" : `w-full ${flowScreen === "result" ? "max-w-[1072px]" : maxWidthClassName} mx-auto`
+        }
       >
         {isInput && header}
 

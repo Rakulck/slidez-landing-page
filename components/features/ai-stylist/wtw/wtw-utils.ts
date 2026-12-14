@@ -13,7 +13,8 @@ export function clamp01(x: number): number {
   return Math.max(0, Math.min(1, x));
 }
 
-export function occasionFromPrompt(prompt: string): string {
+/** The occasion named in the prompt, or null when it names none we know. */
+export function occasionFromPrompt(prompt: string): string | null {
   const p = (prompt || "").toLowerCase();
   if (/office|work|interview|meeting/.test(p)) return "Office";
   if (/party|club|night out/.test(p)) return "Party";
@@ -21,7 +22,8 @@ export function occasionFromPrompt(prompt: string): string {
   if (/winter|cold|snow/.test(p)) return "Winter";
   if (/casual|everyday|relaxed/.test(p)) return "Casual";
   if (/brunch|sunday/.test(p)) return "Brunch";
-  return "Date night";
+  if (/date|romantic|anniversary/.test(p)) return "Date night";
+  return null;
 }
 
 export function mapTryOnStageToPhase(tryOnStage: string | null): number {
