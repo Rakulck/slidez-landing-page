@@ -119,15 +119,15 @@ export default function StylistToolHeroSection({
       ref={sectionRef}
       data-nav-theme="light-bg"
       aria-label={ariaLabel}
-      className={`sx relative ${large ? "sx-lg" : ""} ${copyBottomLeft ? "sx-bl" : ""} ${
+      className={
         isInput
-          ? "sx-input"
-          : `flex flex-col items-center text-center px-4 sm:px-6 ${
+          ? `sx sx-input relative ${large ? "sx-lg" : ""} ${copyBottomLeft ? "sx-bl" : ""}`
+          : `relative bg-white text-[#0a0a0a] flex flex-col items-center text-center px-4 sm:px-6 ${
               flowScreen === "loading"
                 ? "min-h-[calc(100vh-72px)] justify-center py-20 pb-16"
                 : "pt-28 pb-16 min-h-[920px]"
             }`
-      }`}
+      }
     >
       <div
         ref={frameRef}

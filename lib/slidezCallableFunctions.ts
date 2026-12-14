@@ -124,7 +124,7 @@ export async function executeMultiItemTryOnCallable(args: {
   userImageUrl?: string;
   userMimeType?: string;
 }): Promise<unknown> {
-  const callable = httpsCallable(functions, "executeMultiItemTryOn", { timeout: 300_000 });
+  const callable = httpsCallable(functions, "executeOutfitTryOnGrid", { timeout: 300_000 });
   const res = await callable(args);
   return res.data as unknown;
 }
@@ -156,6 +156,10 @@ export async function fetchImageBase64(src: string): Promise<{ imageBase64: stri
  * Note: executeMultiItemTryOn also accepts userImageBase64 directly for guest users.
  */
 export async function setupPersonPhoto(userId: string, imageBase64: string, mimeType: string): Promise<void> {
+  // Guest (anonymous) users do not have Storage write permission under tryon_stylist/{userId};
+  // executeOutfitTryOnGrid receives userImageBase64 directly in the callable payload.
+  if (auth.currentUser?.isAnonymous) return;
+
   try {
     const ext = mimeType.split("/")[1]?.split(";")[0] ?? "jpg";
     const storageRef = ref(storage, `tryon_stylist/${userId}/person_photo.${ext}`);

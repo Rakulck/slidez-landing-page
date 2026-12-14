@@ -1215,13 +1215,22 @@ export default function StylistTool({
         userProvidedItems: args.userProvidedItems,
         userImageBase64: personBase64,
         userMimeType: personMime,
-      })) as { finalImageUrl?: unknown; itemResults?: unknown[] };
+      })) as Record<string, unknown> | null;
 
       if (runSeq !== tryOnRunSeqRef.current) return;
 
-      const finalImageUrl = typeof tryOn.finalImageUrl === "string" ? tryOn.finalImageUrl : null;
+      const rawFinalImageUrl =
+        tryOn?.finalImageUrl ??
+        tryOn?.imageUrl ??
+        tryOn?.gridImageUrl ??
+        tryOn?.resultImageUrl;
+      const finalImageUrl = typeof rawFinalImageUrl === "string" ? rawFinalImageUrl : null;
 
-      const itemResults: unknown[] = Array.isArray(tryOn.itemResults) ? tryOn.itemResults : [];
+      const itemResults: unknown[] = Array.isArray(tryOn?.itemResults) ? tryOn.itemResults : [];
+
+      if (!finalImageUrl && typeof tryOn?.errorMessage === "string" && tryOn.errorMessage.trim()) {
+        throw new Error(tryOn.errorMessage.trim());
+      }
 
       const cards: TryOnCard[] = itemResults
         .map((it) => {

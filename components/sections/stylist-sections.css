@@ -12,9 +12,9 @@
 @media (max-width:760px){
 .ais .lead{font-size:16px;line-height:24px}
 }
-.sx{max-width:1440px;margin:0 auto;padding:0 64px}
-.sx a{color:#0a0a0a;text-decoration:none}
-.sx a.btn{color:#fff}
+.ais.sx{max-width:1440px;margin:0 auto;padding:0 64px}
+.ais.sx a{color:#0a0a0a;text-decoration:none}
+.ais.sx a.btn{color:#fff}
 .sx .what+section.blk{padding-top:0}
 .sx .shd{text-align:center}
 .sx .shd h2{margin-top:20px}
@@ -85,7 +85,7 @@
 .sx .rel a:hover svg{transform:translateX(6px)}
 .sx .rel a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 @media (max-width:1024px){
-.sx{padding:0 32px}
+.ais.sx{padding:0 32px}
 .sx .what .st{font-size:28px}
 .sx .qa{grid-template-columns:1fr;gap:40px}
 .sx .qa .shd{position:static;text-align:center}
@@ -96,7 +96,7 @@
 .sx .cta .mdl{display:none}
 }
 @media (max-width:760px){
-.sx{padding:0 20px}
+.ais.sx{padding:0 20px}
 .sx section.blk,.sx .what{padding:80px 0}
 .sx h2{font-size:34px}
 .sx .what .st{font-size:22px;line-height:1.4}

@@ -1,7 +1,7 @@
 import { initializeAppCheck, ReCaptchaV3Provider, type AppCheck } from "firebase/app-check";
 import { firebaseApp } from "@/lib/firebaseClient";
 
-const g = globalThis as typeof globalThis & { __slidezAppCheckInit?: Promise<AppCheck> };
+const g = globalThis as typeof globalThis & { __slidezAppCheckInit?: Promise<AppCheck | null> };
 
 function isLocalDev() {
   if (typeof window === "undefined") return false;
@@ -11,18 +11,22 @@ function isLocalDev() {
 
 // Initializes Firebase App Check so callable functions are able to obtain a token.
 // Without App Check, HTTPS callable requests can be rejected before a network call is made.
-export async function initFirebaseAppCheck(): Promise<AppCheck> {
+export async function initFirebaseAppCheck(): Promise<AppCheck | null> {
   if (g.__slidezAppCheckInit) return g.__slidezAppCheckInit;
 
   g.__slidezAppCheckInit = (async () => {
     const debugMode = isLocalDev();
-
-    // In local dev, enable debug token mode so App Check can work without real attestation.
-    if (isLocalDev()) {
-      (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: boolean | string }).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-    }
-
+    const debugToken = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_DEBUG_TOKEN;
     const siteKey = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY;
+
+    // In local dev, only initialize App Check when an explicit registered debug token is provided.
+    // Setting FIREBASE_APPCHECK_DEBUG_TOKEN = true without registering the generated token in the
+    // Firebase Console causes 403 appCheck/fetch-status-error spam on every Auth/Storage/Functions call.
+    if (debugMode) {
+      if (!debugToken) return null;
+      (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: boolean | string }).FIREBASE_APPCHECK_DEBUG_TOKEN =
+        debugToken;
+    }
 
     if (!siteKey && !debugMode) {
       throw new Error(

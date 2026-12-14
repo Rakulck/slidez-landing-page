@@ -144,7 +144,7 @@ export default function WtwResult({
           />
         )}
 
-        {!isGated && (
+        {!isGated && tryOnFinalImageUrl && (
           <span className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-white bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 shadow-lg whitespace-nowrap">
             Try-on render · {modelName}
           </span>
