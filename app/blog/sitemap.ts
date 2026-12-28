@@ -57,6 +57,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog/how-to-choose-accessories-for-an-outfit", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/blog/business-casual-dress-code", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/blog/how-to-style-sneakers", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/blog/create-multiple-outfits-from-few-pieces", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/blog/new-years-eve-outfit-ideas", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/blog/new-years-eve-dresses", priority: 0.8, changeFrequency: "monthly" as const },
   ];
 
   return blogRoutes.map((route) => ({

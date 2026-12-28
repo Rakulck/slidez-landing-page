@@ -16,6 +16,33 @@ export type BlogPost = {
 /** Newest first. The first post leads the page. */
 export const POSTS: BlogPost[] = [
   {
+    href: "/blog/new-years-eve-dresses",
+    category: "Style Guide",
+    date: "December 2026",
+    title: "New Year's Eve Dresses: Styles to Wear",
+    excerpt: "New Year's Eve dresses for every party: how to choose mini, midi, or maxi, sequin and elegant styles, the best colors and fabrics, and what shoes to wear.",
+    image: "/new-years-eve-dresses.jpg",
+    alt: "Woman in a strapless red New Year's Eve evening dress standing against a shimmering silver sequin mirror wall",
+  },
+  {
+    href: "/blog/new-years-eve-outfit-ideas",
+    category: "Style Guide",
+    date: "December 2026",
+    title: "New Year's Eve Outfit Ideas: What to Wear",
+    excerpt: "New Year's Eve outfit ideas for women and men: glamorous party looks, casual house party outfits, dinner date ideas, and the best colors and fabrics.",
+    image: "/new-years-eve-outfit-ideas.jpg",
+    alt: "New Year's Eve Outfit Ideas: What to Wear",
+  },
+  {
+    href: "/blog/create-multiple-outfits-from-few-pieces",
+    category: "Style Guide",
+    date: "December 2026",
+    title: "How to Create Multiple Outfits From Few Pieces",
+    excerpt: "How to create multiple outfits with a few essential clothing pieces: which basics work together, how to mix and match, and how to restyle for any occasion.",
+    image: "/create-multiple-outfits-from-few-pieces.jpg",
+    alt: "How to Create Multiple Outfits From Few Pieces",
+  },
+  {
     href: "/blog/how-to-style-sneakers",
     category: "Style Guide",
     date: "December 2026",
