@@ -699,3 +699,51 @@ export function imageSources(src: string): { srcSet?: string } {
   if (!m) return {};
   return { srcSet: [236, 474, 736].map((w) => `${m[1]}${w}x${m[2]} ${w}w`).join(", ") };
 }
+
+/* ── feed rotation & seeded shuffle (mirrors mobile inspiration_feed_utils.dart) ── */
+
+/** UTC calendar-day seed (YYYYMMDD) so the server-rendered Explore feed rotates once per day. */
+export function exploreDailySeed(now: Date = new Date()): number {
+  return now.getUTCFullYear() * 10000 + (now.getUTCMonth() + 1) * 100 + now.getUTCDate();
+}
+
+/** Deterministic 31-bit seed for one Explore view + page + session refresh nonce. */
+export function exploreFeedRotationSeed({
+  daySeed,
+  refreshNonce,
+  occasion,
+  audience,
+  page = 0,
+}: {
+  daySeed: number;
+  refreshNonce: number;
+  occasion: string;
+  audience: AudienceFilter;
+  page?: number;
+}): number {
+  const key = `${daySeed}|${refreshNonce}|${occasion || "For You"}|${audience}|${page}`;
+  let hash = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    hash ^= key.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash & 0x7fffffff) || 1;
+}
+
+/** Deterministic Fisher-Yates shuffle matching the mobile app's LCG PRNG. */
+export function applySeededShuffle<T>(items: readonly T[], seed: number): T[] {
+  if (items.length <= 1) return [...items];
+  const result = [...items];
+  let state = (seed & 0x7fffffff) || 1;
+  const next = () => {
+    state = (Math.imul(1103515245, state) + 12345) & 0x7fffffff;
+    return state;
+  };
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = next() % (i + 1);
+    const tmp = result[i];
+    result[i] = result[j];
+    result[j] = tmp;
+  }
+  return result;
+}

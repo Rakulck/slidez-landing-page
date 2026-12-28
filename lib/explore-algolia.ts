@@ -12,28 +12,37 @@
  * The key is checked before first use and refused unless it is provably scoped. An admin key, or
  * the unrestricted search key the mobile app ships, will not pass. There is no fallback to either.
  */
+import { unstable_cache } from "next/cache";
 import {
   buildRequests,
+  cleanQuery,
   hitToLook,
   mergePages,
   type AlgoliaHit,
   type AlgoliaPage,
   type AlgoliaRequest,
+  type AudienceFilter,
   type ExploreLook,
   type ExploreQuery,
 } from "./explore-search";
 
+export const EXPLORE_CACHE_TTL_SECONDS = 300;
+
 export class ExploreConfigError extends Error {
-  constructor(message: string, readonly missing: string[] = []) {
+  readonly missing: string[];
+  constructor(message: string, missing: string[] = []) {
     super(message);
     this.name = "ExploreConfigError";
+    this.missing = missing;
   }
 }
 
 export class ExploreUpstreamError extends Error {
-  constructor(message: string, readonly status?: number) {
+  readonly status?: number;
+  constructor(message: string, status?: number) {
     super(message);
     this.name = "ExploreUpstreamError";
+    this.status = status;
   }
 }
 
@@ -153,44 +162,74 @@ function assertScopedKey(cfg: Config): Promise<void> {
 
 /* ── search ──────────────────────────────────────────────────── */
 
-async function runRequest(cfg: Config, req: AlgoliaRequest): Promise<AlgoliaPage> {
-  const res = await algoliaFetch(cfg, `/1/indexes/${encodeURIComponent(cfg.index)}/query`, {
+const ATTRIBUTES_TO_RETRIEVE = [
+  "objectID",
+  "imageUrl",
+  "imageWidth",
+  "imageHeight",
+  "title",
+  "outfitPairTitle",
+  "imageAlt",
+  "outfitFormula",
+  "stylingSummary",
+  "outfitAudience",
+  "gender",
+  "season",
+  "tags",
+];
+
+function buildAlgoliaQueryParams(req: AlgoliaRequest) {
+  return {
+    query: req.query,
+    filters: req.filters,
+    page: req.page,
+    hitsPerPage: req.hitsPerPage,
+    attributesToRetrieve: ATTRIBUTES_TO_RETRIEVE,
+    attributesToHighlight: [],
+    typoTolerance: "min",
+    removeWordsIfNoResults: "none",
+    analytics: false,
+  };
+}
+
+function normalizePage(json: Partial<AlgoliaPage> | undefined, fallbackHitsPerPage: number): AlgoliaPage {
+  return {
+    hits: Array.isArray(json?.hits) ? json.hits : [],
+    nbHits: Number(json?.nbHits) || 0,
+    nbPages: Number(json?.nbPages) || 0,
+    page: Number(json?.page) || 0,
+    hitsPerPage: Number(json?.hitsPerPage) || fallbackHitsPerPage,
+  };
+}
+
+async function runRequests(cfg: Config, requests: AlgoliaRequest[]): Promise<AlgoliaPage[]> {
+  if (requests.length === 0) return [];
+  if (requests.length === 1) {
+    const req = requests[0];
+    const res = await algoliaFetch(cfg, `/1/indexes/${encodeURIComponent(cfg.index)}/query`, {
+      method: "POST",
+      body: buildAlgoliaQueryParams(req),
+    });
+    if (!res.ok) throw new ExploreUpstreamError(`Algolia responded ${res.status}`, res.status);
+    const json = (await res.json()) as Partial<AlgoliaPage>;
+    return [normalizePage(json, req.hitsPerPage)];
+  }
+
+  // Bundle multi-audience queries (e.g. default womenswear+unisex + menswear) into one Algolia
+  // multipleQueries call so one page render/API call sends a single HTTP request.
+  const res = await algoliaFetch(cfg, `/1/indexes/*/queries`, {
     method: "POST",
     body: {
-      query: req.query,
-      filters: req.filters,
-      page: req.page,
-      hitsPerPage: req.hitsPerPage,
-      attributesToRetrieve: [
-        "objectID",
-        "imageUrl",
-        "imageWidth",
-        "imageHeight",
-        "title",
-        "outfitPairTitle",
-        "imageAlt",
-        "outfitFormula",
-        "stylingSummary",
-        "outfitAudience",
-        "gender",
-        "season",
-        "tags",
-      ],
-      attributesToHighlight: [],
-      typoTolerance: "min",
-      removeWordsIfNoResults: "none",
-      analytics: false,
+      requests: requests.map((req) => ({
+        indexName: cfg.index,
+        ...buildAlgoliaQueryParams(req),
+      })),
     },
   });
   if (!res.ok) throw new ExploreUpstreamError(`Algolia responded ${res.status}`, res.status);
-  const json = (await res.json()) as Partial<AlgoliaPage>;
-  return {
-    hits: Array.isArray(json.hits) ? json.hits : [],
-    nbHits: Number(json.nbHits) || 0,
-    nbPages: Number(json.nbPages) || 0,
-    page: Number(json.page) || 0,
-    hitsPerPage: Number(json.hitsPerPage) || req.hitsPerPage,
-  };
+  const json = (await res.json()) as { results?: Partial<AlgoliaPage>[] };
+  const results = Array.isArray(json.results) ? json.results : [];
+  return requests.map((req, i) => normalizePage(results[i], req.hitsPerPage));
 }
 
 const LOOK_ATTRIBUTES = [
@@ -198,11 +237,7 @@ const LOOK_ATTRIBUTES = [
   "outfitFormula", "stylingSummary", "outfitAudience", "gender", "season", "tags", "active", "eligible",
 ];
 
-/** One look by its record id, for /explore?look=. Hidden or unknown records come back as null. */
-export async function getLookById(id: string): Promise<ExploreLook | null> {
-  if (!id || id.length > 200) return null;
-  const cfg = readConfig();
-  await assertScopedKey(cfg);
+async function fetchLookByIdUncached(cfg: Config, id: string): Promise<ExploreLook | null> {
   const res = await algoliaFetch(
     cfg,
     `/1/indexes/${encodeURIComponent(cfg.index)}/${encodeURIComponent(id)}?attributesToRetrieve=${LOOK_ATTRIBUTES.join(",")}`,
@@ -216,13 +251,99 @@ export async function getLookById(id: string): Promise<ExploreLook | null> {
   return hitToLook(hit);
 }
 
+const cachedGetLookById = unstable_cache(
+  async (appId: string, index: string, id: string): Promise<ExploreLook | null> => {
+    const cfg = readConfig();
+    if (cfg.appId !== appId || cfg.index !== index) {
+      throw new ExploreConfigError("Algolia configuration mismatch");
+    }
+    return fetchLookByIdUncached(cfg, id);
+  },
+  ["explore-look-v1"],
+  { revalidate: EXPLORE_CACHE_TTL_SECONDS, tags: ["explore-looks"] }
+);
+
+/** One look by its record id, for /explore?look=. Hidden or unknown records come back as null. */
+export async function getLookById(id: string): Promise<ExploreLook | null> {
+  const trimmed = id.trim();
+  if (!trimmed || trimmed.length > 200) return null;
+  const cfg = readConfig();
+  await assertScopedKey(cfg);
+  try {
+    return await cachedGetLookById(cfg.appId, cfg.index, trimmed);
+  } catch (err) {
+    if (err instanceof Error && err.message.includes("incrementalCache")) {
+      return fetchLookByIdUncached(cfg, trimmed);
+    }
+    throw err;
+  }
+}
+
 export type LookPageResult = { looks: ExploreLook[]; total: number; page: number; hasMore: boolean };
 
-/** One page of live looks for the given filters. */
+export function normalizeExploreQuery(query: ExploreQuery): ExploreQuery {
+  return {
+    q: cleanQuery(query.q),
+    occasion: query.occasion,
+    audience: query.audience,
+    page: query.page,
+  };
+}
+
+export function getSearchCacheKeyParts(appId: string, index: string, query: ExploreQuery): string[] {
+  const normalized = normalizeExploreQuery(query);
+  return [appId, index, normalized.q, normalized.occasion, normalized.audience, String(normalized.page)];
+}
+
+async function fetchSearchLooksUncached(cfg: Config, query: ExploreQuery): Promise<LookPageResult> {
+  const pages = await runRequests(cfg, buildRequests(query));
+  const { looks, total, hasMore } = mergePages(pages);
+  return { looks, total, page: query.page, hasMore };
+}
+
+const cachedSearchLooks = unstable_cache(
+  async (appId: string, index: string, q: string, occasion: string, audience: AudienceFilter, page: number): Promise<LookPageResult> => {
+    const cfg = readConfig();
+    if (cfg.appId !== appId || cfg.index !== index) {
+      throw new ExploreConfigError("Algolia configuration mismatch");
+    }
+    return fetchSearchLooksUncached(cfg, { q, occasion, audience, page });
+  },
+  ["explore-search-v1"],
+  { revalidate: EXPLORE_CACHE_TTL_SECONDS, tags: ["explore-looks"] }
+);
+
+const inFlightSearches = new Map<string, Promise<LookPageResult>>();
+
+/** One page of live looks for the given filters, cached across requests for 5 minutes. */
 export async function searchLooks(query: ExploreQuery): Promise<LookPageResult> {
   const cfg = readConfig();
   await assertScopedKey(cfg);
-  const pages = await Promise.all(buildRequests(query).map((req) => runRequest(cfg, req)));
-  const { looks, total, hasMore } = mergePages(pages);
-  return { looks, total, page: query.page, hasMore };
+  const normalized = normalizeExploreQuery(query);
+  const key = getSearchCacheKeyParts(cfg.appId, cfg.index, normalized).join("\0");
+  const existing = inFlightSearches.get(key);
+  if (existing) return existing;
+
+  const run = (async () => {
+    try {
+      return await cachedSearchLooks(
+        cfg.appId,
+        cfg.index,
+        normalized.q,
+        normalized.occasion,
+        normalized.audience,
+        normalized.page
+      );
+    } catch (err) {
+      if (err instanceof Error && err.message.includes("incrementalCache")) {
+        return fetchSearchLooksUncached(cfg, normalized);
+      }
+      throw err;
+    } finally {
+      inFlightSearches.delete(key);
+    }
+  })();
+
+  inFlightSearches.set(key, run);
+  return run;
 }

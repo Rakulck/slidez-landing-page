@@ -14,7 +14,12 @@ import {
   type Look,
   type LookFilters,
 } from "@/lib/explore-looks";
-import { exploreHref } from "@/lib/explore-search";
+import {
+  applySeededShuffle,
+  exploreDailySeed,
+  exploreFeedRotationSeed,
+  exploreHref,
+} from "@/lib/explore-search";
 import { matchCollection } from "@/lib/collections";
 import { LookCard, useSavedLooks } from "./LookCard";
 import LookSheet from "./LookSheet";
@@ -30,6 +35,7 @@ const AUDIENCES: { value: LookFilters["audience"]; label: string }[] = [
 const CARD_SIZES = "(min-width: 1180px) 19vw, (min-width: 880px) 24vw, (min-width: 560px) 32vw, 48vw";
 const EAGER_CARDS = 6;
 const SKELETON_RATIOS = [1.6, 1.25, 2, 1.4, 1.8, 1.1, 1.5, 2, 1.3, 1.7];
+const REFRESH_NONCE_KEY = "slidez.explore.refresh";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -136,6 +142,59 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
   const moreRef = useRef<HTMLDivElement>(null);
   const hasRun = useRef(false);
   const debounce = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const refreshNonceRef = useRef(0);
+  const daySeedRef = useRef(0);
+
+  const orderBrowseLooks = useCallback((looks: Look[], filters: LookFilters, page: number): Look[] => {
+    if (filters.q) return looks;
+    const daySeed = daySeedRef.current || exploreDailySeed();
+    return applySeededShuffle(
+      looks,
+      exploreFeedRotationSeed({
+        daySeed,
+        refreshNonce: refreshNonceRef.current,
+        occasion: filters.occasion,
+        audience: filters.audience,
+        page,
+      })
+    );
+  }, []);
+
+  /* Detect browser refresh via sessionStorage + Navigation Timing after hydration so SSR matches
+     the initial client pass, then reshuffle the already-seeded looks in memory without refetching. */
+  useEffect(() => {
+    const daySeed = exploreDailySeed();
+    daySeedRef.current = daySeed;
+    let nonce = 0;
+    try {
+      const raw = sessionStorage.getItem(REFRESH_NONCE_KEY);
+      const base = raw !== null && Number.isFinite(Number(raw)) && Number(raw) >= 0 ? Math.floor(Number(raw)) : 0;
+      const nav = performance.getEntriesByType?.("navigation")?.[0] as PerformanceNavigationTiming | undefined;
+      const isReloadOrRevisit = nav?.type === "reload" || (raw !== null && nav?.type !== "back_forward");
+      nonce = isReloadOrRevisit ? base + 1 : base;
+      sessionStorage.setItem(REFRESH_NONCE_KEY, String(nonce));
+    } catch {
+      /* storage unavailable */
+    }
+    refreshNonceRef.current = nonce;
+
+    const sd = seedRef.current;
+    if (nonce > 0 && sd.seed && !sd.seed.filters.q && sd.seed.looks.length > 1) {
+      const shuffled = applySeededShuffle(
+        sd.seed.looks,
+        exploreFeedRotationSeed({
+          daySeed,
+          refreshNonce: nonce,
+          occasion: sd.seed.filters.occasion,
+          audience: sd.seed.filters.audience,
+          page: sd.seed.page,
+        })
+      );
+      const ids = shuffled.map((l) => l.id);
+      shownRef.current = ids;
+      setShownIds(ids);
+    }
+  }, []);
 
   /* fetch the first page whenever a filter changes; the grid only dims if a fetch is slow */
   useEffect(() => {
@@ -177,7 +236,8 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
       .then((res) => {
         if (my !== reqId.current) return;
         clearTimeout(slow);
-        const ids = res.looks.map((l) => l.id);
+        const ordered = orderBrowseLooks(res.looks, filters, 0);
+        const ids = ordered.map((l) => l.id);
         setCatalog((prev) => {
           // keep what was just on screen so it can fade out; anything older is dropped
           const next = new Map<string, Look>();
@@ -185,7 +245,7 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
             const old = prev.get(id);
             if (old) next.set(id, old);
           });
-          res.looks.forEach((l) => {
+          ordered.forEach((l) => {
             const old = prev.get(l.id);
             next.set(l.id, old?.sized ? { ...l, w: old.w, h: old.h, sized: true } : l);
           });
@@ -229,7 +289,8 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
       .then((res) => {
         if (my !== reqId.current) return;
         const have = new Set(shownRef.current);
-        const fresh = res.looks.filter((l) => !have.has(l.id));
+        const ordered = orderBrowseLooks(res.looks, filtersRef.current, page);
+        const fresh = ordered.filter((l) => !have.has(l.id));
         setCatalog((prev) => {
           const next = new Map(prev);
           fresh.forEach((l) => {
@@ -510,7 +571,7 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
                 style={{ width: b.w, height: b.h, transform: `translate(${b.x}px, ${b.y}px)` }}
               />
             ))}
-          {[...catalog.values()].map((look) => {
+          {[...shownLooks, ...[...catalog.values()].filter((l) => !shownSet.has(l.id))].map((look) => {
             const pos = masonry.pos.get(look.id);
             const fromServer = seedIds.current.has(look.id);
             return (

@@ -6,7 +6,13 @@ import Footer from "@/components/sections/Footer";
 import ExploreClient from "@/components/explore/ExploreClient";
 import { CANONICAL_BASE } from "@/lib/outfit-pages";
 import { getLookById, searchLooks } from "@/lib/explore-algolia";
-import { exploreHref, parseExploreParams } from "@/lib/explore-search";
+import {
+  applySeededShuffle,
+  exploreDailySeed,
+  exploreFeedRotationSeed,
+  exploreHref,
+  parseExploreParams,
+} from "@/lib/explore-search";
 import type { ExploreSeed, Look } from "@/lib/explore-looks";
 
 const TITLE = "Outfit Inspiration for Work, Weekends & Date Night | Slidez";
@@ -51,28 +57,48 @@ export default async function ExplorePage({ searchParams }: Props) {
 
   const p = parseExploreParams(await searchParams);
 
-  // The first batch goes into the HTML. If the feed is unavailable the page still renders and the
-  // client falls back to its own fetch, with the usual error and retry states.
+  // The first batch goes into the HTML unless a specific look is being opened directly (/explore?look=...).
+  // For direct look URLs, only that look is fetched on the server; the client loads the background feed
+  // via /api/explore/looks (which is cached), avoiding unnecessary full-feed Algolia queries for crawlers.
   let seed: ExploreSeed | null = null;
   let initialLook: Look | null = null;
-  const [batch, look] = await Promise.allSettled([
-    searchLooks({ q: p.q, occasion: p.occasion, audience: p.audience, page: p.page }),
-    p.look ? getLookById(p.look) : Promise.resolve(null),
-  ]);
-  if (batch.status === "fulfilled") {
-    // a batch past the end of the feed is not a page
-    if (p.page > 0 && batch.value.looks.length === 0) notFound();
-    seed = {
-      filters: { q: p.q, occasion: p.occasion, audience: p.audience },
-      page: p.page,
-      looks: batch.value.looks,
-      total: batch.value.total,
-      hasMore: batch.value.hasMore,
-    };
+  if (p.look) {
+    try {
+      initialLook = await getLookById(p.look);
+    } catch (err) {
+      console.error(`[explore] initial look not rendered on the server: ${err instanceof Error ? err.message : "unknown error"}`);
+    }
   } else {
-    console.error(`[explore] first batch not rendered on the server: ${batch.reason instanceof Error ? batch.reason.message : "unknown error"}`);
+    let batch: Awaited<ReturnType<typeof searchLooks>> | null = null;
+    try {
+      batch = await searchLooks({ q: p.q, occasion: p.occasion, audience: p.audience, page: p.page });
+    } catch (err) {
+      console.error(`[explore] first batch not rendered on the server: ${err instanceof Error ? err.message : "unknown error"}`);
+    }
+    if (batch) {
+      // a batch past the end of the feed is not a page
+      if (p.page > 0 && batch.looks.length === 0) notFound();
+      const looks = p.q
+        ? batch.looks
+        : applySeededShuffle(
+            batch.looks,
+            exploreFeedRotationSeed({
+              daySeed: exploreDailySeed(),
+              refreshNonce: 0,
+              occasion: p.occasion,
+              audience: p.audience,
+              page: p.page,
+            })
+          );
+      seed = {
+        filters: { q: p.q, occasion: p.occasion, audience: p.audience },
+        page: p.page,
+        looks,
+        total: batch.total,
+        hasMore: batch.hasMore,
+      };
+    }
   }
-  if (look.status === "fulfilled") initialLook = look.value;
 
   return (
     <>

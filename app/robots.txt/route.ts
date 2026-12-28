@@ -77,6 +77,9 @@ User-agent: Cohere-AI
 Allow: /
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
+User-agent: MJ12bot
+Disallow: /
+
 Sitemap: ${BASE_URL}/sitemap.xml
 Sitemap: ${BASE_URL}/blog/sitemap.xml
 Agentmap: ${BASE_URL}/.well-known/ai-catalog.json
