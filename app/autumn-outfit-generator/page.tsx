@@ -493,12 +493,6 @@ export default function AIAutumnOutfitGeneratorPage() {
             title="Create Autumn Outfit Ideas With AI"
             lead="Unlock infinite autumn fashion inspiration powered by advanced artificial intelligence. Slidez combines seasonal trend forecasts, color science, multi-source outfit inspiration, and instant virtual try-on into one intuitive autumn outfit planner."
           >
-            <Figure
-              src="/autumn-outfit-features.png"
-              alt="Slidez AI Autumn Outfit Generator features and interface preview"
-              width={624}
-              height={349}
-            />
             <PointList
               items={[
               { title: "AI Autumn Wardrobe Planner", body: "Instead of spending hours rummaging through your closet or browsing online catalogs, tell Slidez your plan. The AI builds balanced head-to-toe combinations with knitwear, pants, coats, and boots in seconds." },

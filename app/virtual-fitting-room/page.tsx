@@ -481,13 +481,6 @@ export default function VirtualFittingRoomPage() {
             title="Turn Any Clothing Inspiration Into a Look You Can Try"
             lead="Found an eye-catching piece on Instagram, Pinterest, or a fashion blog? Slidez allows you to bring any clothing or outfit inspiration into the virtual fitting room and explore it with realistic try-on. Experiment with individual pieces, swap colors, and assemble full outfits effortlessly."
           >
-            <Figure
-              src="/images/virtual-fitting-room/image2.png"
-              alt="Create Your Own Style With AI - Slidez Virtual Fitting Room"
-              width={624}
-              height={349}
-              caption="Prompt-driven AI stylist and virtual try-on engine in action"
-            />
             <PointList
               items={[
               { title: "Import from Any Source", body: "Upload screenshots from social media or use our Chrome Extension to import clothes directly from product pages." },

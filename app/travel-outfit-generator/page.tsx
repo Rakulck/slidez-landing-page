@@ -494,12 +494,6 @@ export default function AITravelOutfitGeneratorPage() {
             title="Create Your Perfect Travel Look With AI"
             lead="Unlock endless travel fashion inspiration powered by artificial intelligence. Slidez combines local destination climate data, packing space optimization, multi-source style inspiration, and virtual try-on into one intuitive travel wardrobe planner."
           >
-            <Figure
-              src="/travel-outfit-features.png"
-              alt="Slidez AI Travel Outfit Generator features and interface preview"
-              width={624}
-              height={349}
-            />
             <PointList
               items={[
               { title: "AI Travel Wardrobe Planner", body: "Instead of guessing what to pack, share your travel itinerary. The AI generates a modular capsule wardrobe of tops, bottoms, layers, and footwear that mix and match for every day of your trip." },
