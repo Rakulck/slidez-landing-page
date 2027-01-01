@@ -294,18 +294,18 @@ export default function BlogPost() {
               </p>
 
               <div className="bg-white rounded-2xl p-6 border border-black/10 my-6 shadow-sm">
-                <h3 className="font-bold text-black text-base uppercase tracking-wider mb-4 text-black/50">
+                <h3 className="font-bold text-black text-base uppercase tracking-wider mb-4 text-[#6b6b6b]">
                   Two Things Personal Style Is Not:
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3.5">
-                    <span className="text-black/40 font-mono font-bold mt-0.5">•</span>
+                    <span className="text-[#6b6b6b] font-bold mt-0.5">•</span>
                     <p className="m-0 text-black/80">
                       <strong>It is not about having a lot of clothes.</strong> A small, deliberate wardrobe often reads as stronger style than a large, scattered one.
                     </p>
                   </div>
                   <div className="flex items-start gap-3.5">
-                    <span className="text-black/40 font-mono font-bold mt-0.5">•</span>
+                    <span className="text-[#6b6b6b] font-bold mt-0.5">•</span>
                     <p className="m-0 text-black/80">
                       <strong>It is not a fixed label you get assigned once.</strong> It is a working understanding of your own preferences that sharpens over time.
                     </p>

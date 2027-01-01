@@ -316,7 +316,7 @@ export default function BlogPost() {
             </p>
 
             <div className="p-6 bg-[#fafafa] rounded-2xl border-l-4 border-black border-y border-r border-black/5 my-8">
-              <p className="text-sm font-semibold text-black/50 uppercase tracking-wider mb-2">Research Finding</p>
+              <p className="text-sm font-semibold text-[#6b6b6b] uppercase tracking-wider mb-2">Research Finding</p>
               <p className="text-black/80 text-base leading-relaxed mb-3">
                 <a
                   href="https://ideas.repec.org/a/spr/rvmgts/v19y2025i6d10.1007_s11846-024-00808-3.html"

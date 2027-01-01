@@ -598,7 +598,7 @@
 .shi-pieces small {
   display: block;
   font: 400 calc(var(--u) * 15) / 1.4 var(--shi-sans);
-  color: #767676;
+  color: #6b6b6b;
 }
 
 /* Other sources only appear during desktop scroll story; static/reduced shows finished result */

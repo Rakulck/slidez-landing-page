@@ -122,7 +122,7 @@ export default function LoginPage() {
             <h1 className="text-2xl font-bold text-white tracking-tight mb-1.5">
               Welcome back
             </h1>
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-white/50">
               Sign in to your Slidez account
             </p>
           </div>
@@ -151,7 +151,7 @@ export default function LoginPage() {
           {/* Divider */}
           <div className="flex items-center gap-3 mb-5">
             <div className="flex-1 h-px bg-white/[0.07]" />
-            <span className="text-[11px] text-white/25 tracking-widest uppercase">or</span>
+            <span className="text-[11px] text-white/50 tracking-widest uppercase">or</span>
             <div className="flex-1 h-px bg-white/[0.07]" />
           </div>
 
@@ -166,7 +166,7 @@ export default function LoginPage() {
                 onChange={(e) => { setEmail(e.target.value); setError(null); setResetSent(false); }}
                 autoComplete="email"
                 required
-                className="w-full h-[46px] px-5 rounded-full border border-[rgba(192,192,192,0.18)] bg-[rgba(255,255,255,0.03)] text-white text-sm placeholder:text-white/25
+                className="w-full h-[46px] px-5 rounded-full border border-[rgba(192,192,192,0.18)] bg-[rgba(255,255,255,0.03)] text-white text-sm placeholder:text-white/50
                   focus:outline-none focus:border-[rgba(192,192,192,0.42)] focus:bg-[rgba(255,255,255,0.05)]
                   transition-all duration-200"
               />
@@ -181,14 +181,14 @@ export default function LoginPage() {
                 onChange={(e) => { setPassword(e.target.value); setError(null); }}
                 autoComplete="current-password"
                 required
-                className="w-full h-[46px] px-5 pr-12 rounded-full border border-[rgba(192,192,192,0.18)] bg-[rgba(255,255,255,0.03)] text-white text-sm placeholder:text-white/25
+                className="w-full h-[46px] px-5 pr-12 rounded-full border border-[rgba(192,192,192,0.18)] bg-[rgba(255,255,255,0.03)] text-white text-sm placeholder:text-white/50
                   focus:outline-none focus:border-[rgba(192,192,192,0.42)] focus:bg-[rgba(255,255,255,0.05)]
                   transition-all duration-200"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors duration-150 cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white/60 transition-colors duration-150 cursor-pointer"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -220,7 +220,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={handleForgotPassword}
-                className="text-[11px] text-white/30 hover:text-white/60 transition-colors duration-150 cursor-pointer"
+                className="text-[11px] text-white/50 hover:text-white/60 transition-colors duration-150 cursor-pointer"
               >
                 Forgot password?
               </button>
@@ -249,7 +249,7 @@ export default function LoginPage() {
           </form>
 
           {/* Sign up link */}
-          <p className="mt-7 text-center text-[12px] text-white/30">
+          <p className="mt-7 text-center text-[12px] text-white/50">
             Don&apos;t have an account?{" "}
             <a
               href="/download"
@@ -266,14 +266,14 @@ export default function LoginPage() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4, duration: 0.5 }}
-        className="mt-8 text-[11px] text-white/20 text-center"
+        className="mt-8 text-[11px] text-white/50 text-center"
       >
         By signing in you agree to our{" "}
-        <a href="/terms" className="hover:text-white/40 underline underline-offset-2 transition-colors duration-150">
+        <a href="/terms" className="hover:text-white/70 underline underline-offset-2 transition-colors duration-150">
           Terms
         </a>{" "}
         &amp;{" "}
-        <a href="/privacy" className="hover:text-white/40 underline underline-offset-2 transition-colors duration-150">
+        <a href="/privacy" className="hover:text-white/70 underline underline-offset-2 transition-colors duration-150">
           Privacy Policy
         </a>
       </motion.p>

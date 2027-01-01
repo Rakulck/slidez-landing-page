@@ -28,7 +28,7 @@ export default function BlogPost() {
       <section data-nav-theme="dark-bg" className="relative pt-40 pb-32 bg-[#080808] px-6 text-center overflow-hidden">
         <div aria-hidden className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.05) 0%, transparent 70%)" }} />
         <div className="max-w-4xl mx-auto relative z-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 mb-6">Blog &middot; Guide</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-6">Blog &middot; Guide</p>
           <h1 className="text-4xl md:text-5xl lg:text-[4rem] font-bold text-white tracking-tight leading-[1.1] mb-6">
             Best Virtual Closet Apps to Organize Your Wardrobe in 2026
           </h1>
@@ -57,13 +57,13 @@ export default function BlogPost() {
                 <a href="#approaches" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200">Wardrobe vs. Smart Shopping</a>
                 <a href="#best-apps" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200">Best Virtual Closet Apps in 2026</a>
                 <div className="flex flex-col gap-3 pl-4 border-l-2 border-black/5 mt-1">
-                  <a href="#app-slidez" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200">1. Slidez AI</a>
-                  <a href="#app-acloset" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200">2. Acloset</a>
-                  <a href="#app-whering" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200">3. Whering</a>
-                  <a href="#app-stylebook" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200">4. Stylebook</a>
-                  <a href="#app-cladwell" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200">5. Cladwell</a>
-                  <a href="#app-smart-closet" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200">6. Smart Closet</a>
-                  <a href="#app-indyx" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200">7. Indyx</a>
+                  <a href="#app-slidez" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200">1. Slidez AI</a>
+                  <a href="#app-acloset" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200">2. Acloset</a>
+                  <a href="#app-whering" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200">3. Whering</a>
+                  <a href="#app-stylebook" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200">4. Stylebook</a>
+                  <a href="#app-cladwell" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200">5. Cladwell</a>
+                  <a href="#app-smart-closet" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200">6. Smart Closet</a>
+                  <a href="#app-indyx" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200">7. Indyx</a>
                 </div>
                 <a href="#how-to-choose" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 mt-1">How to Choose the Right App</a>
                 <a href="#conclusion" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200">Conclusion</a>
@@ -112,13 +112,13 @@ export default function BlogPost() {
               <div className="grid md:grid-cols-2 gap-6 my-10">
                 <div className="bg-[#fafafa] p-8 rounded-[2rem] border border-black/5 shadow-sm">
                   <h4 className="text-xl font-bold text-black mb-2">Wardrobe-Focused Apps</h4>
-                  <p className="text-sm font-medium text-black/40 mb-5 uppercase tracking-wide">(Acloset, Whering, Stylebook, Cladwell, Smart Closet, Indyx)</p>
+                  <p className="text-sm font-medium text-[#6b6b6b] mb-5 uppercase tracking-wide">(Acloset, Whering, Stylebook, Cladwell, Smart Closet, Indyx)</p>
                   <p className="text-base text-black/70">Help you organize and remix the clothes you already own. You upload your closet, the AI suggests outfits from those pieces. These apps are great for sustainable fashion and getting more wear out of what you have.</p>
                 </div>
                 <div className="bg-[#080808] text-white p-8 rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-black/10 relative overflow-hidden">
                   <div aria-hidden className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
                   <h4 className="text-xl font-bold text-white mb-2 relative z-10">Shopping-First AI Stylists</h4>
-                  <p className="text-sm font-medium text-white/40 mb-5 uppercase tracking-wide relative z-10">(Slidez AI)</p>
+                  <p className="text-sm font-medium text-white/55 mb-5 uppercase tracking-wide relative z-10">(Slidez AI)</p>
                   <p className="text-base text-white/80 relative z-10">Flip the question. Instead of helping you style what is already in your closet, they help you make smarter shopping decisions before clothes ever reach your wardrobe. You see how a piece looks on you, decide if it actually suits your style, and avoid buying clothes you will never wear. Think of Slidez AI as the Claude of fashion.</p>
                 </div>
               </div>
@@ -146,11 +146,11 @@ export default function BlogPost() {
 
                 <div className="bg-[#fafafa] p-7 rounded-2xl border border-black/5 mb-10">
                   <div className="mb-4">
-                    <span className="block text-[11px] font-bold uppercase tracking-widest text-black/40 mb-1">Best For</span>
+                    <span className="block text-[11px] font-bold uppercase tracking-widest text-[#6b6b6b] mb-1">Best For</span>
                     <p className="text-base text-black/80">Anyone who wants their closet to focus on what they will buy and wear next, not just what is sitting in their drawer.</p>
                   </div>
                   <div>
-                    <span className="block text-[11px] font-bold uppercase tracking-widest text-black/40 mb-1">Pricing</span>
+                    <span className="block text-[11px] font-bold uppercase tracking-widest text-[#6b6b6b] mb-1">Pricing</span>
                     <p className="text-base text-black/80">Free version with all core features included. Pro version available with unlimited try-ons.</p>
                   </div>
                 </div>
@@ -243,7 +243,7 @@ export default function BlogPost() {
                     </ul>
                   </div>
                 </div>
-                <p className="text-sm text-black/50"><strong>Pricing:</strong> Free; Premium starts at around $3.99 per month.</p>
+                <p className="text-sm text-[#6b6b6b]"><strong>Pricing:</strong> Free; Premium starts at around $3.99 per month.</p>
               </div>
 
               {/* App 3 */}
@@ -281,7 +281,7 @@ export default function BlogPost() {
                     </ul>
                   </div>
                 </div>
-                <p className="text-sm text-black/50"><strong>Pricing:</strong> Free with optional Premium upgrade.</p>
+                <p className="text-sm text-[#6b6b6b]"><strong>Pricing:</strong> Free with optional Premium upgrade.</p>
               </div>
 
               {/* App 4 */}
@@ -318,7 +318,7 @@ export default function BlogPost() {
                     </ul>
                   </div>
                 </div>
-                <p className="text-sm text-black/50"><strong>Pricing:</strong> Around $4.99 one-time purchase on iOS.</p>
+                <p className="text-sm text-[#6b6b6b]"><strong>Pricing:</strong> Around $4.99 one-time purchase on iOS.</p>
               </div>
 
               {/* App 5 */}
@@ -354,7 +354,7 @@ export default function BlogPost() {
                     </ul>
                   </div>
                 </div>
-                <p className="text-sm text-black/50"><strong>Pricing:</strong> Subscription-based with a free trial.</p>
+                <p className="text-sm text-[#6b6b6b]"><strong>Pricing:</strong> Subscription-based with a free trial.</p>
               </div>
 
               {/* App 6 */}
@@ -391,7 +391,7 @@ export default function BlogPost() {
                     </ul>
                   </div>
                 </div>
-                <p className="text-sm text-black/50"><strong>Pricing:</strong> Free with optional Premium upgrade.</p>
+                <p className="text-sm text-[#6b6b6b]"><strong>Pricing:</strong> Free with optional Premium upgrade.</p>
               </div>
 
               {/* App 7 */}
@@ -427,7 +427,7 @@ export default function BlogPost() {
                     </ul>
                   </div>
                 </div>
-                <p className="text-sm text-black/50"><strong>Pricing:</strong> Free trial; subscription required for full features.</p>
+                <p className="text-sm text-[#6b6b6b]"><strong>Pricing:</strong> Free trial; subscription required for full features.</p>
               </div>
             </div>
 

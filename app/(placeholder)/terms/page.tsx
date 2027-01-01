@@ -185,7 +185,7 @@ export default function TermsPage() {
             <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-4">
               Terms of Service
             </h1>
-            <p className="text-white/35 text-sm">Last Updated: March 2025</p>
+            <p className="text-white/50 text-sm">Last Updated: March 2025</p>
           </div>
 
           {/* Intro */}
@@ -238,7 +238,7 @@ export default function TermsPage() {
           <div className="mt-16 pt-8 border-t border-white/[0.07]">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-sm text-white/35 hover:text-white transition-colors duration-200"
+              className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors duration-200"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />

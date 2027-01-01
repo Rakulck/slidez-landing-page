@@ -275,7 +275,7 @@
   text-overflow: ellipsis;
 }
 .ex .ls-sp:focus-visible { outline: 0; }
-.ls-sp::placeholder { color: #9a9892; }
+.ls-sp::placeholder { color: #6b6b6b; }
 .ls-go {
   display: flex;
   align-items: center;

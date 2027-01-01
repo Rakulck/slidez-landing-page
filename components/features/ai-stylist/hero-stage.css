@@ -1,4 +1,4 @@
-/* AI stylist hero stage — same tokens as the home page hero (Geist, #0a0a0a, #6b6b6b, #9a9892, 1440px frame).
+/* AI stylist hero stage — same tokens as the home page hero (Geist, #0a0a0a, #6b6b6b, 1440px frame).
    The section is laid out at 1440px and zoomed to fit the window; phones get their own real sizes. */
 
 .sx {
@@ -324,7 +324,7 @@
 }
 /* the pill itself shows focus (black border); no square outline on the input */
 .sx .sx-pr input:focus-visible { outline: 0; }
-.sx-pr input::placeholder { color: #9a9892; }
+.sx-pr input::placeholder { color: #6b6b6b; }
 .sx-pr .sx-go {
   flex: none;
   width: 60px;

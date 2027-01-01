@@ -1,4 +1,4 @@
-/* /explore — outfit inspiration. Home hero tokens: Geist, #0a0a0a, #6b6b6b, #9a9892, #f4f3f0.
+/* /explore — outfit inspiration. Home hero tokens: Geist, #0a0a0a, #6b6b6b, #f4f3f0.
    The nav is the shared site Navbar; everything here is scoped under .ex. */
 
 .ex {
@@ -77,7 +77,7 @@
   letter-spacing: -0.01em;
 }
 .ex-sf input:focus-visible { outline: 0; }
-.ex-sf input::placeholder { color: #9a9892; }
+.ex-sf input::placeholder { color: #6b6b6b; }
 .ex-sf input::-webkit-search-cancel-button { display: none; }
 .ex-clr {
   flex: none;
@@ -226,7 +226,7 @@
 .ex-count {
   font: 500 12px/1 var(--font-geist-sans), "Geist", sans-serif;
   letter-spacing: 0.04em;
-  color: #9a9892;
+  color: #6b6b6b;
   text-transform: uppercase;
 }
 .ex-coll { margin: 6px 0 0; text-align: center; font-size: 14px; }

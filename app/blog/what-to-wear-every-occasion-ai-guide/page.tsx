@@ -199,7 +199,7 @@ export default function BlogPost() {
                 <a href="#how-ai-outfit-planners-help-you-choose-the-perfect-outfit-for-any-occasion" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">
                   5. How AI Outfit Planners Help
                 </a>
-                <a href="#dress-code-cheat-sheet" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">
+                <a href="#dress-code-cheat-sheet" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">
                   5.1 Occasion Cheat Sheet
                 </a>
                 <a href="#conclusion" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">
@@ -366,7 +366,7 @@ export default function BlogPost() {
 
             <div className="grid sm:grid-cols-2 gap-4 my-8">
               <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-1">Corporate Standard</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-1">Corporate Standard</div>
                 <h4 className="font-bold text-black text-lg mb-2">Business Formal</h4>
                 <p className="text-sm text-black/70 m-0 leading-relaxed">
                   The most conservative office standard. A tailored suit or a coordinated blazer with trousers or a skirt, a crisp shirt, and clean leather shoes. Common in law, finance, and executive settings.
@@ -374,7 +374,7 @@ export default function BlogPost() {
               </div>
 
               <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-1">Modern Default</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-1">Modern Default</div>
                 <h4 className="font-bold text-black text-lg mb-2">Business Casual</h4>
                 <p className="text-sm text-black/70 m-0 leading-relaxed">
                   The default in most modern offices. Chinos or tailored trousers with a button-down or knit, often layered with a blazer or cardigan. Polished but comfortable.
@@ -382,7 +382,7 @@ export default function BlogPost() {
               </div>
 
               <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-1">Creative &amp; Tech</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-1">Creative &amp; Tech</div>
                 <h4 className="font-bold text-black text-lg mb-2">Smart Casual</h4>
                 <p className="text-sm text-black/70 m-0 leading-relaxed">
                   For creative and relaxed workplaces. Dark, well-fitting jeans or tailored chinos with a structured top and elevated shoes, such as loafers or clean minimalist leather sneakers.
@@ -390,7 +390,7 @@ export default function BlogPost() {
               </div>
 
               <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-1">High-Stakes</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-1">High-Stakes</div>
                 <h4 className="font-bold text-black text-lg mb-2">Job Interviews</h4>
                 <p className="text-sm text-black/70 m-0 leading-relaxed">
                   Aim one notch above the everyday dress code of the company you are interviewing with. When unsure, err slightly formal with crisp tailoring and neutral palettes.
@@ -466,7 +466,7 @@ export default function BlogPost() {
               </div>
 
               <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-1">Celebrations &amp; Weddings</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-1">Celebrations &amp; Weddings</div>
                 <h4 className="font-bold text-black text-lg mb-2">Cocktail</h4>
                 <p className="text-sm text-black/70 m-0 leading-relaxed">
                   The most common wedding and evening party code. Knee-length or midi dresses, or a sharp dark suit with a tie. Elevated and stylish, but not floor-length.
@@ -474,7 +474,7 @@ export default function BlogPost() {
               </div>
 
               <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-1">Refined Polished</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-1">Refined Polished</div>
                 <h4 className="font-bold text-black text-lg mb-2">Semi-Formal</h4>
                 <p className="text-sm text-black/70 m-0 leading-relaxed">
                   A polished look a step below cocktail. A midi dress, sophisticated separates, or a blazer-led outfit in a refined fabric (silk, crepe, or fine wool).
@@ -482,7 +482,7 @@ export default function BlogPost() {
               </div>
 
               <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-1">Holidays &amp; Birthdays</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-1">Holidays &amp; Birthdays</div>
                 <h4 className="font-bold text-black text-lg mb-2">Festive &amp; Celebration</h4>
                 <p className="text-sm text-black/70 m-0 leading-relaxed">
                   Holiday parties and birthdays leave room for personality through vibrant colour, rich texture (velvet, satin, metallics), or a statement piece, while staying coordinated.
@@ -726,7 +726,7 @@ export default function BlogPost() {
                     Explore Outfit Ideas
                   </Link>
                 </div>
-                <p className="text-xs text-white/40 mt-4 m-0">The free version includes all core styling features.</p>
+                <p className="text-xs text-white/55 mt-4 m-0">The free version includes all core styling features.</p>
               </div>
             </div>
 
@@ -870,7 +870,7 @@ export default function BlogPost() {
                   href="/blog/ai-outfit-ideas-every-occasion"
                   className="group block p-6 rounded-2xl bg-[#fafafa] border border-black/5 hover:border-black/20 hover:bg-white transition-all duration-300"
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-2">Guide</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-2">Guide</div>
                   <h3 className="font-bold text-black mb-2 group-hover:underline">Best AI Outfit Ideas for Every Occasion</h3>
                   <p className="text-sm text-black/60 line-clamp-2">
                     Discover personalized AI outfit ideas for work, casual wear, date nights, weddings, travel, and celebrations.
@@ -881,7 +881,7 @@ export default function BlogPost() {
                   href="/blog/best-outfit-planner-apps-2026"
                   className="group block p-6 rounded-2xl bg-[#fafafa] border border-black/5 hover:border-black/20 hover:bg-white transition-all duration-300"
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-2">Comparison</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-2">Comparison</div>
                   <h3 className="font-bold text-black mb-2 group-hover:underline">Best Outfit Planner Apps in 2026</h3>
                   <p className="text-sm text-black/60 line-clamp-2">
                     Compare top outfit planner apps to style before you buy and stop wasting money on unworn pieces.
@@ -892,7 +892,7 @@ export default function BlogPost() {
                   href="/blog/how-to-choose-clothes-personal-style"
                   className="group block p-6 rounded-2xl bg-[#fafafa] border border-black/5 hover:border-black/20 hover:bg-white transition-all duration-300"
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-2">Style Guide</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-2">Style Guide</div>
                   <h3 className="font-bold text-black mb-2 group-hover:underline">How to Choose Clothes for Your Personal Style</h3>
                   <p className="text-sm text-black/60 line-clamp-2">
                     A practical guide to defining your aesthetic, building a cohesive palette, and shopping with intention.
@@ -903,7 +903,7 @@ export default function BlogPost() {
                   href="/blog/clothing-styles-for-body-types"
                   className="group block p-6 rounded-2xl bg-[#fafafa] border border-black/5 hover:border-black/20 hover:bg-white transition-all duration-300"
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-2">Fit &amp; Silhouettes</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-2">Fit &amp; Silhouettes</div>
                   <h3 className="font-bold text-black mb-2 group-hover:underline">Clothing Styles for Every Body Type</h3>
                   <p className="text-sm text-black/60 line-clamp-2">
                     Learn which cuts, proportions, and silhouettes flatter rectangle, pear, hourglass, and apple shapes.

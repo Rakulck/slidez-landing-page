@@ -53,8 +53,8 @@ export default function BrandsStrip({
   const titleSize    = isCompact ? "text-xs"    : "text-sm";
   const subtitleSize = isCompact ? "text-[11px]" : "text-xs";
 
-  const titleColor    = isDark ? "text-white/30" : "text-black/30";
-  const subtitleColor = isDark ? "text-white/18" : "text-black/20";
+  const titleColor    = isDark ? "text-white/50" : "text-[#6b6b6b]";
+  const subtitleColor = isDark ? "text-white/50" : "text-[#6b6b6b]";
   const dotColor      = isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)";
 
   const brandTextColor = isDark ? "text-white/30" : "text-black/25";

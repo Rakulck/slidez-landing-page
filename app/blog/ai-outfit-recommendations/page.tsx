@@ -193,7 +193,7 @@ export default function BlogPost() {
                 <a href="#factors-that-improve-accuracy" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">
                   4. Factors Improving Accuracy
                 </a>
-                <a href="#where-accuracy-is-limited" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">
+                <a href="#where-accuracy-is-limited" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">
                   4.1 Current Technical Limitations
                 </a>
                 <a href="#future-of-fashion-recommendations" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">
@@ -297,7 +297,7 @@ export default function BlogPost() {
             {/* Visual Comparison Card */}
             <div className="grid sm:grid-cols-2 gap-4 my-8">
               <div className="p-6 rounded-2xl bg-[#fafafa] border border-black/5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-black/40 mb-2">Item Recommendation</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] mb-2">Item Recommendation</div>
                 <h4 className="font-bold text-black mb-2 text-base">Similarity Matching</h4>
                 <p className="text-sm text-black/60 m-0">
                   Finds products that look like what you just clicked. Ignores styling context, body proportions, and coordination with what you already own.
@@ -727,7 +727,7 @@ export default function BlogPost() {
                     Explore Virtual Try-On
                   </Link>
                 </div>
-                <p className="text-xs text-white/40 mt-4 m-0">The free version includes all core styling features.</p>
+                <p className="text-xs text-white/55 mt-4 m-0">The free version includes all core styling features.</p>
               </div>
             </div>
 

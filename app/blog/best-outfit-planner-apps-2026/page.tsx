@@ -142,7 +142,7 @@ export default function BlogPost() {
           style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.05) 0%, transparent 70%)" }}
         />
         <div className="max-w-4xl mx-auto relative z-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 mb-6">Blog · Guide</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-6">Blog · Guide</p>
           <h1 className="text-4xl md:text-5xl lg:text-[4rem] font-bold text-white tracking-tight leading-[1.1] mb-6">
             Best Outfit Planner Apps to Style Before You Buy
           </h1>
@@ -171,13 +171,13 @@ export default function BlogPost() {
                 <a href="#what-makes-great" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">What Makes a Great App</a>
                 <a href="#evaluation-criteria" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Evaluation Criteria</a>
                 <a href="#best-apps" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">7 Best Apps Reviewed</a>
-                <a href="#app-slidez" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">1. Slidez AI</a>
-                <a href="#app-alta" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">2. Alta</a>
-                <a href="#app-fitted" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">3. Fitted</a>
-                <a href="#app-style-dna" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">4. Style DNA</a>
-                <a href="#app-ensemble" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">5. Ensemble</a>
-                <a href="#app-acloset" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">6. Acloset</a>
-                <a href="#app-whering" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">7. Whering</a>
+                <a href="#app-slidez" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">1. Slidez AI</a>
+                <a href="#app-alta" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">2. Alta</a>
+                <a href="#app-fitted" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">3. Fitted</a>
+                <a href="#app-style-dna" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">4. Style DNA</a>
+                <a href="#app-ensemble" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">5. Ensemble</a>
+                <a href="#app-acloset" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">6. Acloset</a>
+                <a href="#app-whering" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">7. Whering</a>
                 <a href="#comparison-matrix" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Full Comparison Matrix</a>
                 <a href="#which-to-choose" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Which One Should You Choose?</a>
                 <a href="#conclusion" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Conclusion</a>
@@ -360,7 +360,7 @@ export default function BlogPost() {
               <p className="mb-6">
                 Each app below was assessed against the same criteria: how quickly a wardrobe can be captured, the quality of outfit generation, whether it supports planning before purchase, the realism of any try-on feature, and what the free tier actually includes.
               </p>
-              <p className="text-sm text-black/50 italic">
+              <p className="text-sm text-[#6b6b6b] italic">
                 Feature descriptions reflect each app&apos;s publicly documented capabilities as of 2026. Apps in this category ship updates frequently, so check the current listing before subscribing.
               </p>
             </div>
@@ -375,7 +375,7 @@ export default function BlogPost() {
               <div id="app-slidez" className="pt-8 mb-16 border-t border-black/10 scroll-mt-32">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="px-3 py-1 bg-black text-white text-xs font-bold rounded-full uppercase tracking-wider">#1 Top Pick</span>
-                  <span className="text-xs font-semibold text-black/40 uppercase tracking-wider">Pre-Purchase Planning</span>
+                  <span className="text-xs font-semibold text-[#6b6b6b] uppercase tracking-wider">Pre-Purchase Planning</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-black mb-4">
                   1. Slidez AI: Best for Styling Clothes Before You Buy
@@ -445,7 +445,7 @@ export default function BlogPost() {
               <div id="app-alta" className="pt-8 mb-16 border-t border-black/10 scroll-mt-32">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="px-3 py-1 bg-black/10 text-black text-xs font-bold rounded-full uppercase tracking-wider">#2 AI Stylist</span>
-                  <span className="text-xs font-semibold text-black/40 uppercase tracking-wider">Existing Wardrobe</span>
+                  <span className="text-xs font-semibold text-[#6b6b6b] uppercase tracking-wider">Existing Wardrobe</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-black mb-4">
                   2. Alta: Best All-Round AI Stylist
@@ -509,7 +509,7 @@ export default function BlogPost() {
               <div id="app-fitted" className="pt-8 mb-16 border-t border-black/10 scroll-mt-32">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="px-3 py-1 bg-black/10 text-black text-xs font-bold rounded-full uppercase tracking-wider">#3 Community &amp; Resale</span>
-                  <span className="text-xs font-semibold text-black/40 uppercase tracking-wider">Social Styling</span>
+                  <span className="text-xs font-semibold text-[#6b6b6b] uppercase tracking-wider">Social Styling</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-black mb-4">
                   3. Fitted: Best for Community and Resale
@@ -573,7 +573,7 @@ export default function BlogPost() {
               <div id="app-style-dna" className="pt-8 mb-16 border-t border-black/10 scroll-mt-32">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="px-3 py-1 bg-black/10 text-black text-xs font-bold rounded-full uppercase tracking-wider">#4 Colour Analysis</span>
-                  <span className="text-xs font-semibold text-black/40 uppercase tracking-wider">Palette Matching</span>
+                  <span className="text-xs font-semibold text-[#6b6b6b] uppercase tracking-wider">Palette Matching</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-black mb-4">
                   4. Style DNA: Best for Colour Analysis
@@ -633,7 +633,7 @@ export default function BlogPost() {
               <div id="app-ensemble" className="pt-8 mb-16 border-t border-black/10 scroll-mt-32">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="px-3 py-1 bg-black/10 text-black text-xs font-bold rounded-full uppercase tracking-wider">#5 Lightweight</span>
-                  <span className="text-xs font-semibold text-black/40 uppercase tracking-wider">Minimalist Wardrobe</span>
+                  <span className="text-xs font-semibold text-[#6b6b6b] uppercase tracking-wider">Minimalist Wardrobe</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-black mb-4">
                   5. Ensemble: Best Lightweight Option
@@ -685,7 +685,7 @@ export default function BlogPost() {
                   </div>
                 </div>
 
-                <p className="text-xs text-black/50 italic">
+                <p className="text-xs text-[#6b6b6b] italic">
                   *Note: a similarly named app, Essembl, offers a different feature set including outfit rating tools. Check the developer name before downloading.*
                 </p>
               </div>
@@ -694,7 +694,7 @@ export default function BlogPost() {
               <div id="app-acloset" className="pt-8 mb-16 border-t border-black/10 scroll-mt-32">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="px-3 py-1 bg-black/10 text-black text-xs font-bold rounded-full uppercase tracking-wider">#6 Large Wardrobes</span>
-                  <span className="text-xs font-semibold text-black/40 uppercase tracking-wider">7M+ Users</span>
+                  <span className="text-xs font-semibold text-[#6b6b6b] uppercase tracking-wider">7M+ Users</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-black mb-4">
                   6. Acloset: Best for Large Wardrobes
@@ -754,7 +754,7 @@ export default function BlogPost() {
               <div id="app-whering" className="pt-8 mb-16 border-t border-black/10 scroll-mt-32">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="px-3 py-1 bg-black/10 text-black text-xs font-bold rounded-full uppercase tracking-wider">#7 Best Free</span>
-                  <span className="text-xs font-semibold text-black/40 uppercase tracking-wider">Sustainability Focus</span>
+                  <span className="text-xs font-semibold text-[#6b6b6b] uppercase tracking-wider">Sustainability Focus</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-black mb-4">
                   7. Whering: Best Free Wardrobe Organiser
@@ -853,28 +853,28 @@ export default function BlogPost() {
                     <tr>
                       <td className="p-4 font-semibold text-black">Style DNA</td>
                       <td className="p-4">Seasonal colour analysis</td>
-                      <td className="p-4 text-black/40">No</td>
+                      <td className="p-4 text-[#6b6b6b]">No</td>
                       <td className="p-4">Selfie analysis</td>
                       <td className="p-4">Limited trial</td>
                     </tr>
                     <tr>
                       <td className="p-4 font-semibold text-black">Ensemble</td>
                       <td className="p-4">Simple outfit mixing</td>
-                      <td className="p-4 text-black/40">No</td>
+                      <td className="p-4 text-[#6b6b6b]">No</td>
                       <td className="p-4">Manual photo upload</td>
                       <td className="p-4">Free basic</td>
                     </tr>
                     <tr>
                       <td className="p-4 font-semibold text-black">Acloset</td>
                       <td className="p-4">Large wardrobe organisation</td>
-                      <td className="p-4 text-black/40">No</td>
+                      <td className="p-4 text-[#6b6b6b]">No</td>
                       <td className="p-4">Photo / Online search</td>
                       <td className="p-4">Freemium</td>
                     </tr>
                     <tr>
                       <td className="p-4 font-semibold text-black">Whering</td>
                       <td className="p-4">Free wardrobe tracking</td>
-                      <td className="p-4 text-black/40">No</td>
+                      <td className="p-4 text-[#6b6b6b]">No</td>
                       <td className="p-4">Photo upload</td>
                       <td className="p-4 font-semibold text-emerald-700">Generous free tier</td>
                     </tr>

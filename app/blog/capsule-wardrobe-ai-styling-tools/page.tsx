@@ -28,7 +28,7 @@ export default function BlogPost() {
       <section data-nav-theme="dark-bg" className="relative pt-40 pb-32 bg-[#080808] px-6 text-center overflow-hidden">
         <div aria-hidden className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.05) 0%, transparent 70%)" }} />
         <div className="max-w-4xl mx-auto relative z-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 mb-6">Blog · Guide</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-6">Blog · Guide</p>
           <h1 className="text-4xl md:text-5xl lg:text-[4rem] font-bold text-white tracking-tight leading-[1.1] mb-6">
             How to Build a Capsule Wardrobe With AI Styling Tools
           </h1>

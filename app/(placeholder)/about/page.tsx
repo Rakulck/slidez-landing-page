@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#080808]">
-      <p className="text-white/40 text-sm">Coming soon.</p>
+      <p className="text-white/50 text-sm">Coming soon.</p>
     </main>
   );
 }

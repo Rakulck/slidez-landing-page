@@ -412,7 +412,7 @@ export default function BlogPost() {
                   >
                     <div className="flex items-center justify-between gap-4 mb-2 flex-wrap">
                       <h3 className="text-xl font-bold text-black">{item.name}</h3>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-black/50 bg-black/5 px-3 py-1 rounded-full">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#6b6b6b] bg-black/5 px-3 py-1 rounded-full">
                         {item.tag}
                       </span>
                     </div>

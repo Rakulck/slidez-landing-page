@@ -192,7 +192,7 @@
 .ais-occ-label {
   margin: 0 0 calc(var(--u) * 14);
   font: 400 calc(var(--u) * 17) / 1.3 var(--ais-sans);
-  color: #767676;
+  color: #6b6b6b;
 }
 
 .ais-opts {
@@ -209,7 +209,7 @@
   padding: calc(var(--u) * 6) 0 calc(var(--u) * 10);
   font: 500 calc(var(--u) * 28) / 1.2 var(--ais-sans);
   letter-spacing: -0.02em;
-  color: #8a8a8a;
+  color: #6b6b6b;
   cursor: pointer;
   transition: color 0.25s;
 }

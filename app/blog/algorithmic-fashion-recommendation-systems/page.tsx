@@ -42,7 +42,7 @@ export default function BlogPost() {
           style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.05) 0%, transparent 70%)" }}
         />
         <div className="max-w-4xl mx-auto relative z-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 mb-6">Blog · Research & Architecture</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 mb-6">Blog · Research & Architecture</p>
           <h1 className="text-3xl md:text-5xl lg:text-[3.6rem] font-bold text-white tracking-tight leading-[1.12] mb-6">
             The Algorithmic Architectures and Styling Heuristics of Next-Generation Fashion Recommendation Systems
           </h1>
@@ -68,17 +68,17 @@ export default function BlogPost() {
               <nav className="flex flex-col gap-3 text-sm font-medium">
                 <a href="#introduction" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Introduction</a>
                 <a href="#graph-based-architectures" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">1. Graph-Based Compatibility</a>
-                <a href="#hierarchical-modeling" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">1.1 Hierarchical Graphs & FGAT</a>
-                <a href="#multimodal-attention" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">1.2 Multimodal Embeddings</a>
+                <a href="#hierarchical-modeling" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">1.1 Hierarchical Graphs & FGAT</a>
+                <a href="#multimodal-attention" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">1.2 Multimodal Embeddings</a>
                 <a href="#implicit-feedback" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">2. Human-in-the-Loop Personalization</a>
-                <a href="#cold-start-limitations" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">2.1 Overcoming Cold Starts</a>
-                <a href="#reinforcement-learning" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">2.2 Reinforcement Learning</a>
+                <a href="#cold-start-limitations" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">2.1 Overcoming Cold Starts</a>
+                <a href="#reinforcement-learning" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">2.2 Reinforcement Learning</a>
                 <a href="#computational-color-theory" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">3. Computational Color Theory</a>
-                <a href="#classical-color-theory" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">3.1 Color Schemes in Styling</a>
-                <a href="#color-compatibility-graphs" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">3.2 Data-Driven Palettes</a>
+                <a href="#classical-color-theory" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">3.1 Color Schemes in Styling</a>
+                <a href="#color-compatibility-graphs" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">3.2 Data-Driven Palettes</a>
                 <a href="#silhouette-proportions" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">4. Silhouette & Proportion Math</a>
-                <a href="#fashion-math-formula" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">4.1 The 3-Part "Fashion Math"</a>
-                <a href="#anthropometric-segmentation" className="text-black/50 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">4.2 Anthropometrics & BSAS</a>
+                <a href="#fashion-math-formula" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">4.1 The 3-Part "Fashion Math"</a>
+                <a href="#anthropometric-segmentation" className="text-[#6b6b6b] hover:text-black hover:translate-x-1 transition-all duration-200 block truncate pl-3 text-xs">4.2 Anthropometrics & BSAS</a>
                 <a href="#validated-sources" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">5. Validated Citation Matrix</a>
                 <a href="#faqs" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">Frequently Asked Questions</a>
                 <a href="#references" className="text-black/60 hover:text-black hover:translate-x-1 transition-all duration-200 block truncate">References & Citations</a>
@@ -513,13 +513,13 @@ export default function BlogPost() {
                     Interactive Garment Recommendation with User in the Loop
                   </a>
                 </h4>
-                <p className="text-xs text-black/50 mb-3 font-medium">
+                <p className="text-xs text-[#6b6b6b] mb-3 font-medium">
                   <em>ACM Transactions on Multimedia Computing, Communications, and Applications</em> · January 2025 · Peer-Reviewed Journal
                 </p>
                 <p className="text-sm text-black/70 leading-relaxed mb-3">
                   <strong>Key Data Point:</strong> Modern AI recommendation agents refine user profiles on the fly by utilizing reinforcement learning to process implicit feedback—such as saves, dismissals, and views. This allows the system to dynamically adjust and improve its personalized style suggestions over time without relying on static user questionnaires.
                 </p>
-                <p className="text-xs text-black/50 italic">
+                <p className="text-xs text-[#6b6b6b] italic">
                   <strong>Backup Source:</strong> &quot;Domain-aware Multimodal Dialog Systems with Distribution-based User Characteristic Modeling&quot; (<em>ACM Transactions</em>, 2024).
                 </p>
               </div>
@@ -539,13 +539,13 @@ export default function BlogPost() {
                     Hybrid-Hierarchical Fashion Graph Attention Network for Compatibility-Oriented and Personalized Outfit Recommendation
                   </a>
                 </h4>
-                <p className="text-xs text-black/50 mb-3 font-medium">
+                <p className="text-xs text-[#6b6b6b] mb-3 font-medium">
                   <em>arXiv:2508.11105</em> · August 2025 · Information Retrieval & Machine Learning
                 </p>
                 <p className="text-sm text-black/70 leading-relaxed mb-3">
                   <strong>Key Data Point:</strong> Advanced recommendation algorithms utilize multi-tier Graph Attention Networks (GAT) to map complex relationships between users, complete outfits, and individual garments. By combining visual imagery with textual descriptions, these systems model true aesthetic outfit compatibility (such as color and silhouette) while simultaneously aligning with personal style preferences.
                 </p>
-                <p className="text-xs text-black/50 italic">
+                <p className="text-xs text-[#6b6b6b] italic">
                   <strong>Backup Source:</strong> &quot;Hierarchical Fashion Graph Network for Personalized Outfit Recommendation&quot; (Li et al., 2020, <em>IEEE/ACM</em>).
                 </p>
               </div>
@@ -565,13 +565,13 @@ export default function BlogPost() {
                     Learning Color Compatibility in Fashion Outfits
                   </a>
                 </h4>
-                <p className="text-xs text-black/50 mb-3 font-medium">
+                <p className="text-xs text-[#6b6b6b] mb-3 font-medium">
                   <em>arXiv:2007.02388 / Computer Vision and Pattern Recognition (CVPR)</em> · Foundational AI Paper
                 </p>
                 <p className="text-sm text-black/70 leading-relaxed mb-3">
                   <strong>Key Data Point:</strong> Color coordination is the most universal and immediate indicator of whether an outfit reads as put-together. Machine learning models that analyze only the color palettes of clothing can determine aesthetic outfit compatibility with nearly the same accuracy as complex image-recognition models, proving color is the foundational layer of visual coherence.
                 </p>
-                <p className="text-xs text-black/50 italic">
+                <p className="text-xs text-[#6b6b6b] italic">
                   <strong>Backup Source:</strong> &quot;How to Match Clothes Using the Color Wheel&quot; featuring stylist Tan France (<em>MasterClass</em>).
                 </p>
               </div>
@@ -591,13 +591,13 @@ export default function BlogPost() {
                     Best Outfit Formula 2026: The 3-Part Equation
                   </a>
                 </h4>
-                <p className="text-xs text-black/50 mb-3 font-medium">
+                <p className="text-xs text-[#6b6b6b] mb-3 font-medium">
                   <em>Who What Wear</em> · Global Fashion Editorial Authority
                 </p>
                 <p className="text-sm text-black/70 leading-relaxed mb-3">
                   <strong>Key Data Point:</strong> Successful outfit styling relies heavily on balancing visual proportions and structure. Coherent looks are achieved by pairing fitted items with loose ones, anchored by a reliable formula: one standout statement piece, a polished grounding neutral, and a deliberate styling adjustment (like a tucked shirt or cinched belt) to create structural equilibrium.
                 </p>
-                <p className="text-xs text-black/50 italic">
+                <p className="text-xs text-[#6b6b6b] italic">
                   <strong>Backup Source:</strong> &quot;Body Shape Assessment Scale: Instrument Development for Analyzing Female Figures&quot; (<em>Clothing and Textiles Research Journal</em>).
                 </p>
               </div>
@@ -617,7 +617,7 @@ export default function BlogPost() {
               >
                 Download Slidez Free
               </a>
-              <p className="text-xs text-black/40 mt-4">Available on iOS & Android · Includes Virtual Try-On</p>
+              <p className="text-xs text-[#6b6b6b] mt-4">Available on iOS & Android · Includes Virtual Try-On</p>
             </div>
 
             <hr className="my-12 border-black/10" />
