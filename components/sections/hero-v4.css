@@ -506,11 +506,11 @@
 }
 
 .hs .ttext i {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: var(--font-geist-sans), "Geist", sans-serif;
   font-size: 11px;
   line-height: 1.2;
   font-style: normal;
-  color: #9a9892;
+  color: #6b6b6b;
   white-space: nowrap;
 }
 
@@ -826,11 +826,12 @@
 }
 
 .pg .ft .fi {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: var(--font-geist-sans), "Geist", sans-serif;
+  font-weight: 500;
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.04em;
-  color: #9a9892;
+  color: #6b6b6b;
   text-transform: uppercase;
 }
 
@@ -1334,11 +1335,12 @@
   }
 
   .pg-mobile-card .fi {
-    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-family: var(--font-geist-sans), "Geist", sans-serif;
+    font-weight: 500;
     font-size: 11px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #9a9892;
+    color: #6b6b6b;
   }
 
   .pg-mobile-card h2 {

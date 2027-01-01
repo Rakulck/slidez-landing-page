@@ -64,9 +64,10 @@
 
 .ais-h {
   margin: calc(var(--u) * 19) 0 0;
-  font: 700 calc(var(--u) * 62) / 1.06 var(--ais-sans);
-  letter-spacing: -0.035em;
-  color: #000000;
+  font: 500 calc(var(--u) * 62) / 1.06 var(--type-display);
+  font-variation-settings: var(--type-display-opsz);
+  letter-spacing: var(--type-display-tracking);
+  color: #0a0a0a;
 }
 
 .ais-desc {
@@ -206,7 +207,7 @@
   border: 0;
   background: none;
   padding: calc(var(--u) * 6) 0 calc(var(--u) * 10);
-  font: 700 calc(var(--u) * 28) / 1.2 var(--ais-sans);
+  font: 500 calc(var(--u) * 28) / 1.2 var(--ais-sans);
   letter-spacing: -0.02em;
   color: #8a8a8a;
   cursor: pointer;
@@ -273,7 +274,7 @@
 
 .ais-note h3 {
   margin: 0;
-  font: 700 calc(var(--u) * 28) / 1.2 var(--ais-sans);
+  font: 500 calc(var(--u) * 28) / 1.2 var(--ais-sans);
   letter-spacing: -0.02em;
   color: #000000;
 }
@@ -411,11 +412,11 @@
 }
 
 .ais-ttext i {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-family: var(--ais-sans);
   font-size: calc(var(--u) * 11.5);
   line-height: 1.2;
   font-style: normal;
-  color: #9a9892;
+  color: #6b6b6b;
   white-space: nowrap;
 }
 
@@ -659,9 +660,10 @@
 
 .ais-overlay .ais-h {
   margin-top: 10px;
-  font: 700 42px / 1.06 var(--ais-sans);
-  letter-spacing: -0.035em;
-  color: #000000;
+  font: 500 42px / 1.06 var(--type-display);
+  font-variation-settings: var(--type-display-opsz);
+  letter-spacing: var(--type-display-tracking);
+  color: #0a0a0a;
 }
 
 .ais-overlay .ais-desc {
@@ -728,7 +730,7 @@
 
 .ais-overlay .ais-opt {
   padding: 5px 0 9px;
-  font: 700 24px / 1.2 var(--ais-sans);
+  font: 500 24px / 1.2 var(--ais-sans);
   letter-spacing: -0.02em;
 }
 
@@ -751,7 +753,7 @@
 }
 
 .ais-overlay .ais-note h3 {
-  font: 700 24px / 1.2 var(--ais-sans);
+  font: 500 24px / 1.2 var(--ais-sans);
   letter-spacing: -0.02em;
 }
 

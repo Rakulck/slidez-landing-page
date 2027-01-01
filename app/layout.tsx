@@ -156,7 +156,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`dark ${geistSans.variable} ${sacramento.variable} ${bodoniModa.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Device tier, set before first paint (override with ?perf=high, ?perf=low or ?perf=auto): "high" keeps the glass blur and custom cursor, everything else gets the cheap path. */}
         <script
@@ -173,7 +177,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${sacramento.variable} ${bodoniModa.variable} antialiased`}
+        className="antialiased"
         suppressHydrationWarning
       >
         <Script

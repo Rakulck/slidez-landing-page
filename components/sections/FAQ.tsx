@@ -31,7 +31,7 @@ function FAQItem({
         aria-expanded={open}
         className="w-full flex items-center justify-between gap-4 py-5 text-left group"
       >
-        <span className="text-base md:text-lg font-semibold text-black group-hover:text-black/70 transition-colors duration-200">
+        <span className="text-base md:text-lg font-medium text-[#0a0a0a] group-hover:text-black/70 transition-colors duration-200">
           {question}
         </span>
         <span className="shrink-0 w-7 h-7 rounded-full border border-black/10 flex items-center justify-center text-black/40 group-hover:border-black/25 group-hover:text-black/60 transition-all duration-200">
@@ -49,7 +49,7 @@ function FAQItem({
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className="pb-5 text-black/55 text-base leading-relaxed">
+            <p className="pb-5 text-[#6b6b6b] text-base md:text-[17px] leading-[26px]">
               {answer}
             </p>
           </motion.div>
@@ -81,10 +81,10 @@ export default function FAQ() {
           transition={{ duration: 0.55 }}
           className="text-center mb-14"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4">
+          <p className="type-eyebrow mb-4">
             FAQ
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-black leading-tight">
+          <h2 className="type-display text-4xl md:text-5xl text-[#0a0a0a] leading-[1.06] text-balance">
             Frequently Asked Questions
           </h2>
         </motion.div>
@@ -132,7 +132,7 @@ export default function FAQ() {
             onClick={() => setShowAll(!showAll)}
             aria-expanded={showAll}
             aria-controls="faq-extra"
-            className="flex items-center gap-2 px-6 py-3 rounded-full border border-black/10 text-black/50 text-sm font-medium
+            className="flex items-center gap-2 px-6 py-3 rounded-full border border-black/10 text-[#6b6b6b] text-sm font-medium
               hover:border-black/25 hover:text-black
               hover:scale-[1.04] hover:-translate-y-px
               active:scale-[0.97]

@@ -63,9 +63,10 @@
 
 .hws-h {
   margin: calc(var(--u) * 19) 0 0;
-  font: 700 calc(var(--u) * 62) / 1.06 var(--hws-sans);
-  letter-spacing: -0.035em;
-  color: #000000;
+  font: 500 calc(var(--u) * 62) / 1.06 var(--type-display);
+  font-variation-settings: var(--type-display-opsz);
+  letter-spacing: var(--type-display-tracking);
+  color: #0a0a0a;
 }
 
 .hws-desc {
@@ -128,7 +129,7 @@
 
 .hws-note h3 {
   margin: 0;
-  font: 700 calc(var(--u) * 28) / 1.2 var(--hws-sans);
+  font: 500 calc(var(--u) * 28) / 1.2 var(--hws-sans);
   letter-spacing: -0.02em;
   color: #000000;
 }
@@ -446,9 +447,10 @@
 
 .hws-overlay .hws-h {
   margin-top: 10px;
-  font: 700 42px / 1.06 var(--hws-sans);
-  letter-spacing: -0.035em;
-  color: #000000;
+  font: 500 42px / 1.06 var(--type-display);
+  font-variation-settings: var(--type-display-opsz);
+  letter-spacing: var(--type-display-tracking);
+  color: #0a0a0a;
 }
 
 .hws-overlay .hws-desc {
@@ -537,7 +539,7 @@
 }
 
 .hws-overlay .hws-note h3 {
-  font: 700 24px / 1.2 var(--hws-sans);
+  font: 500 24px / 1.2 var(--hws-sans);
   letter-spacing: -0.02em;
   color: #000000;
 }

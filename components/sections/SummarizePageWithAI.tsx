@@ -179,7 +179,7 @@ export default function SummarizePageWithAI() {
       className="flex flex-col gap-2.5 select-none"
     >
       {/* Title matching Drivetrain interaction reference */}
-      <p className="text-white text-[13.5px] sm:text-sm font-normal tracking-normal text-left">
+      <p className="text-white/55 text-sm text-left">
         Ask AI to generate a summary for this page
       </p>
 

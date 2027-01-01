@@ -1,4 +1,4 @@
-/* Stylist result screen. Same tokens as the hero (Geist, #0a0a0a, #6b6b6b, #9a9892, #f4f3f0).
+/* Stylist result screen. Same tokens as the hero (Geist, #0a0a0a, #6b6b6b, #f4f3f0).
    Sized by its container, not the window: it also renders in narrow embeds and the Explore sheet. */
 
 .wr {
@@ -33,9 +33,9 @@
 }
 .wr-fi {
   margin: 0;
-  font: 12px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font: 500 12px/1 var(--font-geist-sans), "Geist", sans-serif;
   letter-spacing: 0.04em;
-  color: #9a9892;
+  color: #6b6b6b;
   text-transform: uppercase;
 }
 

@@ -15,9 +15,9 @@
 /* header */
 .bl-head { padding: 120px 0 56px; text-align: center; }
 .bl-fi {
-  font: 12px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font: 500 12px/1 var(--font-geist-sans), "Geist", sans-serif;
   letter-spacing: 0.04em;
-  color: #9a9892;
+  color: #6b6b6b;
   text-transform: uppercase;
 }
 .bl-h1 { margin-top: 20px; font: 600 56px/1.02 var(--font-geist-sans), "Geist", sans-serif; letter-spacing: -0.04em; }

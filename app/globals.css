@@ -179,6 +179,12 @@
   --input: rgba(192, 192, 192, 0.1);
   --ring: #c0c0c0;
 
+  /* Editorial headline type, taken from the home hero. Needs the next/font
+     variables on <html> (app/layout.tsx). */
+  --type-display: var(--font-bodoni-moda), "Bodoni Moda", serif;
+  --type-display-opsz: "opsz" 72;
+  --type-display-tracking: -0.02em;
+
   /* Destructive */
   --destructive: oklch(0.704 0.191 22.216);
 
@@ -191,6 +197,25 @@
   --sidebar-accent-foreground: #c0c0c0;
   --sidebar-border: rgba(192, 192, 192, 0.12);
   --sidebar-ring: #c0c0c0;
+}
+
+@layer components {
+  /* Section headline. Pair with a text-* size and leading-[1.06]. */
+  .type-display {
+    font-family: var(--type-display);
+    font-weight: 500;
+    font-variation-settings: var(--type-display-opsz);
+    letter-spacing: var(--type-display-tracking);
+  }
+  /* Tracked label above a headline, as on the feature sections. */
+  .type-eyebrow {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: #515151;
+  }
 }
 
 /* Reusable silver gradient utilities */
@@ -334,6 +359,11 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Next's built-in 404 sets system-ui inline. */
+div:has(> div > .next-error-h1) {
+  font-family: var(--font-geist-sans), "Geist", sans-serif !important;
 }
 
 @keyframes wtw-dot-bounce {

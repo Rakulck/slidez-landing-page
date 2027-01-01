@@ -28,7 +28,7 @@ export default function ExploreOutfitIdeas() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4"
+          className="type-eyebrow mb-4"
         >
           Explore
         </motion.p>
@@ -38,7 +38,7 @@ export default function ExploreOutfitIdeas() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.05 }}
-          className="text-4xl md:text-5xl font-bold tracking-tight text-black leading-tight mb-5"
+          className="type-display text-4xl md:text-5xl text-[#0a0a0a] leading-[1.06] mb-5 text-balance"
         >
           Outfit Inspiration for Every Occasion
         </motion.h2>
@@ -47,7 +47,7 @@ export default function ExploreOutfitIdeas() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-black/55 text-lg leading-relaxed mb-10 text-pretty"
+          className="text-[#6b6b6b] text-[17px] leading-[26px] mb-10 text-pretty"
         >
           Browse looks for work, date nights, and weekends. Pick one you love
           and Slidez will find pieces to build your own version.
@@ -61,7 +61,7 @@ export default function ExploreOutfitIdeas() {
         >
           <Link
             href={BROWSE_HREF}
-            className="flex items-center gap-2 px-8 py-3.5 bg-black text-white text-sm font-semibold rounded-full hover:bg-[#111]
+            className="flex items-center gap-2 px-8 py-3.5 bg-black text-white text-sm font-medium tracking-[-0.1px] rounded-full hover:bg-[#111]
               shadow-[0_2px_16px_rgba(0,0,0,0.2),0_1px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.08)]
               hover:shadow-[0_4px_24px_rgba(0,0,0,0.28),0_2px_8px_rgba(0,0,0,0.12)]
               hover:scale-[1.05] hover:-translate-y-px
@@ -79,7 +79,7 @@ export default function ExploreOutfitIdeas() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="inline-block px-4 py-2 text-sm font-medium text-black/70 border border-black/10 rounded-full hover:text-black hover:border-black/30 transition-colors duration-200"
+                    className="inline-block px-4 py-2 text-sm font-medium text-[#6b6b6b] border border-black/10 rounded-full hover:text-black hover:border-black/30 transition-colors duration-200"
                   >
                     {l.label}
                   </Link>

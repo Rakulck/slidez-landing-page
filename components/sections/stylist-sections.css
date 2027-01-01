@@ -4,7 +4,7 @@
 .ais button{font:inherit;color:inherit}
 .ais :focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
 .ais .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ais .fi{font:12px/1 ui-monospace,'SFMono-Regular',Menlo,monospace;letter-spacing:.04em;color:#9a9892;text-transform:uppercase}
+.ais .fi{font:500 12px/1 var(--font-geist-sans),'Geist',sans-serif;letter-spacing:.04em;color:#6b6b6b;text-transform:uppercase}
 .ais h2{margin-top:20px;font:600 48px/1.04 var(--font-geist-sans),'Geist',system-ui,sans-serif;letter-spacing:-.04em}
 .ais .lead{margin:16px auto 0;max-width:440px;font-size:17px;line-height:26px;color:#6b6b6b;text-wrap:pretty}
 .ais .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:20px;background:#0a0a0a;color:#fff;font:500 14px var(--font-geist-sans),'Geist',system-ui,sans-serif;white-space:nowrap;text-decoration:none;transition:opacity .2s}

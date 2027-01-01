@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import type { WtwProductItem } from "./wtw-utils";
 import { useInfoScreenTimeline } from "./useInfoScreenTimeline";
 import { pickPrimaryLayer } from "./info-screen-timeline";
-import WtwTypography, { wtwFontInter, wtwFontMono } from "./WtwTypography";
 import AlmostDoneDots from "./AlmostDoneDots";
 import InfoScreenChips from "./InfoScreenChips";
 import FitConfidenceMeter from "./FitConfidenceMeter";
@@ -98,7 +97,7 @@ export default function WtwLoading({
       : "text-3xl md:text-[44px]";
 
   return (
-    <WtwTypography className="w-full">
+    <div className="w-full">
       <div className="relative w-full h-full min-h-[480px] md:min-h-[520px] flex flex-col px-4 overflow-hidden bg-white rounded-2xl">
         {/* Radial glow background */}
         <motion.div
@@ -148,7 +147,7 @@ export default function WtwLoading({
             {eyebrow && (
               <AnimatedPhrase key={eyebrow.id} className="w-full">
                 <p
-                  className={`${wtwFontMono} m-0 text-[11px] font-medium uppercase tracking-[0.2em] text-[#6b6b6b]`}
+                  className={`m-0 text-[11px] font-medium uppercase tracking-[0.2em] text-[#6b6b6b]`}
                 >
                   {eyebrow.text}
                 </p>
@@ -162,12 +161,12 @@ export default function WtwLoading({
                 <AnimatedPhrase key={`num-${numberLayer.label}`} className="w-full">
                   <div className="flex flex-col items-center gap-2">
                     <span
-                      className={`${wtwFontInter} font-semibold text-[#0a0a0a] text-6xl md:text-[96px] leading-none tracking-[-0.05em] tabular-nums`}
+                      className={`font-semibold text-[#0a0a0a] text-6xl md:text-[96px] leading-none tracking-[-0.05em] tabular-nums`}
                     >
                       {numberLayer.value.toLocaleString()}
                     </span>
                     <span
-                      className={`${wtwFontMono} text-[11px] uppercase tracking-[0.14em] text-[#6b6b6b]`}
+                      className={`font-medium text-[11px] uppercase tracking-[0.14em] text-[#6b6b6b]`}
                     >
                       {numberLayer.label}
                     </span>
@@ -178,7 +177,7 @@ export default function WtwLoading({
               {showAlmostOnly && almostDone && (
                 <AnimatedPhrase key={almostDone.id} className="w-full">
                   <h2
-                    className={`${wtwFontInter} m-0 font-semibold text-[#0a0a0a] text-3xl md:text-[44px] leading-none tracking-[-0.05em] inline-flex items-center justify-center flex-wrap`}
+                    className={`m-0 font-semibold text-[#0a0a0a] text-3xl md:text-[44px] leading-none tracking-[-0.05em] inline-flex items-center justify-center flex-wrap`}
                   >
                     {almostDone.text}
                     <AlmostDoneDots />
@@ -189,7 +188,7 @@ export default function WtwLoading({
               {showMega && mega && (
                 <AnimatedPhrase key={mega.id} className="w-full">
                   <motion.h2
-                    className={`${wtwFontInter} m-0 font-semibold text-[#0a0a0a] leading-none tracking-[-0.05em] ${megaSize} max-w-full`}
+                    className={`m-0 font-semibold text-[#0a0a0a] leading-none tracking-[-0.05em] ${megaSize} max-w-full`}
                     initial={{ scale: 0.97, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={WTW_REVEAL_TRANSITION}
@@ -202,7 +201,7 @@ export default function WtwLoading({
               {!numberLayer && !showAlmostOnly && !showMega && hero && (
                 <AnimatedPhrase key={hero.id} className="w-full">
                   <h2
-                    className={`${wtwFontInter} m-0 font-semibold text-[#0a0a0a] text-3xl md:text-[44px] leading-none tracking-[-0.05em]`}
+                    className={`m-0 font-semibold text-[#0a0a0a] text-3xl md:text-[44px] leading-none tracking-[-0.05em]`}
                   >
                     {hero.text}
                   </h2>
@@ -212,7 +211,7 @@ export default function WtwLoading({
               {showClosingLine && closing && (
                 <AnimatedPhrase key={closing.id} className="w-full mt-3">
                   <p
-                    className={`${wtwFontInter} m-0 text-base font-normal text-[#6b6b6b] leading-[1.4] tracking-[-0.02em]`}
+                    className={`m-0 text-base font-normal text-[#6b6b6b] leading-[1.4] tracking-[-0.02em]`}
                   >
                     {closing.text}
                   </p>
@@ -224,7 +223,7 @@ export default function WtwLoading({
               {showHeroWithSub && sub && (
                 <AnimatedPhrase key={`${sub.id}-below`} className="w-full mt-4">
                   <p
-                    className={`${wtwFontInter} m-0 text-xl md:text-[22px] font-normal text-[#6b6b6b] leading-none tracking-[-0.03em]`}
+                    className={`m-0 text-xl md:text-[22px] font-normal text-[#6b6b6b] leading-none tracking-[-0.03em]`}
                   >
                     {sub.text}
                   </p>
@@ -246,12 +245,12 @@ export default function WtwLoading({
         <div className="relative z-10 w-full max-w-[540px] mx-auto shrink-0 pt-6 pb-2">
           <div className="flex items-center justify-between mb-2">
             <span
-              className={`${wtwFontMono} text-[9.5px] uppercase tracking-[0.14em] text-[#6b6b6b]`}
+              className={`font-medium text-[9.5px] uppercase tracking-[0.14em] text-[#6b6b6b]`}
             >
               COMPOSING YOUR LOOK
             </span>
             <span
-              className={`${wtwFontMono} text-[9.5px] uppercase tracking-[0.14em] text-[#6b6b6b] tabular-nums`}
+              className={`font-medium text-[9.5px] uppercase tracking-[0.14em] text-[#6b6b6b] tabular-nums`}
             >
               {progressPct}%
             </span>
@@ -265,6 +264,6 @@ export default function WtwLoading({
           </div>
         </div>
       </div>
-    </WtwTypography>
+    </div>
   );
 }

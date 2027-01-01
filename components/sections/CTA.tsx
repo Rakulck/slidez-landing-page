@@ -28,11 +28,11 @@ export default function CTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.05 }}
-          className="text-4xl md:text-6xl font-bold text-black tracking-tight leading-tight mb-5"
+          className="type-display text-[clamp(32px,8.7vw,36px)] md:text-6xl text-[#0a0a0a] leading-[1.06] mb-5"
         >
           Never be stressed
           <br />
-          <span className="bg-gradient-to-r from-black via-[#333] to-[#666] bg-clip-text text-transparent">getting dressed again.</span>
+          getting dressed again.
         </motion.h2>
 
         <motion.p
@@ -40,7 +40,7 @@ export default function CTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-black/50 text-lg mb-12"
+          className="text-[#6b6b6b] text-[17px] leading-[26px] mb-12 text-pretty"
         >
           The outfit that makes you walk different. One prompt away.
         </motion.p>
@@ -57,7 +57,7 @@ export default function CTA() {
             <a
               key={goal.label}
               href={goal.href}
-              className="px-5 py-2.5 rounded-full border border-black/10 text-black/50 text-sm font-medium hover:border-black/30 hover:text-black
+              className="px-5 py-2.5 rounded-full border border-black/10 text-[#6b6b6b] text-sm font-medium hover:border-black/30 hover:text-black
                 hover:scale-[1.04] hover:-translate-y-px
                 active:scale-[0.97]
                 transition-all duration-200 cursor-pointer"
@@ -78,7 +78,7 @@ export default function CTA() {
           <a
             href="/download"
             onClick={trackDownloadClick}
-            className="flex items-center gap-2 px-8 py-3.5 bg-black text-white text-sm font-semibold rounded-full hover:bg-[#111]
+            className="flex items-center gap-2 px-8 py-3.5 bg-black text-white text-sm font-medium tracking-[-0.1px] rounded-full hover:bg-[#111]
               shadow-[0_2px_16px_rgba(0,0,0,0.2),0_1px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.08)]
               hover:shadow-[0_4px_24px_rgba(0,0,0,0.28),0_2px_8px_rgba(0,0,0,0.12)]
               hover:scale-[1.05] hover:-translate-y-px
@@ -93,7 +93,7 @@ export default function CTA() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={trackExtensionClick}
-            className="flex items-center gap-2 px-8 py-3.5 border border-black/15 text-black/60 text-sm font-medium rounded-full hover:border-black/30 hover:text-black
+            className="flex items-center gap-2 px-8 py-3.5 border border-black/15 text-[#6b6b6b] text-sm font-medium rounded-full hover:border-black/30 hover:text-black
               hover:scale-[1.04] hover:-translate-y-px
               active:scale-[0.97]
               transition-all duration-200 cursor-pointer"

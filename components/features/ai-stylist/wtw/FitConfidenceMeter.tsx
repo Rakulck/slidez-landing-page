@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { wtwFontInter, wtwFontMono } from "./WtwTypography";
 import { WTW_REVEAL_TRANSITION } from "./wtw-motion";
 
 type FitConfidenceMeterProps = {
@@ -18,7 +17,7 @@ export default function FitConfidenceMeter({ fitPct }: FitConfidenceMeterProps) 
       animate={{ opacity: 1, y: 0 }}
       transition={WTW_REVEAL_TRANSITION}
     >
-      <div className={`flex items-baseline gap-1 ${wtwFontInter}`}>
+      <div className="flex items-baseline gap-1">
         <motion.span
           className="font-semibold text-[#0a0a0a] text-5xl md:text-[96px] leading-none tracking-[-0.05em] tabular-nums"
           key={fitPct}
@@ -33,7 +32,7 @@ export default function FitConfidenceMeter({ fitPct }: FitConfidenceMeterProps) 
         </span>
       </div>
       <span
-        className={`${wtwFontMono} text-[9.5px] uppercase tracking-[0.14em] text-[#6b6b6b]`}
+        className={`font-medium text-[9.5px] uppercase tracking-[0.14em] text-[#6b6b6b]`}
       >
         FIT CONFIDENCE
       </span>
