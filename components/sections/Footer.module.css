@@ -65,6 +65,9 @@
   font-variation-settings: "opsz" 72;
   letter-spacing: -0.01em;
   color: #fff;
+  /* The font's text area is taller than this box and would catch clicks meant for
+     the links above and below it. */
+  overflow-y: clip;
 }
 .legal {
   display: grid;
