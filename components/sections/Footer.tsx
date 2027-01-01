@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { EXPLORE_FEED_ENABLED } from "@/lib/features";
 import SummarizePageWithAI from "./SummarizePageWithAI";
 import FooterGroup from "./FooterGroup";
+import FooterWordmark from "./FooterWordmark";
 import styles from "./Footer.module.css";
 
 const groups = [
@@ -115,7 +115,7 @@ export default function Footer() {
             <div className={styles.summary}><SummarizePageWithAI /></div>
           </div>
         </div>
-        <Link className={styles.wordmark} href="/" aria-label="Slidez home">Slidez</Link>
+        <FooterWordmark />
         <div className={styles.legal}>
           <span>© {new Date().getFullYear()} Slidez, Inc.</span>
           <div>
