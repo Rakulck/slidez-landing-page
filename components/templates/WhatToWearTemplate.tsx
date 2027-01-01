@@ -1,17 +1,13 @@
 "use client";
 
 import { useState, useRef } from "react";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import StylistToolHeroSection, { StylistToolSection } from "@/components/features/ai-stylist/StylistToolHeroSection";
+import LandingShell from "@/components/templates/LandingShell";
 import BrandsStrip from "@/components/sections/BrandsStrip";
-import { ArrowRight, Camera, Sparkles, ShoppingBag } from "lucide-react";
-
-const U = "https://images.unsplash.com/photo-";
+import { Block, Steps, Faq } from "@/components/sections/StylistSections";
+import { Cards, ToPrompt } from "@/components/sections/LandingBlocks";
+import "@/components/sections/stylist-sections.css";
 
 /* ── Data ─────────────────────────────────────────────────────── */
-
-const WHAT_TO_WEAR_CHIPS = ["Date Night", "Office", "Party", "Beach", "Casual", "Winter"];
 
 const WHAT_TO_WEAR_PROMPTS = [
   "What should I wear on a date night?",
@@ -75,20 +71,14 @@ const OUTFIT_IDEAS = [
 // Section 3 — How Slidez Helps
 const HOW_HELPS = [
   {
-    icon: Camera,
-    num: "01",
     title: "See the outfit on yourself",
     text: "Upload your photo and try outfits instantly.",
   },
   {
-    icon: Sparkles,
-    num: "02",
     title: "Find ideas faster",
     text: "Get complete looks based on your occasion or style.",
   },
   {
-    icon: ShoppingBag,
-    num: "03",
     title: "Try before you buy",
     text: "Experience fashion like a real store.",
   },
@@ -156,19 +146,12 @@ const FAQ_ITEMS = [
   },
 ];
 
-/* ── Shared glow orb ──────────────────────────────────────────── */
-function GlowOrb() {
-  return (
-    <div
-      aria-hidden
-      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-      style={{
-        background:
-          "radial-gradient(ellipse at center, rgba(192,192,192,0.07) 0%, transparent 70%)",
-      }}
-    />
-  );
-}
+const RELATED = [
+  { label: "Outfit Ideas",            href: "/outfit-ideas",            desc: "Browse AI outfit ideas for any style or occasion.", img: "/outfits/rooftop-outfit.jpeg" },
+  { label: "Date Night Outfit Ideas", href: "/date-night-outfit-ideas", desc: "Romantic evening looks, even in cold weather.",       img: "/outfits/restaurant-dinner.jpeg" },
+  { label: "Office Outfit Ideas",     href: "/office-outfit-ideas",     desc: "Professional winter styles for the modern workplace.", img: "/outfits/winter-office.jpeg" },
+  { label: "Winter Outfit Ideas",     href: "/winter-outfit-ideas",     desc: "Cozy layered looks for the colder months.",            img: "/outfits/winter-look.jpeg" },
+];
 
 /* ── Component ────────────────────────────────────────────────── */
 
@@ -184,350 +167,74 @@ export default function WhatToWearTemplate() {
   };
 
   return (
-    <main className="overflow-hidden">
-      <Navbar />
+    <LandingShell
+      hero={{
+        ariaLabel: "What should you wear",
+        title: "What should I wear today?",
+        subtitle: "Describe the moment. Your stylist pulls a look and tries it on your model — instantly.",
+        sectionRef,
+        externalPrompt,
+        externalPromptKey,
+        submitLabel: "Style me",
+        prompts: WHAT_TO_WEAR_PROMPTS,
+      }}
+    >
+      <div className="ais sx">
+        <Block eyebrow="Style Inspirations" title="Outfit Ideas You Can Try" lead="Explore different looks and create your own.">
+          <Cards
+            cols={3}
+            items={OUTFIT_IDEAS.map(({ title, sub, prompt, img, alt }) => ({
+              title,
+              sub,
+              img,
+              alt,
+              action: "Get this look",
+              onClick: () => fillPrompt(prompt),
+            }))}
+          />
+        </Block>
 
-      {/* ─────────────────────────────────────────────────────────
-          1. HERO
-      ───────────────────────────────────────────────────────── */}
-      <StylistToolHeroSection
-        ariaLabel="What should you wear"
-        title="What should I wear today?"
-        subtitle="Describe the moment. Your stylist pulls a look and tries it on your model — instantly."
-        sectionRef={sectionRef}
-        externalPrompt={externalPrompt}
-        externalPromptKey={externalPromptKey}
-        submitLabel="Style me"
-        chips={WHAT_TO_WEAR_CHIPS}
-        prompts={WHAT_TO_WEAR_PROMPTS}
+        <Steps eyebrow="The Experience" title="How Slidez Helps You Decide" steps={HOW_HELPS.map(({ title, text }) => ({ title, body: text }))} />
+      </div>
+
+      <BrandsStrip
+        title="Styles from brands you love"
+        subtitle="Create outfits using products from brands you already shop."
+        variant="full"
+        theme="light"
       />
 
-      {/* ─────────────────────────────────────────────────────────
-          2. OUTFIT IDEAS YOU CAN TRY
-      ───────────────────────────────────────────────────────── */}
-      <section
-        data-nav-theme="light-bg"
-        aria-label="Outfit ideas you can try"
-        className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-20 px-6"
-      >
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/30 mb-4">
-              Style Inspirations
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-black">
-              Outfit Ideas You Can Try
-            </h2>
-            <p className="mt-3 text-black/40 text-base max-w-sm mx-auto">
-              Explore different looks and create your own.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            {OUTFIT_IDEAS.map(({ title, sub, prompt, img, alt }) => (
-              <div
-                key={title}
-                className="group rounded-2xl border border-black/[0.07] bg-[#fafafa] overflow-hidden"
-              >
-                <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#e8e8e8]">
-                  <img
-                    src={img}
-                    alt={alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-4">
-                  <p className="font-semibold text-black text-sm mb-0.5">{title}</p>
-                  <p className="text-black/38 text-xs mb-3 leading-relaxed">{sub}</p>
-                  <button
-                    onClick={() => fillPrompt(prompt)}
-                    className="text-[11px] font-semibold text-black/50 hover:text-black transition-colors duration-200 flex items-center gap-1"
-                  >
-                    Get this look
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          3. HOW SLIDEZ HELPS
-      ───────────────────────────────────────────────────────── */}
-      <section
-        data-nav-theme="light-bg"
-        aria-label="How Slidez helps you decide"
-        className="relative z-30 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-20 px-6"
-      >
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/30 mb-4">
-              The Experience
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-black">
-              How Slidez Helps You Decide
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {HOW_HELPS.map(({ icon: Icon, num, title, text }) => (
-              <div
-                key={title}
-                className="relative p-8 rounded-2xl border border-black/[0.07] bg-white overflow-hidden"
-              >
-                <span className="absolute top-5 right-6 text-[5rem] font-bold leading-none text-black/[0.04] select-none pointer-events-none">
-                  {num}
-                </span>
-                <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center mb-6">
-                    <Icon className="w-5 h-5 text-white" />
-                  </div>
-                  <p className="font-semibold text-black text-base mb-2 leading-snug">{title}</p>
-                  <p className="text-black/40 text-sm leading-relaxed">{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          4. BRANDS
-      ───────────────────────────────────────────────────────── */}
-      <section
-        data-nav-theme="light-bg"
-        aria-label="Brands you can style with"
-        className="relative z-40 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-6"
-      >
-        <BrandsStrip
-          title="Styles from brands you love"
-          subtitle="Create outfits using products from brands you already shop."
-          variant="full"
-          theme="light"
-        />
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          5. OCCASION LIBRARY
-      ───────────────────────────────────────────────────────── */}
-      <section
-        data-nav-theme="light-bg"
-        aria-label="What to wear for every occasion"
-        className="relative z-50 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-20 px-6"
-      >
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/30 mb-4">
-              Occasion Guide
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-black">
-              What to Wear For Every Occasion
-            </h2>
-            <p className="mt-3 text-black/40 text-base max-w-sm mx-auto">
-              Start with your occasion and explore a look that fits.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {OCCASIONS.map(({ title, prompt, img, alt }) => (
-              <button
-                key={title}
-                onClick={() => fillPrompt(prompt)}
-                className="group flex flex-col rounded-2xl border border-black/[0.07] bg-white overflow-hidden
-                  hover:border-black/20 hover:shadow-md hover:-translate-y-1
-                  transition-all duration-300 text-left cursor-pointer"
-              >
-                <div className="relative w-full aspect-[4/5] overflow-hidden bg-[#e0e0e0] shrink-0">
-                  <img
-                    src={img}
-                    alt={alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-4 flex items-center justify-between gap-2">
-                  <p className="font-semibold text-black text-sm leading-snug">{title}</p>
-                  <ArrowRight className="w-4 h-4 text-black/30 group-hover:text-black shrink-0 transition-colors duration-200" />
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          6. SECOND INPUT — CREATE YOUR LOOK
-      ───────────────────────────────────────────────────────── */}
-      <section
-        data-nav-theme="dark-bg"
-        aria-label="Create your look"
-        className="relative z-[55] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-24 px-6"
-      >
-        <GlowOrb />
-
-        <div className="relative z-10 w-full max-w-3xl mx-auto text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/25 mb-6">
-            Style Tool
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight mb-4">
-            Create Your Look
-          </h2>
-          <p className="text-base text-white/40 max-w-sm mx-auto mb-10 leading-relaxed">
-            Describe where you&rsquo;re going or the style you want.
-          </p>
-
-          <StylistToolSection
-            submitLabel="Find My Outfit"
-            chips={WHAT_TO_WEAR_CHIPS}
-            prompts={WHAT_TO_WEAR_PROMPTS}
-            className="w-full max-w-[800px] mx-auto"
+      <div className="ais sx">
+        <Block eyebrow="Occasion Guide" title="What to Wear For Every Occasion" lead="Start with your occasion and explore a look that fits.">
+          <Cards
+            cols={3}
+            items={OCCASIONS.map(({ title, prompt, img, alt }) => ({ title, img, alt, onClick: () => fillPrompt(prompt) }))}
           />
-        </div>
-      </section>
+        </Block>
 
-      {/* ─────────────────────────────────────────────────────────
-          7. TRY WITH SLIDEZ CTA
-      ───────────────────────────────────────────────────────── */}
-      <section
-        data-nav-theme="light-bg"
-        aria-label="Try with Slidez"
-        className="relative z-[60] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6"
-      >
-        <div className="max-w-xl mx-auto text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-black/30 mb-6">
-            The App
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-black tracking-tight leading-tight mb-6">
-            Try It With Slidez
-          </h2>
-          <p className="text-base text-black/40 max-w-sm mx-auto mb-8 leading-relaxed">
-            Upload your photo, explore outfit ideas, and see what fits your style.
-          </p>
+        <ToPrompt eyebrow="Style Tool" title="Create Your Look" lead="Describe where you’re going or the style you want." label="Find My Outfit" />
 
-          <ul className="flex flex-col items-center gap-3.5 mb-10">
-            {[
-              "Upload your photo",
-              "Create outfit ideas",
-              "Try clothes before buying",
-            ].map((point) => (
-              <li
-                key={point}
-                className="flex items-center justify-center gap-3 text-black/50 text-base"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-black/25 shrink-0" />
-                {point}
+        <Block eyebrow="The App" title="Try It With Slidez" lead="Upload your photo, explore outfit ideas, and see what fits your style.">
+          <ul className="lks">
+            {["Upload your photo", "Create outfit ideas", "Try clothes before buying"].map((point) => (
+              <li key={point}>
+                <span>{point}</span>
               </li>
             ))}
           </ul>
-
-          <a
-            href="/download"
-            className="inline-flex items-center gap-2.5 px-8 py-4 bg-black text-white text-sm font-semibold rounded-full
-              shadow-[0_2px_16px_rgba(0,0,0,0.18),0_1px_4px_rgba(0,0,0,0.12)]
-              hover:shadow-[0_4px_28px_rgba(0,0,0,0.3)] hover:scale-[1.05] hover:-translate-y-px
-              active:scale-[0.97] transition-all duration-200"
-          >
-            Open Slidez AI Stylist
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          8. FAQ
-      ───────────────────────────────────────────────────────── */}
-      <section
-        data-nav-theme="light-bg"
-        aria-label="What to wear FAQ"
-        className="relative z-[65] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-20 px-6"
-      >
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/30 mb-4">
-              Questions
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-black">
-              Frequently Asked
-            </h2>
+          <div className="ex-cta">
+            <a className="btn" href="/download">Open Slidez AI Stylist</a>
           </div>
+        </Block>
 
-          <div>
-            {FAQ_ITEMS.map(({ q, a }, i) => (
-              <details key={i} className="group border-b border-black/[0.08] last:border-b-0">
-                <summary className="flex items-center justify-between gap-4 py-5 list-none cursor-pointer [&::-webkit-details-marker]:hidden">
-                  <span className="text-base md:text-lg font-semibold text-black group-hover:text-black/65 transition-colors duration-200 text-left">
-                    {q}
-                  </span>
-                  <span className="shrink-0 w-7 h-7 rounded-full border border-black/10 flex items-center justify-center text-black/40 group-hover:border-black/25 group-hover:text-black/60 transition-all duration-200 relative">
-                    <span className="block w-3 h-px bg-current" />
-                    <span className="block w-px h-3 bg-current absolute group-open:opacity-0 transition-opacity duration-200" />
-                  </span>
-                </summary>
-                <p className="pb-5 text-black/55 text-base leading-relaxed">{a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+        <Faq eyebrow="Questions" title="Frequently Asked" items={FAQ_ITEMS} />
 
-      {/* ── Related Pages ───────────────────────────────────────── */}
-      <section
-        data-nav-theme="dark-bg"
-        aria-label="Related outfit idea pages"
-        className="relative z-[70] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-20 px-6"
-      >
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-4">
-              More Style Guides
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-              Related Pages
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { label: "Outfit Ideas",            href: "/outfit-ideas",            desc: "Browse AI outfit ideas for any style or occasion.", img: "/outfits/rooftop-outfit.jpeg" },
-              { label: "Date Night Outfit Ideas", href: "/date-night-outfit-ideas", desc: "Romantic evening looks, even in cold weather.",       img: "/outfits/restaurant-dinner.jpeg" },
-              { label: "Office Outfit Ideas",     href: "/office-outfit-ideas",     desc: "Professional winter styles for the modern workplace.", img: "/outfits/winter-office.jpeg" },
-              { label: "Winter Outfit Ideas",     href: "/winter-outfit-ideas",     desc: "Cozy layered looks for the colder months.",            img: "/outfits/winter-look.jpeg" },
-            ].map(({ label, href, desc, img }) => (
-              <a
-                key={label}
-                href={href}
-                className="group rounded-2xl border border-[rgba(192,192,192,0.1)] bg-[rgba(255,255,255,0.03)] overflow-hidden
-                  hover:border-[rgba(192,192,192,0.25)] hover:bg-[rgba(255,255,255,0.05)]
-                  transition-all duration-200"
-              >
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img
-                    src={img}
-                    alt={label}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-5">
-                  <p className="font-semibold text-white text-sm mb-1.5">{label}</p>
-                  <p className="text-white/35 text-xs leading-relaxed">{desc}</p>
-                  <ArrowRight className="w-3.5 h-3.5 text-white/20 mt-3 group-hover:text-white/50 group-hover:translate-x-0.5 transition-all duration-200" />
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Footer ──────────────────────────────────────────────── */}
-      <div className="relative z-[80] -mt-10 rounded-t-[2.5rem] overflow-hidden">
-        <Footer />
+        <Block eyebrow="More Style Guides" title="Related Pages">
+          <Cards
+            items={RELATED.map(({ label, href, desc, img }) => ({ title: label, href, body: desc, img }))}
+          />
+        </Block>
       </div>
-    </main>
+    </LandingShell>
   );
 }

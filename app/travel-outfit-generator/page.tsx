@@ -1,29 +1,8 @@
+import LandingShell from "@/components/templates/LandingShell";
+import { Block, PointList, Points, Steps, Cta, Faq, LinkRow } from "@/components/sections/StylistSections";
+import { Cards, Stats, Flow, Figure, Chips, ToPrompt } from "@/components/sections/LandingBlocks";
+import "@/components/sections/stylist-sections.css";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import StylistToolHeroSection, { StylistToolSection } from "@/components/features/ai-stylist/StylistToolHeroSection";
-import {
-  ArrowRight,
-  Sparkles,
-  Shirt,
-  Wand2,
-  Eye,
-  ShoppingBag,
-  Compass,
-  Palette,
-  CheckCircle2,
-  Layers,
-  Luggage,
-  Plane,
-  Sun,
-  Palmtree,
-  MapPin,
-  CloudSun,
-  Waves,
-  Search,
-} from "lucide-react";
 import { CANONICAL_BASE, ASSETS_BASE_URL } from "@/lib/outfit-pages";
 
 /* ── Metadata & SEO ───────────────────────────────────────────── */
@@ -271,22 +250,18 @@ const SAMPLE_TRAVEL_LOOKS = [
 
 const TRAVEL_STYLE_SOLUTIONS = [
   {
-    icon: <CloudSun className="w-5 h-5 text-neutral-900" />,
     title: "Destination Weather & Climate Layering",
     body: "From humid island mornings to brisk evening breezes, Slidez coordinates breathable base pieces and packable layers so you stay comfortable in changing climates.",
   },
   {
-    icon: <Luggage className="w-5 h-5 text-neutral-900" />,
     title: "Capsule Mix-and-Match Versatility",
     body: "Pack less and wear more. Every recommended piece pairs with multiple items, creating dozens of stylish travel outfit combinations from just a carry-on bag.",
   },
   {
-    icon: <Shirt className="w-5 h-5 text-neutral-900" />,
     title: "Wrinkle-Resistant & Packable Fabrics",
     body: "Slidez prioritizes low-maintenance textiles like linen blends, modal cotton, and performance stretch that emerge from your suitcase ready to wear.",
   },
   {
-    icon: <MapPin className="w-5 h-5 text-neutral-900" />,
     title: "Cultural & Itinerary Etiquette",
     body: "From modest attire for historic landmarks and religious temples to chic resort dress codes, get outfits that match local customs and specific activities.",
   },
@@ -370,42 +345,34 @@ const DESTINATIONS_DATA = [
 
 const CAPABILITIES = [
   {
-    icon: <Wand2 className="w-5 h-5 text-neutral-950" />,
     title: "Destination-Aware Recommendations",
     desc: "Cuts, fabrics, and silhouettes hand-selected specifically for your trip destination, local weather, and itinerary.",
   },
   {
-    icon: <Sparkles className="w-5 h-5 text-neutral-950" />,
     title: "AI Travel Outfit Generator",
     desc: "Intelligent algorithmic styling built on packing efficiency, versatile color palettes, and global fashion trends.",
   },
   {
-    icon: <Compass className="w-5 h-5 text-neutral-950" />,
     title: "Outfits for Every Destination",
     desc: "From European cobblestone walking tours and tropical Caribbean resorts to mountain weekend road trips.",
   },
   {
-    icon: <Shirt className="w-5 h-5 text-neutral-950" />,
     title: "Travel Outfits for Women & Men",
     desc: "Dedicated styling logic tailored to women's and men's distinct travel silhouettes, fits, and capsule wardrobe essentials.",
   },
   {
-    icon: <Eye className="w-5 h-5 text-neutral-950" />,
     title: "AI Virtual Try-On Before Packing",
     desc: "Realistic preview projecting vacation dresses, linen sets, and transit layers directly onto your photo before you pack.",
   },
   {
-    icon: <Layers className="w-5 h-5 text-neutral-950" />,
     title: "Capsule Wardrobe Planning",
     desc: "Easily mix-and-match a compact set of tops, bottoms, layers, and shoes to unlock dozens of unique vacation looks.",
   },
   {
-    icon: <Search className="w-5 h-5 text-neutral-950" />,
     title: "Travel Fashion Inspiration",
     desc: "Import vacation mood boards from Pinterest or Instagram and let Slidez find shoppable matching travel garments.",
   },
   {
-    icon: <ShoppingBag className="w-5 h-5 text-neutral-950" />,
     title: "Smart Packing Assistance",
     desc: "Direct retailer links, packing checklists, and suitcase gap analysis so you only bring clothes you will actually wear.",
   },
@@ -472,669 +439,186 @@ const RECOMMENDED_BLOGS = [
 export default function AITravelOutfitGeneratorPage() {
   return (
     <>
-      {/* Schema Injection */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
 
-      <main className="overflow-hidden bg-[#ffffff]">
-        <Navbar />
-
-        {/* ── Fold 1: Hero Section ──────────────────────────── */}
-        <StylistToolHeroSection
-          ariaLabel="AI travel outfit generator"
-          title="AI Travel Outfit Generator"
-          subtitle={
-            <>
+      <LandingShell
+        hero={{
+          ariaLabel: "AI travel outfit generator",
+          title: "AI Travel Outfit Generator",
+          subtitle: <>
               Discover stylish travel outfit ideas and explore curated vacation outfit ideas with Slidez&apos;s AI travel outfit generator.
               <br className="hidden sm:inline" /> Create comfortable travel outfit combinations for any destination, get holiday outfit inspiration for women and men, and virtually try on clothes before you pack.
-            </>
-          }
-          submitLabel="Generate travel outfit"
-          chips={[
-            "Airport Comfort",
-            "Beach Vacation",
-            "European City Break",
-            "Tropical Resort",
-            "Mountain & Hiking",
-            "Business Travel",
-          ]}
-        />
+            </>,
+          submitLabel: "Generate travel outfit",
+        }}
+      >
+        <div className="ais sx">
+          <Block>
+            <Figure
+              src="/travel-outfit-hero.png"
+              alt="AI Travel Outfit Generator interface showing vacation fashion recommendations"
+              width={624}
+              height={164}
+            />
+            <ul className="lks">
+              <li><span>Destination-Aware Outfits</span></li>
+              <li><span>Comfortable Airport Looks</span></li>
+              <li><span>Virtual Try-On Before Packing</span></li>
+            </ul>
+          </Block>
 
-        {/* Hero Visual Preview Card */}
-        <section
-          aria-label="Travel outfit generator preview"
-          className="relative z-10 -mt-6 sm:-mt-8 max-w-4xl mx-auto px-6 mb-10 text-center"
-        >
-          <div className="relative rounded-3xl overflow-hidden border border-neutral-200/80 bg-gradient-to-b from-neutral-50 to-white p-3 sm:p-5 shadow-lg">
-            <div className="relative w-full aspect-[624/164] max-h-[170px] rounded-2xl overflow-hidden bg-neutral-100">
-              <Image
-                src="/travel-outfit-hero.png"
-                alt="AI Travel Outfit Generator interface showing vacation fashion recommendations"
-                fill
-                fetchPriority="high"
-                priority
-                className="object-contain"
-                sizes="(max-width: 768px) 100vw, 850px"
-              />
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-4 text-xs font-medium text-neutral-600">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                Destination-Aware Outfits
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                Comfortable Airport Looks
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                Virtual Try-On Before Packing
-              </span>
-            </div>
-          </div>
-        </section>
+          <Block
+            eyebrow="Personalized Destination Styling"
+            title="Discover Travel Outfits That Match Your Destination"
+            lead="Packing for a trip can be challenging: limited suitcase space, unpredictable weather, and different cultural dress codes often lead to overpacking unworn clothes. Slidez lets you share your destination, planned activities, personal aesthetic, and climate so you discover tailored travel clothing ideas and complete outfits for vacation tailored exclusively to you."
+          >
+            <Cards
+              items={SAMPLE_TRAVEL_LOOKS.map((l) => ({
+                title: l.title,
+                img: l.src,
+                alt: l.alt,
+                tag: l.occasion,
+                sub: `Vibe: ${l.vibe}`,
+                chips: l.tags,
+              }))}
+            />
+            <PointList items={TRAVEL_STYLE_SOLUTIONS} />
+          </Block>
 
-        {/* ── Fold 2: Discover Travel Outfits That Match Your Destination ────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Personalized Destination Styling
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-6">
-                Discover Travel Outfits That Match Your Destination
-              </h2>
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed">
-                Packing for a trip can be challenging: limited suitcase space, unpredictable weather, and different cultural dress
-                codes often lead to overpacking unworn clothes. Slidez lets you share your destination, planned activities, personal
-                aesthetic, and climate so you discover tailored travel clothing ideas and complete outfits for vacation tailored
-                exclusively to you.
-              </p>
-            </div>
+          <Block
+            eyebrow="Intelligent Vacation Wardrobe"
+            title="Create Your Perfect Travel Look With AI"
+            lead="Unlock endless travel fashion inspiration powered by artificial intelligence. Slidez combines local destination climate data, packing space optimization, multi-source style inspiration, and virtual try-on into one intuitive travel wardrobe planner."
+          >
+            <Figure
+              src="/travel-outfit-features.png"
+              alt="Slidez AI Travel Outfit Generator features and interface preview"
+              width={624}
+              height={349}
+            />
+            <PointList
+              items={[
+              { title: "AI Travel Wardrobe Planner", body: "Instead of guessing what to pack, share your travel itinerary. The AI generates a modular capsule wardrobe of tops, bottoms, layers, and footwear that mix and match for every day of your trip." },
+              { title: "Destination & Weather Intelligence", body: "Automatically adapts to temperature swings, humidity levels, and seasonal rainfall across global destinations, ensuring your vacation outfits keep you comfortable from arrival to departure." },
+              { title: "Multi-Source Vacation Inspiration", body: "Save vacation looks from Pinterest, Instagram, or TikTok and import them into Slidez. The AI breaks down each ensemble and finds matching, shoppable travel clothing items." },
+              { title: "AI Virtual Try-On Before Packing", body: "Preview how vacation dresses, linen sets, and airport outfits look on your silhouette before packing or buying. Realistic neural drape modeling eliminates fit doubts." },
+            ]}
+            />
+          </Block>
 
-            {/* Sample Outfits Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-              {SAMPLE_TRAVEL_LOOKS.map((item) => (
-                <div
-                  key={item.title}
-                  className="group rounded-3xl overflow-hidden border border-neutral-200/80 bg-neutral-50 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-                >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      loading="lazy"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    />
-                    <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-white text-[11px] font-medium px-3 py-1 rounded-full">
-                      {item.occasion}
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-semibold text-neutral-900 text-lg mb-1">{item.title}</h3>
-                      <p className="text-neutral-500 text-xs mb-3.5">Vibe: {item.vibe}</p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-neutral-200/60">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="inline-block text-[10px] font-medium bg-white text-neutral-600 px-2 py-0.5 rounded-md border border-neutral-200"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Travel Style Solutions */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {TRAVEL_STYLE_SOLUTIONS.map((sol) => (
-                <div
-                  key={sol.title}
-                  className="p-6 rounded-2xl border border-neutral-200/70 bg-[#fafafa] hover:bg-white hover:border-neutral-300 transition-colors"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200/80 flex items-center justify-center mb-4 shadow-sm">
-                    {sol.icon}
-                  </div>
-                  <h3 className="font-semibold text-neutral-900 text-base mb-2">{sol.title}</h3>
-                  <p className="text-neutral-500 text-sm leading-relaxed">{sol.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 3: Create Your Perfect Travel Look With AI ──────── */}
-        <section
-          data-nav-theme="dark-bg"
-          className="relative z-30 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-24 px-6 text-white"
-        >
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(14,165,233,0.08) 0%, transparent 70%)" }}
+          <ToPrompt
+            lead="Try typing a travel destination or trip style to see how the AI Travel Outfit Generator styles you:"
+            label="Generate Travel Look"
           />
 
-          <div className="relative z-10 max-w-5xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-14">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400 mb-3">
-                Intelligent Vacation Wardrobe
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-                Create Your Perfect Travel Look With AI
-              </h2>
-              <p className="text-neutral-400 text-base sm:text-lg leading-relaxed">
-                Unlock endless travel fashion inspiration powered by artificial intelligence. Slidez combines local destination
-                climate data, packing space optimization, multi-source style inspiration, and virtual try-on into one intuitive
-                travel wardrobe planner.
-              </p>
-            </div>
-
-            {/* Feature Banner Showcase (image2 from design doc) */}
-            <div className="mb-14 rounded-3xl overflow-hidden border border-white/10 bg-white/[0.03] p-4 sm:p-6 backdrop-blur-md">
-              <div className="relative w-full aspect-[624/349] max-h-[360px] rounded-2xl overflow-hidden bg-black/40">
-                <Image
-                  src="/travel-outfit-features.png"
-                  alt="Slidez AI Travel Outfit Generator features and interface preview"
-                  fill
-                  loading="lazy"
-                  className="object-contain"
-                  sizes="(max-width: 1024px) 100vw, 950px"
-                />
-              </div>
-            </div>
-
-            {/* 4 Pillars of AI Travel Styling */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
-                    <Luggage className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">AI Travel Wardrobe Planner</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Instead of guessing what to pack, share your travel itinerary. The AI generates a modular capsule wardrobe of
-                  tops, bottoms, layers, and footwear that mix and match for every day of your trip.
-                </p>
-              </div>
-
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                    <Sun className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Destination & Weather Intelligence</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Automatically adapts to temperature swings, humidity levels, and seasonal rainfall across global destinations,
-                  ensuring your vacation outfits keep you comfortable from arrival to departure.
-                </p>
-              </div>
-
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                    <Compass className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Multi-Source Vacation Inspiration</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Save vacation looks from Pinterest, Instagram, or TikTok and import them into Slidez. The AI breaks down each
-                  ensemble and finds matching, shoppable travel clothing items.
-                </p>
-              </div>
-
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
-                    <Eye className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">AI Virtual Try-On Before Packing</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Preview how vacation dresses, linen sets, and airport outfits look on your silhouette before packing or buying.
-                  Realistic neural drape modeling eliminates fit doubts.
-                </p>
-              </div>
-            </div>
-
-            {/* Interactive Embedded Tool Section */}
-            <div className="pt-8 border-t border-white/10 text-center">
-              <p className="text-neutral-300 text-sm font-medium mb-6">
-                Try typing a travel destination or trip style to see how the AI Travel Outfit Generator styles you:
-              </p>
-              <StylistToolSection
-                submitLabel="Generate Travel Look"
-                chips={["Beach Resort", "Airport Comfort", "Europe Sightseeing", "Tropical Getaway", "Mountain Trip", "Business Trip"]}
-                className="w-full max-w-[760px] mx-auto"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 4: How Slidez's Travel Outfit Generator Works ── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-40 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Simple 5-Step Process
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-                How Slidez&apos;s Travel Outfit Generator Works
-              </h2>
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed">
-                From telling Slidez what you are looking for to previewing complete looks in a virtual fitting room, here is how Slidez
-                curates your perfect travel wardrobe.
-              </p>
-            </div>
-
-            <div className="relative space-y-6">
-              {HOW_IT_WORKS_STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className="flex flex-col sm:flex-row items-start gap-6 p-7 sm:p-8 rounded-3xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 transition-all hover:shadow-md"
-                >
-                  <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-neutral-900 text-white font-bold text-xl shrink-0 shadow-sm">
-                    {item.step}
-                  </div>
-                  <div className="flex-1">
-                    <div className="inline-block text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                      {item.badge}
-                    </div>
-                    <h3 className="text-xl font-bold text-neutral-900 mb-2">{item.title}</h3>
-                    <p className="text-neutral-600 text-base leading-relaxed">{item.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 5: Discover Travel Outfits for Every Destination ── */}
-        <section
-          data-nav-theme="dark-bg"
-          className="relative z-50 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#0c0c0c] py-24 px-6 text-white"
-        >
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, transparent 70%)" }}
+          <Steps
+            eyebrow="Simple 5-Step Process"
+            title="How Slidez's Travel Outfit Generator Works"
+            lead="From telling Slidez what you are looking for to previewing complete looks in a virtual fitting room, here is how Slidez curates your perfect travel wardrobe."
+            steps={HOW_IT_WORKS_STEPS.map((s) => ({ title: s.title, body: s.body, tag: s.badge }))}
           />
 
-          <div className="relative z-10 max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-400 mb-3">
-                Destination Versatility
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-                Discover Travel Outfits for Every Destination
-              </h2>
-              <p className="text-neutral-400 text-base sm:text-lg leading-relaxed">
-                Whether you need breezy beach vacation outfits, comfortable airport travel attire, chic European city looks, or
-                sophisticated holiday dinners, Slidez coordinates every outfit with climate awareness and effortless style.
-              </p>
+          <Block
+            eyebrow="Destination Versatility"
+            title="Discover Travel Outfits for Every Destination"
+            lead="Whether you need breezy beach vacation outfits, comfortable airport travel attire, chic European city looks, or sophisticated holiday dinners, Slidez coordinates every outfit with climate awareness and effortless style."
+          >
+            <Cards
+              cols={DESTINATIONS_DATA.length % 3 ? 2 : 3}
+              wide
+              items={DESTINATIONS_DATA.map((o) => ({
+                title: o.category,
+                img: o.src,
+                alt: o.alt,
+                tag: o.subtitle,
+                body: o.description,
+                chipsLabel: "Key Travel Staples",
+                chips: o.keyPieces,
+                note: (
+                  <>
+                    <b>Styling Tip:</b> <span>{o.stylingTip}</span>
+                  </>
+                ),
+              }))}
+            />
+            <div className="ex-cta">
+              <h3>Looking for Specific Vacation Outfit Inspiration?</h3>
+              <p className="lead">Explore dedicated style guides for packing light, color matching, dress codes, and smart seasonal layering.</p>
             </div>
+            <Chips
+              items={[
+                { label: "What to Wear for Every Occasion →", href: "/blog/what-to-wear-every-occasion-ai-guide" },
+                { label: "Build a Travel Capsule Wardrobe →", href: "/blog/build-a-wardrobe-around-your-lifestyle" },
+                { label: "Best Travel Fabrics & Fit →", href: "/blog/how-to-choose-clothes-fit-fabric-silhouette" },
+              ]}
+            />
+          </Block>
 
-            {/* Destination Showcase Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
-              {DESTINATIONS_DATA.map((dest) => (
-                <div
-                  key={dest.category}
-                  className="rounded-3xl border border-white/10 bg-white/[0.03] overflow-hidden backdrop-blur-sm flex flex-col justify-between hover:border-white/20 transition-all duration-300"
-                >
-                  <div className="relative h-60 w-full overflow-hidden bg-neutral-900">
-                    <Image
-                      src={dest.src}
-                      alt={dest.alt}
-                      fill
-                      loading="lazy"
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                    <div className="absolute bottom-4 left-5 right-5">
-                      <span className="text-[11px] font-semibold text-sky-400 uppercase tracking-wider block mb-1">
-                        {dest.subtitle}
-                      </span>
-                      <h3 className="text-2xl font-bold text-white">{dest.category}</h3>
-                    </div>
-                  </div>
+          <Block
+            eyebrow="Virtual Try-On Experience"
+            title="Try Your Travel Outfits Before You Buy"
+            lead="Vacation dresses, airy linen separates, and airport transit layers drape differently depending on height and body silhouette. Slidez lets you visualize recommended travel clothing directly on your photo so you only pack and buy pieces you love."
+          >
+            <Flow
+              from={{
+                step: "Step 1",
+                title: "Choose Travel Outfit Item",
+                img: "/outfits/beach-look.jpeg",
+                alt: "Vacation travel linen shirt and resort outfit",
+                note: "Selected by AI Travel Outfit Generator",
+              }}
+              engine={{ title: "AI Neural Try-On", note: "Drape, fit & destination comfort" }}
+              to={{
+                step: "Step 2",
+                title: "See It On Your Body",
+                img: "/models/brunette-woman.png",
+                alt: "Virtual try-on model preview wearing travel outfit",
+                note: "Realistic fit, drape, and proportion",
+              }}
+            />
+            <Stats
+              items={[
+                ["100% Free", "Unlimited vacation try-ons on iOS & Android"],
+                ["< 5 Seconds", "Instant AI fabric drape & fit simulation"],
+                ["Zero Overpacking", "Never pack clothes you won't end up wearing"],
+              ]}
+            />
+          </Block>
 
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                    <p className="text-neutral-300 text-sm leading-relaxed mb-6">{dest.description}</p>
-
-                    <div>
-                      <div className="mb-4">
-                        <span className="text-xs uppercase font-semibold text-neutral-400 tracking-wider block mb-2">
-                          Key Travel Staples
-                        </span>
-                        <div className="flex flex-wrap gap-2">
-                          {dest.keyPieces.map((piece) => (
-                            <span
-                              key={piece}
-                              className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 text-white/90 border border-white/10"
-                            >
-                              {piece}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-white/10 text-xs text-neutral-400 flex items-start gap-2">
-                        <span className="text-sky-400 font-bold shrink-0">Styling Tip:</span>
-                        <span>{dest.stylingTip}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Quick Travel Inspiration Callout */}
-            <div className="p-8 rounded-3xl border border-white/10 bg-gradient-to-r from-sky-950/20 via-neutral-900 to-indigo-950/20 text-center">
-              <h3 className="text-xl font-bold text-white mb-2">Looking for Specific Vacation Outfit Inspiration?</h3>
-              <p className="text-neutral-400 text-sm max-w-xl mx-auto mb-5">
-                Explore dedicated style guides for packing light, color matching, dress codes, and smart seasonal layering.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/blog/what-to-wear-every-occasion-ai-guide"
-                  className="text-xs font-semibold px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-                >
-                  What to Wear for Every Occasion →
-                </Link>
-                <Link
-                  href="/blog/build-a-wardrobe-around-your-lifestyle"
-                  className="text-xs font-semibold px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-                >
-                  Build a Travel Capsule Wardrobe →
-                </Link>
-                <Link
-                  href="/blog/how-to-choose-clothes-fit-fabric-silhouette"
-                  className="text-xs font-semibold px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-                >
-                  Best Travel Fabrics & Fit →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 6: Try Your Travel Outfits Before You Buy ── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[55] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Virtual Try-On Experience
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-6">
-                Try Your Travel Outfits Before You Buy
-              </h2>
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed">
-                Vacation dresses, airy linen separates, and airport transit layers drape differently depending on height and body
-                silhouette. Slidez lets you visualize recommended travel clothing directly on your photo so you only pack and buy
-                pieces you love.
-              </p>
-            </div>
-
-            {/* Interactive Try-On Demonstration Card */}
-            <div className="rounded-3xl border border-neutral-200/90 bg-[#fafafa] p-6 sm:p-10 mb-12 shadow-sm">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-                {/* Step 1: Travel Garment */}
-                <div className="flex flex-col items-center text-center p-5 rounded-2xl bg-white border border-neutral-200 shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center mb-3">
-                    <Shirt className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs uppercase font-semibold tracking-wider text-neutral-400 mb-1">Step 1</span>
-                  <h3 className="font-semibold text-neutral-900 mb-3">Choose Travel Outfit Item</h3>
-                  <div className="relative w-36 h-44 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200">
-                    <Image
-                      src="/outfits/beach-look.jpeg"
-                      alt="Vacation travel linen shirt and resort outfit"
-                      fill
-                      loading="lazy"
-                      className="object-cover"
-                    />
-                  </div>
-                  <p className="text-xs text-neutral-500 mt-3">Selected by AI Travel Outfit Generator</p>
-                </div>
-
-                {/* Arrow / Transform Icon */}
-                <div className="flex flex-col items-center justify-center py-2">
-                  <div className="w-12 h-12 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold shadow-md">
-                    <Sparkles className="w-6 h-6 text-sky-400" />
-                  </div>
-                  <span className="text-xs font-semibold text-neutral-700 mt-2">AI Neural Try-On</span>
-                  <span className="text-[11px] text-neutral-400">Drape, fit & destination comfort</span>
-                </div>
-
-                {/* Step 2: See on Photo */}
-                <div className="flex flex-col items-center text-center p-5 rounded-2xl bg-white border border-neutral-200 shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center mb-3">
-                    <Eye className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs uppercase font-semibold tracking-wider text-neutral-400 mb-1">Step 2</span>
-                  <h3 className="font-semibold text-neutral-900 mb-3">See It On Your Body</h3>
-                  <div className="relative w-36 h-44 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200">
-                    <Image
-                      src="/models/brunette-woman.png"
-                      alt="Virtual try-on model preview wearing travel outfit"
-                      fill
-                      loading="lazy"
-                      className="object-cover"
-                    />
-                  </div>
-                  <p className="text-xs text-neutral-500 mt-3">Realistic fit, drape, and proportion</p>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-8 border-t border-neutral-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                <div className="p-3">
-                  <div className="text-2xl font-bold text-neutral-900 mb-1">100% Free</div>
-                  <div className="text-xs text-neutral-500">Unlimited vacation try-ons on iOS & Android</div>
-                </div>
-                <div className="p-3">
-                  <div className="text-2xl font-bold text-neutral-900 mb-1">&lt; 5 Seconds</div>
-                  <div className="text-xs text-neutral-500">Instant AI fabric drape & fit simulation</div>
-                </div>
-                <div className="p-3">
-                  <div className="text-2xl font-bold text-neutral-900 mb-1">Zero Overpacking</div>
-                  <div className="text-xs text-neutral-500">Never pack clothes you won&apos;t end up wearing</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Comprehensive Capabilities Grid ──────────────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[58] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#fafafa] py-24 px-6 border-t border-neutral-200/60"
-        >
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Feature Highlights
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-                Everything You Need to Plan Your Vacation Wardrobe
-              </h2>
-              <p className="text-neutral-500 text-base sm:text-lg leading-relaxed">
-                Slidez brings destination wardrobe planning, outfit recommendations, and virtual try-on together into one
-                effortless app.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {CAPABILITIES.map((cap) => (
-                <div
-                  key={cap.title}
-                  className="p-6 rounded-3xl border border-neutral-200/80 bg-white hover:border-neutral-300 hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-11 h-11 rounded-2xl bg-neutral-50 border border-neutral-200/80 flex items-center justify-center mb-4 shadow-sm">
-                      {cap.icon}
-                    </div>
-                    <h3 className="font-bold text-neutral-900 text-base mb-2">{cap.title}</h3>
-                    <p className="text-neutral-500 text-sm leading-relaxed">{cap.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── CTA Banner ────────────────────────────────────── */}
-        <section
-          data-nav-theme="dark-bg"
-          className="relative z-[60] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#0a0a0a] py-24 px-6 text-white text-center"
-        >
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(14,165,233,0.12) 0%, transparent 70%)" }}
+          <Points
+            eyebrow="Feature Highlights"
+            title="Everything You Need to Plan Your Vacation Wardrobe"
+            lead="Slidez brings destination wardrobe planning, outfit recommendations, and virtual try-on together into one effortless app."
+            items={CAPABILITIES.map((c) => ({ title: c.title, body: c.desc }))}
           />
 
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400 mb-4">
-              Get Started Free
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-              Pack Less, Dress Better With Slidez
-            </h2>
-            <p className="text-neutral-400 text-base sm:text-lg leading-relaxed mb-8">
-              Explore travel outfit ideas, generate personalized vacation wardrobe combinations, and virtually try on clothes
-              in seconds. Free on iOS, Android, and web.
-            </p>
+          <Cta
+            large
+            eyebrow="Get Started Free"
+            title="Pack Less, Dress Better With Slidez"
+            lead="Explore travel outfit ideas, generate personalized vacation wardrobe combinations, and virtually try on clothes in seconds. Free on iOS, Android, and web."
+            label="Open Slidez App"
+            href="/download"
+            secondary={{ label: "Explore Virtual Try-On", href: "/ai-virtual-try-on" }}
+            leftImage="/ai-stylist/cta-left.webp"
+            rightImage="/ai-stylist/cta-right.webp"
+          />
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="/download"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white text-neutral-900 text-sm font-semibold rounded-full shadow-[0_2px_16px_rgba(255,255,255,0.25)] hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
-              >
-                Open Slidez App
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link
-                href="/ai-virtual-try-on"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white text-sm font-semibold rounded-full border border-white/15 hover:bg-white/15 hover:border-white/25 transition-all duration-200"
-              >
-                Explore Virtual Try-On
-              </Link>
-            </div>
-          </div>
-        </section>
+          <Faq
+            eyebrow="Questions & Answers"
+            title="Frequently Asked Questions"
+            lead="Everything you need to know about using Slidez's AI travel outfit generator, planning vacation combinations, and trying on travel looks virtually."
+            items={faqSchema.mainEntity.map((f) => ({ q: f.name, a: f.acceptedAnswer.text }))}
+          />
 
-        {/* ── Fold 7: Frequently Asked Questions ────────────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[65] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Questions & Answers
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-neutral-500 text-base leading-relaxed">
-                Everything you need to know about using Slidez&apos;s AI travel outfit generator, planning vacation combinations,
-                and trying on travel looks virtually.
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              {faqSchema.mainEntity.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-7 rounded-2xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 transition-colors"
-                >
-                  <h3 className="font-bold text-neutral-900 text-base sm:text-lg mb-3">
-                    {item.name}
-                  </h3>
-                  <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-                    {item.acceptedAnswer.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Related Tools & Guides ────────────────────────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[70] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#fafafa] py-20 px-6 border-t border-neutral-200/60"
-        >
-          <div className="max-w-6xl mx-auto">
-            {/* Related Tools */}
-            <div className="mb-14">
-              <h3 className="text-xl font-bold text-neutral-900 mb-6">Explore More Slidez AI Tools</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {RELATED_PAGES.map((page) => (
-                  <Link
-                    key={page.href}
-                    href={page.href}
-                    className="p-5 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all group flex flex-col justify-between"
-                  >
-                    <div>
-                      <h4 className="font-semibold text-neutral-900 text-sm group-hover:text-black mb-1 flex items-center justify-between">
-                        {page.label}
-                        <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                      </h4>
-                      <p className="text-neutral-500 text-xs leading-relaxed">{page.desc}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Recommended Reading */}
-            <div>
-              <h3 className="text-xl font-bold text-neutral-900 mb-6">Recommended Travel & Fashion Guides</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {RECOMMENDED_BLOGS.map((blog) => (
-                  <Link
-                    key={blog.href}
-                    href={blog.href}
-                    className="p-5 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all group flex flex-col justify-between"
-                  >
-                    <div>
-                      <h4 className="font-semibold text-neutral-900 text-sm group-hover:text-black mb-1.5 leading-snug">
-                        {blog.title}
-                      </h4>
-                      <p className="text-neutral-500 text-xs leading-relaxed">{blog.desc}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <Footer />
-      </main>
+          <LinkRow eyebrow="Keep exploring" title="Explore More Slidez AI Tools" items={RELATED_PAGES} />
+          <LinkRow eyebrow="On the blog" title="Recommended Travel & Fashion Guides" items={RECOMMENDED_BLOGS.map((b) => ({ label: b.title, href: b.href, desc: b.desc }))} />
+        </div>
+      </LandingShell>
     </>
   );
 }
-

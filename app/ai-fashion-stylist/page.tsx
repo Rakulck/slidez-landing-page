@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import StylistToolHeroSection, { StylistToolSection } from "@/components/features/ai-stylist/StylistToolHeroSection";
+import LandingShell from "@/components/templates/LandingShell";
 import StylistSections from "@/components/sections/StylistSections";
+import { ToPrompt } from "@/components/sections/LandingBlocks";
+import "@/components/sections/stylist-sections.css";
+import type { Metadata } from "next";
 import { CANONICAL_BASE, ASSETS_BASE_URL } from "@/lib/outfit-pages";
 
 /* ── Metadata ─────────────────────────────────────────────────── */
@@ -186,24 +186,17 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
 
-      <main className="overflow-clip">
-        <Navbar />
-
-        <StylistToolHeroSection
-          ariaLabel="AI fashion stylist"
-          title="AI Fashion Stylist"
-          subtitle={
-            <>
+      <LandingShell
+        hero={{
+          ariaLabel: "AI fashion stylist",
+          title: "AI Fashion Stylist",
+          subtitle: <>
               Your personal AI stylist and AI outfit generator — describe your vibe, occasion, or a single item and get a complete look instantly.
               The virtual stylist app that works from your wardrobe, free on iOS and Android.
-            </>
-          }
-          submitLabel="Style me"
-          chips={["Casual", "Office", "Date Night", "Winter", "Party", "Vacation"]}
-        />
-
-        {/* ── Tired of Guessing ─────────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-clip bg-white">
+            </>,
+          submitLabel: "Style me",
+        }}
+      >
           <StylistSections
             features={{
               eyebrow: "The problem",
@@ -221,51 +214,34 @@ export default function Page() {
               items: BENEFITS,
             }}
           />
-        </section>
 
-        {/* ── Create Your Own Style ─────────────────────────── */}
-        <section data-nav-theme="dark-bg" className="relative z-30 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-24 px-6">
-          <div aria-hidden className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.05) 0%, transparent 70%)" }} />
-          <div className="relative z-10 max-w-3xl mx-auto text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-6">AI Stylist</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
-              Create Your Own Style With AI
-            </h2>
-            <p className="text-white/40 text-base mb-10 max-w-md mx-auto">
-              Type anything — occasion, vibe, or a single item you want to build around.
-            </p>
-            <StylistToolSection
-              submitLabel="Style me"
-              chips={["Casual", "Office", "Date Night", "Winter", "Party", "Vacation"]}
-              className="w-full max-w-[800px] mx-auto"
+          <div className="ais sx">
+            <ToPrompt
+              eyebrow="AI Stylist"
+              title="Create Your Own Style With AI"
+              lead="Type anything — occasion, vibe, or a single item you want to build around."
+              label="Style me"
             />
           </div>
-        </section>
 
-        {/* ── How it works, download, FAQ, links ────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-40 -mt-10 rounded-t-[2.5rem] overflow-clip bg-white">
           <StylistSections
             how={{ eyebrow: "How it works", title: "How Slidez\u2019s AI Fashion Stylist Helps", steps: HOW_IT_WORKS }}
             cta={{
+              large: true,
               eyebrow: "Virtual try-on",
               title: "Open Slidez AI Stylist",
               lead: "Upload your photo, generate outfits with AI Stylist, and try clothes before buying.",
               label: "Open Slidez AI Stylist",
               href: "/download",
               note: "Free on iOS and Android",
-              leftImage: "/ai-stylist/look-6.png",
-              rightImage: "/ai-stylist/person-hoodie-clean.png",
+              leftImage: "/ai-stylist/cta-left.webp",
+              rightImage: "/ai-stylist/cta-right.webp",
             }}
             faq={{ eyebrow: "Questions", title: "Frequently Asked", items: FAQS }}
             reading={{ eyebrow: "On the blog", title: "Recommended Reading", items: RECOMMENDED_READING }}
             related={{ eyebrow: "Keep exploring", title: "Related Pages", items: RELATED }}
           />
-        </section>
-
-        <div className="relative z-[65] -mt-10 rounded-t-[2.5rem] overflow-hidden">
-          <Footer />
-        </div>
-      </main>
+      </LandingShell>
     </>
   );
 }

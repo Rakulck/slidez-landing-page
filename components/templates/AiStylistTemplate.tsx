@@ -98,11 +98,12 @@ export default function AiStylistTemplate() {
           }}
           how={{ eyebrow: "Step by step", title: "How AI Styling Works", steps: AI_STYLIST_STEPS }}
           example={{
-            eyebrow: "Example",
-            title: "How Slidez Styles a Dinner Outfit",
-            promptLabel: "Prompt",
+            eyebrow: "AI Stylist",
+            title: "How Slidez Styles a Vacation Brunch",
+            promptLabel: "Your prompt",
             prompt: AI_STYLIST_EXAMPLE.prompt,
-            outfitLabel: "The outfit",
+            model: AI_STYLIST_EXAMPLE.model,
+            piecesLabel: "The pieces",
             pieces: AI_STYLIST_EXAMPLE.pieces,
             whyLabel: "Why it works",
             why: AI_STYLIST_EXAMPLE.why,
@@ -117,8 +118,8 @@ export default function AiStylistTemplate() {
             label: "Create an Outfit",
             href: OUTFIT_GENERATOR_HREF,
             secondary: { label: "Get the Slidez App", href: "/free-ai-stylist-app" },
-            leftImage: "/ai-stylist/look-6.png",
-            rightImage: "/ai-stylist/person-hoodie-clean.png",
+            leftImage: "/ai-stylist/cta-left.webp",
+            rightImage: "/ai-stylist/cta-right.webp",
           }}
           faq={{ eyebrow: "FAQ", title: "Questions About AI Stylists", items: FAQS }}
           related={{ eyebrow: "Keep exploring", title: "Find More Outfit Ideas", items: AI_STYLIST_RELATED }}

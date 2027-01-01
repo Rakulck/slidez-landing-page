@@ -1,25 +1,8 @@
+import LandingShell from "@/components/templates/LandingShell";
+import { Block, PointList, Points, Steps, Cta, Faq, LinkRow } from "@/components/sections/StylistSections";
+import { Cards, Stats, Flow, ToPrompt } from "@/components/sections/LandingBlocks";
+import "@/components/sections/stylist-sections.css";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import StylistToolHeroSection, { StylistToolSection } from "@/components/features/ai-stylist/StylistToolHeroSection";
-import {
-  ArrowRight,
-  Sparkles,
-  Shirt,
-  Wand2,
-  Eye,
-  ShoppingBag,
-  Compass,
-  Palette,
-  CheckCircle2,
-  RefreshCw,
-  Layers,
-  HeartHandshake,
-  ShieldCheck,
-  Search,
-} from "lucide-react";
 import { CANONICAL_BASE, ASSETS_BASE_URL } from "@/lib/outfit-pages";
 
 /* ── Metadata & SEO ───────────────────────────────────────────── */
@@ -267,22 +250,18 @@ const SAMPLE_LOOKS = [
 
 const SHOPPING_UNCERTAINTY_SOLUTIONS = [
   {
-    icon: <Eye className="w-5 h-5 text-neutral-900" />,
     title: "Eliminate Sizing & Fit Guesswork",
     body: "Stop wondering if clothes will flatter your proportions. Visualize the complete look mapped to your silhouette before purchasing.",
   },
   {
-    icon: <Palette className="w-5 h-5 text-neutral-900" />,
     title: "Guaranteed Palette & Color Harmony",
     body: "Every recommended piece is styled with complementary undertones and balanced contrast that elevates your natural complexion.",
   },
   {
-    icon: <Layers className="w-5 h-5 text-neutral-900" />,
     title: "Build Head-to-Toe Coordinated Looks",
     body: "Say goodbye to 'closet full of clothes, nothing to wear'. Slidez ensures every top has matching bottoms, shoes, and outerwear.",
   },
   {
-    icon: <Shirt className="w-5 h-5 text-neutral-900" />,
     title: "Shop Around Pieces You Already Own",
     body: "Tell the AI personal shopper about a favorite jacket or pair of boots, and get outfits that seamlessly integrate with your existing wardrobe.",
   },
@@ -323,42 +302,34 @@ const HOW_IT_WORKS_STEPS = [
 
 const CAPABILITIES = [
   {
-    icon: <Wand2 className="w-5 h-5 text-neutral-950" />,
     title: "Personalized clothing recommendations",
     desc: "Cuts, silhouettes, and fabrics hand-selected specifically for your personal aesthetic and body type.",
   },
   {
-    icon: <Sparkles className="w-5 h-5 text-neutral-950" />,
     title: "AI fashion recommendations",
     desc: "Smart algorithmic styling based on color theory, occasion dress codes, and current fashion sensibilities.",
   },
   {
-    icon: <Compass className="w-5 h-5 text-neutral-950" />,
     title: "Outfit ideas for different occasions",
     desc: "From wedding guest attire to business meetings, date nights, and casual weekends — ready for any event.",
   },
   {
-    icon: <Shirt className="w-5 h-5 text-neutral-950" />,
     title: "Personal style discovery",
     desc: "Uncover and refine your unique aesthetic profile if you are looking to reinvent your day-to-day fashion.",
   },
   {
-    icon: <Eye className="w-5 h-5 text-neutral-950" />,
     title: "Virtual try-on",
     desc: "Photo-realistic preview that projects garments onto your personal photo or representative model silhouette.",
   },
   {
-    icon: <Layers className="w-5 h-5 text-neutral-950" />,
     title: "Clothing and outfit exploration",
     desc: "Easily mix-and-match separates, swap layers, and test alternative colors across thousands of items.",
   },
   {
-    icon: <Search className="w-5 h-5 text-neutral-950" />,
     title: "Fashion inspiration from different sources",
     desc: "Import looks from Instagram, Pinterest, or your favorite online stores and try them on instantly.",
   },
   {
-    icon: <ShoppingBag className="w-5 h-5 text-neutral-950" />,
     title: "Shopping assistance",
     desc: "Direct guidance on where to find pieces, how to style them, and what accessories bring the look together.",
   },
@@ -415,502 +386,127 @@ const RECOMMENDED_BLOGS = [
 export default function AIPersonalShopperPage() {
   return (
     <>
-      {/* Schema Injection */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
 
-      <main className="overflow-hidden bg-[#ffffff]">
-        <Navbar />
-
-        {/* ── Fold 1: Hero Section ──────────────────────────── */}
-        <StylistToolHeroSection
-          ariaLabel="AI personal shopper"
-          title="AI Personal Shopper for Smarter Fashion Shopping"
-          subtitle={
-            <>
+      <LandingShell
+        hero={{
+          ariaLabel: "AI personal shopper",
+          title: "AI Personal Shopper for Smarter Fashion Shopping",
+          subtitle: <>
               Slidez acts as your personal AI shopping assistant to help you discover clothes you love, get personalized fashion
               recommendations for any occasion, and explore coordinated looks before buying.
-            </>
-          }
-          submitLabel="Find my style"
-          chips={["Casual", "Office", "Date Night", "Winter", "Party", "Vacation"]}
-        />
+            </>,
+          submitLabel: "Find my style",
+        }}
+      >
+        <div className="ais sx">
+          <Block
+            eyebrow="Smart Fashion Discovery"
+            title="Find Clothes You'll Actually Want to Wear"
+            lead="Online shopping often feels like an endless cycle of scrolling, second-guessing fits, and returning items that looked great on a model but disappointing in real life. Slidez works as your AI personal shopper to remove the uncertainty: discovering pieces tailored to your exact taste, body shape, and lifestyle so you can shop with confidence."
+          >
+            <Cards
+              items={SAMPLE_LOOKS.map((l) => ({
+                title: l.title,
+                img: l.src,
+                alt: l.alt,
+                tag: l.occasion,
+                sub: `Vibe: ${l.vibe}`,
+                chips: l.tags,
+              }))}
+            />
+            <PointList items={SHOPPING_UNCERTAINTY_SOLUTIONS} />
+          </Block>
 
-        {/* ── Fold 2: Find Clothes You'll Actually Want to Wear ── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Smart Fashion Discovery
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-6">
-                Find Clothes You&apos;ll Actually Want to Wear
-              </h2>
-              <p className="text-neutral-500 text-base sm:text-lg leading-relaxed">
-                Online shopping often feels like an endless cycle of scrolling, second-guessing fits, and returning items that looked
-                great on a model but disappointing in real life. Slidez works as your AI personal shopper to remove the uncertainty:
-                discovering pieces tailored to your exact taste, body shape, and lifestyle so you can shop with confidence.
-              </p>
-            </div>
-
-            {/* Sample Outfits Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-              {SAMPLE_LOOKS.map((item) => (
-                <div
-                  key={item.title}
-                  className="group rounded-3xl overflow-hidden border border-neutral-200/80 bg-neutral-50 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-                >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    />
-                    <div className="absolute top-3 left-3 bg-black/65 backdrop-blur-md text-white text-[11px] font-medium px-3 py-1 rounded-full">
-                      {item.occasion}
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-semibold text-neutral-900 text-lg mb-1">{item.title}</h3>
-                      <p className="text-neutral-500 text-xs mb-3.5">Vibe: {item.vibe}</p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-neutral-200/60">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="inline-block text-[10px] font-medium bg-white text-neutral-600 px-2 py-0.5 rounded-md border border-neutral-200"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Reducing Uncertainty Benefits */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {SHOPPING_UNCERTAINTY_SOLUTIONS.map((sol) => (
-                <div
-                  key={sol.title}
-                  className="p-6 rounded-2xl border border-neutral-200/70 bg-[#fafafa] hover:bg-white hover:border-neutral-300 transition-colors"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200/80 flex items-center justify-center mb-4 shadow-sm">
-                    {sol.icon}
-                  </div>
-                  <h3 className="font-semibold text-neutral-900 text-base mb-2">{sol.title}</h3>
-                  <p className="text-neutral-500 text-sm leading-relaxed">{sol.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 3: Your Personal Shopper, Powered by AI ── */}
-        <section
-          data-nav-theme="dark-bg"
-          className="relative z-30 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-24 px-6 text-white"
-        >
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(255,255,255,0.06) 0%, transparent 70%)" }}
+          <Points
+            eyebrow="Intelligent Styling"
+            title="Your Personal Shopper, Powered by AI"
+            lead="Experience fashion shopping reimagined. Slidez combines fashion discovery, personalized recommendations, outfit inspiration from multiple platforms, and instant virtual try-on into one seamless personal shopping assistant."
+            items={[
+              { title: "AI Fashion Discovery", body: "Instead of browsing through thousands of irrelevant catalog pages, type what you are envisioning in natural language. Our AI retrieves garments tailored to your criteria instantly." },
+              { title: "Personalized Recommendations", body: "Get curated outfit pairings designed around color balance, proportion harmony, and dress code appropriateness for work, dating, vacations, or formal events." },
+              { title: "Multi-Source Outfit Inspiration", body: "Save inspiration from Instagram, Pinterest, or trending street style looks and let the personal shopping app find real matching pieces you can buy." },
+              { title: "Virtual Try-On Fitting Room", body: "Visualize selected clothing on your own body photo before purchasing. Experience true fit confidence with photorealistic draping and silhouette modeling." },
+            ]}
           />
 
-          <div className="relative z-10 max-w-5xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-14">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-400 mb-3">
-                Intelligent Styling
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-                Your Personal Shopper, Powered by AI
-              </h2>
-              <p className="text-neutral-400 text-base sm:text-lg leading-relaxed">
-                Experience fashion shopping reimagined. Slidez combines fashion discovery, personalized recommendations, outfit
-                inspiration from multiple platforms, and instant virtual try-on into one seamless personal shopping assistant.
-              </p>
-            </div>
-
-            {/* 4 Pillars of AI Personal Shopping */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">AI Fashion Discovery</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Instead of browsing through thousands of irrelevant catalog pages, type what you are envisioning in natural language.
-                  Our AI retrieves garments tailored to your criteria instantly.
-                </p>
-              </div>
-
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
-                    <Palette className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Personalized Recommendations</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Get curated outfit pairings designed around color balance, proportion harmony, and dress code appropriateness for
-                  work, dating, vacations, or formal events.
-                </p>
-              </div>
-
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
-                    <Compass className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Multi-Source Outfit Inspiration</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Save inspiration from Instagram, Pinterest, or trending street style looks and let the personal shopping app find
-                  real matching pieces you can buy.
-                </p>
-              </div>
-
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
-                    <Eye className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Virtual Try-On Fitting Room</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Visualize selected clothing on your own body photo before purchasing. Experience true fit confidence with photorealistic
-                  draping and silhouette modeling.
-                </p>
-              </div>
-            </div>
-
-            {/* Interactive Embedded Tool Section */}
-            <div className="pt-8 border-t border-white/10 text-center">
-              <p className="text-neutral-300 text-sm font-medium mb-6">
-                Try typing an occasion or aesthetic to see how the AI Personal Shopper works:
-              </p>
-              <StylistToolSection
-                submitLabel="Ask AI Shopper"
-                chips={["Casual", "Office", "Date Night", "Winter", "Party", "Vacation"]}
-                className="w-full max-w-[760px] mx-auto"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 4: How Slidez's AI Personal Shopper Works ──── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-40 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Step-by-Step Workflow
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-                How Slidez&apos;s AI Personal Shopper Works
-              </h2>
-              <p className="text-neutral-500 text-base sm:text-lg leading-relaxed">
-                From finding outfit inspiration to testing looks in a virtual fitting room, here is how Slidez guides your shopping
-                journey from start to finish.
-              </p>
-            </div>
-
-            <div className="relative space-y-6">
-              {HOW_IT_WORKS_STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className="flex flex-col sm:flex-row items-start gap-6 p-7 sm:p-8 rounded-3xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 transition-all hover:shadow-md"
-                >
-                  <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-neutral-900 text-white font-bold text-xl shrink-0 shadow-sm">
-                    {item.step}
-                  </div>
-                  <div className="flex-1">
-                    <div className="inline-block text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                      {item.badge}
-                    </div>
-                    <h3 className="text-xl font-bold text-neutral-900 mb-2">{item.title}</h3>
-                    <p className="text-neutral-600 text-base leading-relaxed">{item.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 5: See Your Style Before You Shop (Try-On Visuals) ── */}
-        <section
-          data-nav-theme="dark-bg"
-          className="relative z-50 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#0c0c0c] py-24 px-6 text-white"
-        >
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, transparent 70%)" }}
+          <ToPrompt
+            lead="Try typing an occasion or aesthetic to see how the AI Personal Shopper works:"
+            label="Ask AI Shopper"
           />
 
-          <div className="relative z-10 max-w-5xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-400 mb-3">
-                Virtual Try-On Visuals
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-                See Your Style Before You Shop
-              </h2>
-              <p className="text-neutral-400 text-base sm:text-lg leading-relaxed">
-                Why guess if a recommended shirt or dress will suit you? Slidez lets you visualize clothing and outfit ideas on your
-                own photo before deciding what to buy.
-              </p>
-            </div>
-
-            {/* Visual Try-On Showcase Card */}
-            <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-10 mb-12 backdrop-blur-sm">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-                {/* Step 1: Pick Item */}
-                <div className="flex flex-col items-center text-center p-5 rounded-2xl bg-white/[0.04] border border-white/5">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-3">
-                    <Shirt className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="text-xs uppercase font-semibold tracking-wider text-neutral-400 mb-1">Step 1</span>
-                  <h3 className="font-semibold text-white mb-3">Choose Recommended Item</h3>
-                  <div className="relative w-36 h-44 rounded-xl overflow-hidden bg-neutral-900 border border-white/10">
-                    <Image
-                      src="/outfits/oversized-white-tee.jpeg"
-                      alt="Recommended clothing product"
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <p className="text-xs text-neutral-400 mt-3">Selected by AI Personal Shopper</p>
-                </div>
-
-                {/* Arrow / Transform Icon */}
-                <div className="flex flex-col items-center justify-center py-2">
-                  <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center font-bold shadow-lg">
-                    <Sparkles className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-medium text-neutral-400 mt-2">AI Neural Try-On</span>
-                </div>
-
-                {/* Step 2: See on Photo */}
-                <div className="flex flex-col items-center text-center p-5 rounded-2xl bg-white/[0.04] border border-white/5">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-3">
-                    <Eye className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="text-xs uppercase font-semibold tracking-wider text-neutral-400 mb-1">Step 2</span>
-                  <h3 className="font-semibold text-white mb-3">See It On Your Body</h3>
-                  <div className="relative w-36 h-44 rounded-xl overflow-hidden bg-neutral-900 border border-white/10">
-                    <Image
-                      src="/models/brunette-woman.png"
-                      alt="Virtual try-on model preview"
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <p className="text-xs text-neutral-400 mt-3">Realistic fit, drape, and proportion</p>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                <div className="p-3">
-                  <div className="text-2xl font-bold text-white mb-1">100% Free</div>
-                  <div className="text-xs text-neutral-400">Unlimited try-ons on iOS & Android</div>
-                </div>
-                <div className="p-3">
-                  <div className="text-2xl font-bold text-white mb-1">&lt; 5 Seconds</div>
-                  <div className="text-xs text-neutral-400">Instant AI garment fitting preview</div>
-                </div>
-                <div className="p-3">
-                  <div className="text-2xl font-bold text-white mb-1">Zero Remorse</div>
-                  <div className="text-xs text-neutral-400">Drastically reduce return trips</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 6: Everything You Need for Smarter Fashion Shopping ── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[55] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Comprehensive Capabilities
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-                Everything You Need for Smarter Fashion Shopping
-              </h2>
-              <p className="text-neutral-500 text-base sm:text-lg leading-relaxed">
-                Whether you need complete outfit ideas, style advice, or virtual try-on before checkout, Slidez brings all your
-                fashion tools into one intuitive personal shopping assistant app.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {CAPABILITIES.map((cap) => (
-                <div
-                  key={cap.title}
-                  className="p-6 rounded-3xl border border-neutral-200/80 bg-neutral-50/60 hover:bg-white hover:border-neutral-300 hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-11 h-11 rounded-2xl bg-white border border-neutral-200/80 flex items-center justify-center mb-4 shadow-sm">
-                      {cap.icon}
-                    </div>
-                    <h3 className="font-bold text-neutral-900 text-base mb-2">{cap.title}</h3>
-                    <p className="text-neutral-500 text-sm leading-relaxed">{cap.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── CTA Banner ────────────────────────────────────── */}
-        <section
-          data-nav-theme="dark-bg"
-          className="relative z-[60] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#0a0a0a] py-24 px-6 text-white text-center"
-        >
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 70%)" }}
+          <Steps
+            eyebrow="Step-by-Step Workflow"
+            title="How Slidez's AI Personal Shopper Works"
+            lead="From finding outfit inspiration to testing looks in a virtual fitting room, here is how Slidez guides your shopping journey from start to finish."
+            steps={HOW_IT_WORKS_STEPS.map((s) => ({ title: s.title, body: s.body, tag: s.badge }))}
           />
 
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-400 mb-4">
-              Get Started Free
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-              Open Slidez AI Personal Shopper
-            </h2>
-            <p className="text-neutral-400 text-base sm:text-lg leading-relaxed mb-8">
-              Discover clothes you love, generate coordinated outfit ideas, and try garments on your own photo in seconds. Free on
-              iOS and Android.
-            </p>
+          <Block
+            eyebrow="Virtual Try-On Visuals"
+            title="See Your Style Before You Shop"
+            lead="Why guess if a recommended shirt or dress will suit you? Slidez lets you visualize clothing and outfit ideas on your own photo before deciding what to buy."
+          >
+            <Flow
+              from={{
+                step: "Step 1",
+                title: "Choose Recommended Item",
+                img: "/outfits/oversized-white-tee.jpeg",
+                alt: "Recommended clothing product",
+                note: "Selected by AI Personal Shopper",
+              }}
+              engine={{ title: "AI Neural Try-On" }}
+              to={{
+                step: "Step 2",
+                title: "See It On Your Body",
+                img: "/models/brunette-woman.png",
+                alt: "Virtual try-on model preview",
+                note: "Realistic fit, drape, and proportion",
+              }}
+            />
+            <Stats
+              items={[
+                ["100% Free", "Unlimited try-ons on iOS & Android"],
+                ["< 5 Seconds", "Instant AI garment fitting preview"],
+                ["Zero Remorse", "Drastically reduce return trips"],
+              ]}
+            />
+          </Block>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="/download"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white text-neutral-900 text-sm font-semibold rounded-full shadow-[0_2px_16px_rgba(255,255,255,0.25)] hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
-              >
-                Open Slidez App
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link
-                href="/ai-virtual-try-on"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white text-sm font-semibold rounded-full border border-white/15 hover:bg-white/15 hover:border-white/25 transition-all duration-200"
-              >
-                Explore Virtual Try-On
-              </Link>
-            </div>
-          </div>
-        </section>
+          <Points
+            eyebrow="Comprehensive Capabilities"
+            title="Everything You Need for Smarter Fashion Shopping"
+            lead="Whether you need complete outfit ideas, style advice, or virtual try-on before checkout, Slidez brings all your fashion tools into one intuitive personal shopping assistant app."
+            items={CAPABILITIES.map((c) => ({ title: c.title, body: c.desc }))}
+          />
 
-        {/* ── Fold 7: Frequently Asked (FAQ) ────────────────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[65] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Questions & Answers
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-                Frequently Asked
-              </h2>
-              <p className="text-neutral-500 text-base leading-relaxed">
-                Everything you need to know about using an AI personal shopper, getting personalized recommendations, and trying on
-                clothes virtually.
-              </p>
-            </div>
+          <Cta
+            large
+            eyebrow="Get Started Free"
+            title="Open Slidez AI Personal Shopper"
+            lead="Discover clothes you love, generate coordinated outfit ideas, and try garments on your own photo in seconds. Free on iOS and Android."
+            label="Open Slidez App"
+            href="/download"
+            secondary={{ label: "Explore Virtual Try-On", href: "/ai-virtual-try-on" }}
+            leftImage="/ai-stylist/cta-left.webp"
+            rightImage="/ai-stylist/cta-right.webp"
+          />
 
-            <div className="space-y-6">
-              {faqSchema.mainEntity.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-7 rounded-2xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 transition-colors"
-                >
-                  <h3 className="font-bold text-neutral-900 text-base sm:text-lg mb-3">
-                    {item.name}
-                  </h3>
-                  <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-                    {item.acceptedAnswer.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+          <Faq
+            eyebrow="Questions & Answers"
+            title="Frequently Asked"
+            lead="Everything you need to know about using an AI personal shopper, getting personalized recommendations, and trying on clothes virtually."
+            items={faqSchema.mainEntity.map((f) => ({ q: f.name, a: f.acceptedAnswer.text }))}
+          />
 
-        {/* ── Related Tools & Guides ────────────────────────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[70] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#fafafa] py-20 px-6 border-t border-neutral-200/60"
-        >
-          <div className="max-w-6xl mx-auto">
-            {/* Related Tools */}
-            <div className="mb-14">
-              <h3 className="text-xl font-bold text-neutral-900 mb-6">Explore More Slidez AI Tools</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {RELATED_PAGES.map((page) => (
-                  <Link
-                    key={page.href}
-                    href={page.href}
-                    className="p-5 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all group flex flex-col justify-between"
-                  >
-                    <div>
-                      <h4 className="font-semibold text-neutral-900 text-sm group-hover:text-black mb-1 flex items-center justify-between">
-                        {page.label}
-                        <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                      </h4>
-                      <p className="text-neutral-500 text-xs leading-relaxed">{page.desc}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Recommended Reading */}
-            <div>
-              <h3 className="text-xl font-bold text-neutral-900 mb-6">Recommended Fashion Guides</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {RECOMMENDED_BLOGS.map((blog) => (
-                  <Link
-                    key={blog.href}
-                    href={blog.href}
-                    className="p-5 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all group flex flex-col justify-between"
-                  >
-                    <div>
-                      <h4 className="font-semibold text-neutral-900 text-sm group-hover:text-black mb-1.5 leading-snug">
-                        {blog.title}
-                      </h4>
-                      <p className="text-neutral-500 text-xs leading-relaxed">{blog.desc}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <Footer />
-      </main>
+          <LinkRow eyebrow="Keep exploring" title="Explore More Slidez AI Tools" items={RELATED_PAGES} />
+          <LinkRow eyebrow="On the blog" title="Recommended Fashion Guides" items={RECOMMENDED_BLOGS.map((b) => ({ label: b.title, href: b.href, desc: b.desc }))} />
+        </div>
+      </LandingShell>
     </>
   );
 }

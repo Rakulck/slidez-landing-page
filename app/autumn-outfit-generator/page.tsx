@@ -1,28 +1,8 @@
+import LandingShell from "@/components/templates/LandingShell";
+import { Block, PointList, Points, Steps, Cta, Faq, LinkRow } from "@/components/sections/StylistSections";
+import { Cards, Stats, Flow, Figure, Chips, ToPrompt } from "@/components/sections/LandingBlocks";
+import "@/components/sections/stylist-sections.css";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import StylistToolHeroSection, { StylistToolSection } from "@/components/features/ai-stylist/StylistToolHeroSection";
-import {
-  ArrowRight,
-  Sparkles,
-  Shirt,
-  Wand2,
-  Eye,
-  ShoppingBag,
-  Compass,
-  Palette,
-  CheckCircle2,
-  Layers,
-  ShieldCheck,
-  Search,
-  Calendar,
-  Wind,
-  ThermometerSnowflake,
-  SunMedium,
-  Sparkle,
-} from "lucide-react";
 import { CANONICAL_BASE, ASSETS_BASE_URL } from "@/lib/outfit-pages";
 
 /* ── Metadata & SEO ───────────────────────────────────────────── */
@@ -269,22 +249,18 @@ const SAMPLE_AUTUMN_LOOKS = [
 
 const AUTUMN_STYLE_SOLUTIONS = [
   {
-    icon: <Wind className="w-5 h-5 text-neutral-900" />,
     title: "Smart Temperature & Weather Layering",
     body: "Autumn mornings are crisp while afternoons warm up. Slidez balances breathable base layers, cozy knits, and light outerwear so you stay comfortable all day.",
   },
   {
-    icon: <Palette className="w-5 h-5 text-neutral-900" />,
     title: "Harmonized Fall Color Palettes",
     body: "Rich earth tones — warm camel, rust terracotta, deep olive, espresso brown, and burgundy — are matched with your skin tone and hair undertones.",
   },
   {
-    icon: <Layers className="w-5 h-5 text-neutral-900" />,
     title: "Balanced Proportions Without Bulk",
     body: "Fall layering can easily look oversized or heavy. Slidez structures your outfits with proportion contrast: chunky knits paired with sleek trousers and tailored cuts.",
   },
   {
-    icon: <Shirt className="w-5 h-5 text-neutral-900" />,
     title: "Style Around Your Existing Wardrobe",
     body: "Got a favorite pair of leather boots, a wool trench, or a denim jacket? Slidez crafts fresh autumn outfit combinations centered around your staple pieces.",
   },
@@ -368,42 +344,34 @@ const OCCASIONS_DATA = [
 
 const CAPABILITIES = [
   {
-    icon: <Wand2 className="w-5 h-5 text-neutral-950" />,
     title: "Personalized Autumn Recommendations",
     desc: "Cuts, silhouettes, and fabrics hand-selected specifically for your personal aesthetic and body proportions.",
   },
   {
-    icon: <Sparkles className="w-5 h-5 text-neutral-950" />,
     title: "AI Fall Outfit Generator",
     desc: "Intelligent algorithmic styling built on seasonal color theory, layering balance, and autumn fashion trends.",
   },
   {
-    icon: <Compass className="w-5 h-5 text-neutral-950" />,
     title: "Outfits for Every Occasion",
     desc: "From autumn weddings and corporate meetings to pumpkin patches and romantic date nights.",
   },
   {
-    icon: <Shirt className="w-5 h-5 text-neutral-950" />,
     title: "Autumn Outfits for Women & Men",
     desc: "Dedicated styling logic tailored to women's and men's distinct seasonal silhouettes and wardrobe essentials.",
   },
   {
-    icon: <Eye className="w-5 h-5 text-neutral-950" />,
     title: "AI Virtual Try-On",
     desc: "Realistic preview projecting autumn outerwear, sweaters, and trousers onto your photo before you buy.",
   },
   {
-    icon: <Layers className="w-5 h-5 text-neutral-950" />,
     title: "Multi-Layer Exploration",
     desc: "Easily mix-and-match base layers, cardigans, trench coats, boots, and scarves across thousands of brands.",
   },
   {
-    icon: <Search className="w-5 h-5 text-neutral-950" />,
     title: "Fall Fashion Inspiration",
     desc: "Import looks from Pinterest, Instagram, or street-style feeds and let Slidez find shoppable matching garments.",
   },
   {
-    icon: <ShoppingBag className="w-5 h-5 text-neutral-950" />,
     title: "Smart Shopping Assistance",
     desc: "Direct purchase guidance, style advice, and wardrobe gap analysis so you only buy pieces you will actually wear.",
   },
@@ -470,669 +438,186 @@ const RECOMMENDED_BLOGS = [
 export default function AIAutumnOutfitGeneratorPage() {
   return (
     <>
-      {/* Schema Injection */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
 
-      <main className="overflow-hidden bg-[#ffffff]">
-        <Navbar />
-
-        {/* ── Fold 1: Hero Section ──────────────────────────── */}
-        <StylistToolHeroSection
-          ariaLabel="AI autumn outfit generator"
-          title="AI Autumn Outfit Generator"
-          subtitle={
-            <>
+      <LandingShell
+        hero={{
+          ariaLabel: "AI autumn outfit generator",
+          title: "AI Autumn Outfit Generator",
+          subtitle: <>
               Discover stylish autumn outfit ideas and explore curated fall fashion outfits with Slidez&apos;s AI autumn outfit generator.
               <br className="hidden sm:inline" /> Create complete autumn outfit combinations, get seasonal fashion inspiration for women and men, and virtually try on clothes before you buy.
-            </>
-          }
-          submitLabel="Generate fall outfit"
-          chips={[
-            "Casual Autumn",
-            "Autumn Workwear",
-            "Fall Date Night",
-            "Cozy Knits",
-            "Autumn Trench Coats",
-            "Fall Streetwear",
-          ]}
-        />
+            </>,
+          submitLabel: "Generate fall outfit",
+        }}
+      >
+        <div className="ais sx">
+          <Block>
+            <Figure
+              src="/autumn-outfit-hero.png"
+              alt="AI Autumn Outfit Generator interface showing seasonal fashion recommendations"
+              width={624}
+              height={164}
+            />
+            <ul className="lks">
+              <li><span>Curated Autumn Palettes</span></li>
+              <li><span>Smart Weather Layering</span></li>
+              <li><span>Virtual Try-On Included</span></li>
+            </ul>
+          </Block>
 
-        {/* Hero Visual Preview Card */}
-        <section
-          aria-label="Autumn outfit generator preview"
-          className="relative z-10 -mt-6 sm:-mt-8 max-w-4xl mx-auto px-6 mb-10 text-center"
-        >
-          <div className="relative rounded-3xl overflow-hidden border border-neutral-200/80 bg-gradient-to-b from-neutral-50 to-white p-3 sm:p-5 shadow-lg">
-            <div className="relative w-full aspect-[624/164] max-h-[170px] rounded-2xl overflow-hidden bg-neutral-100">
-              <Image
-                src="/autumn-outfit-hero.png"
-                alt="AI Autumn Outfit Generator interface showing seasonal fashion recommendations"
-                fill
-                fetchPriority="high"
-                priority
-                className="object-contain"
-                sizes="(max-width: 768px) 100vw, 850px"
-              />
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 pt-4 text-xs font-medium text-neutral-600">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                Curated Autumn Palettes
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                Smart Weather Layering
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                Virtual Try-On Included
-              </span>
-            </div>
-          </div>
-        </section>
+          <Block
+            eyebrow="Personalized Seasonal Styling"
+            title="Autumn Outfits That Match Your Style"
+            lead="Autumn fashion is celebrated for its rich textures, deep color palettes, and cozy layers — but knowing how to combine them without feeling bulky or underdressed can be tricky. Slidez lets you share your personal style preferences, body silhouette, climate, and desired occasion to deliver curated autumn outfit recommendations tailored exclusively to you."
+          >
+            <Cards
+              items={SAMPLE_AUTUMN_LOOKS.map((l) => ({
+                title: l.title,
+                img: l.src,
+                alt: l.alt,
+                tag: l.occasion,
+                sub: `Vibe: ${l.vibe}`,
+                chips: l.tags,
+              }))}
+            />
+            <PointList items={AUTUMN_STYLE_SOLUTIONS} />
+          </Block>
 
-        {/* ── Fold 2: Autumn Outfits That Match Your Style ────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Personalized Seasonal Styling
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-6">
-                Autumn Outfits That Match Your Style
-              </h2>
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed">
-                Autumn fashion is celebrated for its rich textures, deep color palettes, and cozy layers — but knowing how to
-                combine them without feeling bulky or underdressed can be tricky. Slidez lets you share your personal style
-                preferences, body silhouette, climate, and desired occasion to deliver curated autumn outfit recommendations
-                tailored exclusively to you.
-              </p>
-            </div>
+          <Block
+            eyebrow="Intelligent Seasonal Fashion"
+            title="Create Autumn Outfit Ideas With AI"
+            lead="Unlock infinite autumn fashion inspiration powered by advanced artificial intelligence. Slidez combines seasonal trend forecasts, color science, multi-source outfit inspiration, and instant virtual try-on into one intuitive autumn outfit planner."
+          >
+            <Figure
+              src="/autumn-outfit-features.png"
+              alt="Slidez AI Autumn Outfit Generator features and interface preview"
+              width={624}
+              height={349}
+            />
+            <PointList
+              items={[
+              { title: "AI Autumn Wardrobe Planner", body: "Instead of spending hours rummaging through your closet or browsing online catalogs, tell Slidez your plan. The AI builds balanced head-to-toe combinations with knitwear, pants, coats, and boots in seconds." },
+              { title: "Autumn Trends & Color Theory", body: "Infuse current seasonal aesthetics — quiet luxury wools, suede chore coats, pleated trousers, and deep autumn undertones (camel, terracotta, espresso, olive) — harmonized with your complexion." },
+              { title: "Multi-Source Fall Inspiration", body: "Save street-style looks from Pinterest or Instagram and import them into Slidez. The AI breaks down each component and recommends exact or alternative items you can shop and wear." },
+              { title: "Virtual Fitting Room", body: "Preview how heavy knitwear and long trench coats actually look on your body shape before purchasing. Realistic neural drape modeling eliminates sizing doubts." },
+            ]}
+            />
+          </Block>
 
-            {/* Sample Outfits Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-              {SAMPLE_AUTUMN_LOOKS.map((item) => (
-                <div
-                  key={item.title}
-                  className="group rounded-3xl overflow-hidden border border-neutral-200/80 bg-neutral-50 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-                >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-100">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      loading="lazy"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    />
-                    <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-white text-[11px] font-medium px-3 py-1 rounded-full">
-                      {item.occasion}
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-semibold text-neutral-900 text-lg mb-1">{item.title}</h3>
-                      <p className="text-neutral-500 text-xs mb-3.5">Vibe: {item.vibe}</p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-neutral-200/60">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="inline-block text-[10px] font-medium bg-white text-neutral-600 px-2 py-0.5 rounded-md border border-neutral-200"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Autumn Style Hurdles Solved */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {AUTUMN_STYLE_SOLUTIONS.map((sol) => (
-                <div
-                  key={sol.title}
-                  className="p-6 rounded-2xl border border-neutral-200/70 bg-[#fafafa] hover:bg-white hover:border-neutral-300 transition-colors"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200/80 flex items-center justify-center mb-4 shadow-sm">
-                    {sol.icon}
-                  </div>
-                  <h3 className="font-semibold text-neutral-900 text-base mb-2">{sol.title}</h3>
-                  <p className="text-neutral-500 text-sm leading-relaxed">{sol.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 3: Create Autumn Outfit Ideas With AI ──────── */}
-        <section
-          data-nav-theme="dark-bg"
-          className="relative z-30 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-24 px-6 text-white"
-        >
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(234,88,12,0.08) 0%, transparent 70%)" }}
+          <ToPrompt
+            lead="Try typing a fall aesthetic or occasion to see how the AI Autumn Outfit Generator styles you:"
+            label="Generate Autumn Look"
           />
 
-          <div className="relative z-10 max-w-5xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-14">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-orange-400 mb-3">
-                Intelligent Seasonal Fashion
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-                Create Autumn Outfit Ideas With AI
-              </h2>
-              <p className="text-neutral-400 text-base sm:text-lg leading-relaxed">
-                Unlock infinite autumn fashion inspiration powered by advanced artificial intelligence. Slidez combines seasonal
-                trend forecasts, color science, multi-source outfit inspiration, and instant virtual try-on into one intuitive
-                autumn outfit planner.
-              </p>
-            </div>
-
-            {/* Feature Banner Showcase (image2 from design doc) */}
-            <div className="mb-14 rounded-3xl overflow-hidden border border-white/10 bg-white/[0.03] p-4 sm:p-6 backdrop-blur-md">
-              <div className="relative w-full aspect-[624/349] max-h-[360px] rounded-2xl overflow-hidden bg-black/40">
-                <Image
-                  src="/autumn-outfit-features.png"
-                  alt="Slidez AI Autumn Outfit Generator features and interface preview"
-                  fill
-                  loading="lazy"
-                  className="object-contain"
-                  sizes="(max-width: 1024px) 100vw, 950px"
-                />
-              </div>
-            </div>
-
-            {/* 4 Pillars of AI Autumn Styling */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">AI Autumn Wardrobe Planner</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Instead of spending hours rummaging through your closet or browsing online catalogs, tell Slidez your plan.
-                  The AI builds balanced head-to-toe combinations with knitwear, pants, coats, and boots in seconds.
-                </p>
-              </div>
-
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                    <Palette className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Autumn Trends & Color Theory</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Infuse current seasonal aesthetics — quiet luxury wools, suede chore coats, pleated trousers, and deep autumn
-                  undertones (camel, terracotta, espresso, olive) — harmonized with your complexion.
-                </p>
-              </div>
-
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                    <Compass className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Multi-Source Fall Inspiration</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Save street-style looks from Pinterest or Instagram and import them into Slidez. The AI breaks down each component
-                  and recommends exact or alternative items you can shop and wear.
-                </p>
-              </div>
-
-              <div className="p-7 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
-                    <Eye className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">Virtual Fitting Room</h3>
-                </div>
-                <p className="text-neutral-400 text-sm leading-relaxed">
-                  Preview how heavy knitwear and long trench coats actually look on your body shape before purchasing. Realistic
-                  neural drape modeling eliminates sizing doubts.
-                </p>
-              </div>
-            </div>
-
-            {/* Interactive Embedded Tool Section */}
-            <div className="pt-8 border-t border-white/10 text-center">
-              <p className="text-neutral-300 text-sm font-medium mb-6">
-                Try typing a fall aesthetic or occasion to see how the AI Autumn Outfit Generator styles you:
-              </p>
-              <StylistToolSection
-                submitLabel="Generate Autumn Look"
-                chips={["Casual Autumn", "Autumn Workwear", "Fall Date Night", "Cozy Weekend", "Trench Coat Style", "Corduroy"]}
-                className="w-full max-w-[760px] mx-auto"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 4: How Slidez's AI Autumn Outfit Generator Works ── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-40 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Simple 5-Step Process
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-                How Slidez&apos;s AI Autumn Outfit Generator Works
-              </h2>
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed">
-                From describing what you are looking for to previewing complete looks in a virtual fitting room, here is how Slidez
-                curates your seasonal wardrobe.
-              </p>
-            </div>
-
-            <div className="relative space-y-6">
-              {HOW_IT_WORKS_STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className="flex flex-col sm:flex-row items-start gap-6 p-7 sm:p-8 rounded-3xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 transition-all hover:shadow-md"
-                >
-                  <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-neutral-900 text-white font-bold text-xl shrink-0 shadow-sm">
-                    {item.step}
-                  </div>
-                  <div className="flex-1">
-                    <div className="inline-block text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
-                      {item.badge}
-                    </div>
-                    <h3 className="text-xl font-bold text-neutral-900 mb-2">{item.title}</h3>
-                    <p className="text-neutral-600 text-base leading-relaxed">{item.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 5: Explore Autumn Outfits for Every Occasion ── */}
-        <section
-          data-nav-theme="dark-bg"
-          className="relative z-50 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#0c0c0c] py-24 px-6 text-white"
-        >
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, transparent 70%)" }}
+          <Steps
+            eyebrow="Simple 5-Step Process"
+            title="How Slidez's AI Autumn Outfit Generator Works"
+            lead="From describing what you are looking for to previewing complete looks in a virtual fitting room, here is how Slidez curates your seasonal wardrobe."
+            steps={HOW_IT_WORKS_STEPS.map((s) => ({ title: s.title, body: s.body, tag: s.badge }))}
           />
 
-          <div className="relative z-10 max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-400 mb-3">
-                Seasonal Versatility
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-                Explore Autumn Outfits for Every Occasion
-              </h2>
-              <p className="text-neutral-400 text-base sm:text-lg leading-relaxed">
-                Whether you need everyday casual autumn outfits, office-ready workwear, or romantic dinner looks, Slidez tailors
-                every combination with seasonal warmth, texture balance, and dress code etiquette.
-              </p>
+          <Block
+            eyebrow="Seasonal Versatility"
+            title="Explore Autumn Outfits for Every Occasion"
+            lead="Whether you need everyday casual autumn outfits, office-ready workwear, or romantic dinner looks, Slidez tailors every combination with seasonal warmth, texture balance, and dress code etiquette."
+          >
+            <Cards
+              cols={OCCASIONS_DATA.length % 3 ? 2 : 3}
+              wide
+              items={OCCASIONS_DATA.map((o) => ({
+                title: o.category,
+                img: o.src,
+                alt: o.alt,
+                tag: o.subtitle,
+                body: o.description,
+                chipsLabel: "Key Autumn Staples",
+                chips: o.keyPieces,
+                note: (
+                  <>
+                    <b>Styling Tip:</b> <span>{o.stylingTip}</span>
+                  </>
+                ),
+              }))}
+            />
+            <div className="ex-cta">
+              <h3>Looking for Specific Autumn Fashion Inspiration?</h3>
+              <p className="lead">Explore dedicated guides for men and women, date night outfits, smart workwear, and layering strategies.</p>
             </div>
+            <Chips
+              items={[
+                { label: "Autumn Outfits for Women →", href: "/blog/fall-outfit-ideas-for-women" },
+                { label: "Autumn Outfits for Men →", href: "/blog/fall-outfit-ideas-for-men" },
+                { label: "What to Wear in Autumn →", href: "/blog/what-to-wear-in-autumn" },
+              ]}
+            />
+          </Block>
 
-            {/* Occasion Showcase Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
-              {OCCASIONS_DATA.map((occ) => (
-                <div
-                  key={occ.category}
-                  className="rounded-3xl border border-white/10 bg-white/[0.03] overflow-hidden backdrop-blur-sm flex flex-col justify-between hover:border-white/20 transition-all duration-300"
-                >
-                  <div className="relative h-60 w-full overflow-hidden bg-neutral-900">
-                    <Image
-                      src={occ.src}
-                      alt={occ.alt}
-                      fill
-                      loading="lazy"
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                    <div className="absolute bottom-4 left-5 right-5">
-                      <span className="text-[11px] font-semibold text-orange-400 uppercase tracking-wider block mb-1">
-                        {occ.subtitle}
-                      </span>
-                      <h3 className="text-2xl font-bold text-white">{occ.category}</h3>
-                    </div>
-                  </div>
+          <Block
+            eyebrow="Virtual Try-On Experience"
+            title="Try Your Favorite Autumn Looks Before You Buy"
+            lead="Heavy wool coats, oversized knit sweaters, and tailored trousers drape differently depending on height, shoulder width, and silhouette. Slidez lets you visualize recommended clothes directly on your photo so you can buy with zero fit uncertainty."
+          >
+            <Flow
+              from={{
+                step: "Step 1",
+                title: "Choose Autumn Outfit Item",
+                img: "/outfits/fitted-turtleneck.jpeg",
+                alt: "Autumn knit turtleneck sweater",
+                note: "Selected by AI Autumn Outfit Generator",
+              }}
+              engine={{ title: "AI Neural Try-On", note: "Drape, texture & proportion" }}
+              to={{
+                step: "Step 2",
+                title: "See It On Your Body",
+                img: "/models/brunette-woman.png",
+                alt: "Virtual try-on model preview wearing autumn outfit",
+                note: "Realistic fit, drape, and proportion",
+              }}
+            />
+            <Stats
+              items={[
+                ["100% Free", "Unlimited autumn try-ons on iOS & Android"],
+                ["< 5 Seconds", "Instant AI fabric drape & fit simulation"],
+                ["Zero Buyer's Remorse", "Drastically reduce sizing return trips"],
+              ]}
+            />
+          </Block>
 
-                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                    <p className="text-neutral-300 text-sm leading-relaxed mb-6">{occ.description}</p>
-
-                    <div>
-                      <div className="mb-4">
-                        <span className="text-xs uppercase font-semibold text-neutral-400 tracking-wider block mb-2">
-                          Key Autumn Staples
-                        </span>
-                        <div className="flex flex-wrap gap-2">
-                          {occ.keyPieces.map((piece) => (
-                            <span
-                              key={piece}
-                              className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 text-white/90 border border-white/10"
-                            >
-                              {piece}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-white/10 text-xs text-neutral-400 flex items-start gap-2">
-                        <span className="text-orange-400 font-bold shrink-0">Styling Tip:</span>
-                        <span>{occ.stylingTip}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Quick Inspiration Callout */}
-            <div className="p-8 rounded-3xl border border-white/10 bg-gradient-to-r from-orange-950/20 via-neutral-900 to-amber-950/20 text-center">
-              <h3 className="text-xl font-bold text-white mb-2">Looking for Specific Autumn Fashion Inspiration?</h3>
-              <p className="text-neutral-400 text-sm max-w-xl mx-auto mb-5">
-                Explore dedicated guides for men and women, date night outfits, smart workwear, and layering strategies.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/blog/fall-outfit-ideas-for-women"
-                  className="text-xs font-semibold px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-                >
-                  Autumn Outfits for Women →
-                </Link>
-                <Link
-                  href="/blog/fall-outfit-ideas-for-men"
-                  className="text-xs font-semibold px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-                >
-                  Autumn Outfits for Men →
-                </Link>
-                <Link
-                  href="/blog/what-to-wear-in-autumn"
-                  className="text-xs font-semibold px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-                >
-                  What to Wear in Autumn →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 6: Try Your Favorite Autumn Looks Before You Buy ── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[55] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Virtual Try-On Experience
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-6">
-                Try Your Favorite Autumn Looks Before You Buy
-              </h2>
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed">
-                Heavy wool coats, oversized knit sweaters, and tailored trousers drape differently depending on height, shoulder
-                width, and silhouette. Slidez lets you visualize recommended clothes directly on your photo so you can buy with
-                zero fit uncertainty.
-              </p>
-            </div>
-
-            {/* Interactive Try-On Demonstration Card */}
-            <div className="rounded-3xl border border-neutral-200/90 bg-[#fafafa] p-6 sm:p-10 mb-12 shadow-sm">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-                {/* Step 1: Autumn Garment */}
-                <div className="flex flex-col items-center text-center p-5 rounded-2xl bg-white border border-neutral-200 shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 text-orange-600 flex items-center justify-center mb-3">
-                    <Shirt className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs uppercase font-semibold tracking-wider text-neutral-400 mb-1">Step 1</span>
-                  <h3 className="font-semibold text-neutral-900 mb-3">Choose Autumn Outfit Item</h3>
-                  <div className="relative w-36 h-44 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200">
-                    <Image
-                      src="/outfits/fitted-turtleneck.jpeg"
-                      alt="Autumn knit turtleneck sweater"
-                      fill
-                      loading="lazy"
-                      className="object-cover"
-                    />
-                  </div>
-                  <p className="text-xs text-neutral-500 mt-3">Selected by AI Autumn Outfit Generator</p>
-                </div>
-
-                {/* Arrow / Transform Icon */}
-                <div className="flex flex-col items-center justify-center py-2">
-                  <div className="w-12 h-12 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold shadow-md">
-                    <Sparkles className="w-6 h-6 text-orange-400" />
-                  </div>
-                  <span className="text-xs font-semibold text-neutral-700 mt-2">AI Neural Try-On</span>
-                  <span className="text-[11px] text-neutral-400">Drape, texture & proportion</span>
-                </div>
-
-                {/* Step 2: See on Photo */}
-                <div className="flex flex-col items-center text-center p-5 rounded-2xl bg-white border border-neutral-200 shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-100 text-orange-600 flex items-center justify-center mb-3">
-                    <Eye className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs uppercase font-semibold tracking-wider text-neutral-400 mb-1">Step 2</span>
-                  <h3 className="font-semibold text-neutral-900 mb-3">See It On Your Body</h3>
-                  <div className="relative w-36 h-44 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200">
-                    <Image
-                      src="/models/brunette-woman.png"
-                      alt="Virtual try-on model preview wearing autumn outfit"
-                      fill
-                      loading="lazy"
-                      className="object-cover"
-                    />
-                  </div>
-                  <p className="text-xs text-neutral-500 mt-3">Realistic fit, drape, and proportion</p>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-8 border-t border-neutral-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                <div className="p-3">
-                  <div className="text-2xl font-bold text-neutral-900 mb-1">100% Free</div>
-                  <div className="text-xs text-neutral-500">Unlimited autumn try-ons on iOS & Android</div>
-                </div>
-                <div className="p-3">
-                  <div className="text-2xl font-bold text-neutral-900 mb-1">&lt; 5 Seconds</div>
-                  <div className="text-xs text-neutral-500">Instant AI fabric drape & fit simulation</div>
-                </div>
-                <div className="p-3">
-                  <div className="text-2xl font-bold text-neutral-900 mb-1">Zero Buyer&apos;s Remorse</div>
-                  <div className="text-xs text-neutral-500">Drastically reduce sizing return trips</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Comprehensive Capabilities Grid ──────────────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[58] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#fafafa] py-24 px-6 border-t border-neutral-200/60"
-        >
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Feature Highlights
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-                Everything You Need to Plan Your Fall Style
-              </h2>
-              <p className="text-neutral-500 text-base sm:text-lg leading-relaxed">
-                Slidez brings seasonal wardrobe planning, styling recommendations, and virtual try-on together into one
-                effortless app.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {CAPABILITIES.map((cap) => (
-                <div
-                  key={cap.title}
-                  className="p-6 rounded-3xl border border-neutral-200/80 bg-white hover:border-neutral-300 hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-11 h-11 rounded-2xl bg-neutral-50 border border-neutral-200/80 flex items-center justify-center mb-4 shadow-sm">
-                      {cap.icon}
-                    </div>
-                    <h3 className="font-bold text-neutral-900 text-base mb-2">{cap.title}</h3>
-                    <p className="text-neutral-500 text-sm leading-relaxed">{cap.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── CTA Banner ────────────────────────────────────── */}
-        <section
-          data-nav-theme="dark-bg"
-          className="relative z-[60] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#0a0a0a] py-24 px-6 text-white text-center"
-        >
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(234,88,12,0.12) 0%, transparent 70%)" }}
+          <Points
+            eyebrow="Feature Highlights"
+            title="Everything You Need to Plan Your Fall Style"
+            lead="Slidez brings seasonal wardrobe planning, styling recommendations, and virtual try-on together into one effortless app."
+            items={CAPABILITIES.map((c) => ({ title: c.title, body: c.desc }))}
           />
 
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-orange-400 mb-4">
-              Get Started Free
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
-              Discover Your Autumn Style With Slidez
-            </h2>
-            <p className="text-neutral-400 text-base sm:text-lg leading-relaxed mb-8">
-              Explore autumn outfit ideas, generate personalized fall wardrobe combinations, and virtually try on clothes
-              in seconds. Free on iOS, Android, and web.
-            </p>
+          <Cta
+            large
+            eyebrow="Get Started Free"
+            title="Discover Your Autumn Style With Slidez"
+            lead="Explore autumn outfit ideas, generate personalized fall wardrobe combinations, and virtually try on clothes in seconds. Free on iOS, Android, and web."
+            label="Open Slidez App"
+            href="/download"
+            secondary={{ label: "Explore Virtual Try-On", href: "/ai-virtual-try-on" }}
+            leftImage="/ai-stylist/cta-left.webp"
+            rightImage="/ai-stylist/cta-right.webp"
+          />
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="/download"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white text-neutral-900 text-sm font-semibold rounded-full shadow-[0_2px_16px_rgba(255,255,255,0.25)] hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
-              >
-                Open Slidez App
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link
-                href="/ai-virtual-try-on"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white text-sm font-semibold rounded-full border border-white/15 hover:bg-white/15 hover:border-white/25 transition-all duration-200"
-              >
-                Explore Virtual Try-On
-              </Link>
-            </div>
-          </div>
-        </section>
+          <Faq
+            eyebrow="Questions & Answers"
+            title="Frequently Asked Questions"
+            lead="Everything you need to know about using Slidez's AI autumn outfit generator, creating stylish combinations, and trying on seasonal looks virtually."
+            items={faqSchema.mainEntity.map((f) => ({ q: f.name, a: f.acceptedAnswer.text }))}
+          />
 
-        {/* ── Fold 7: Frequently Asked Questions ────────────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[65] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6 border-t border-neutral-100"
-        >
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400 mb-3">
-                Questions & Answers
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-5">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-neutral-500 text-base leading-relaxed">
-                Everything you need to know about using Slidez&apos;s AI autumn outfit generator, creating stylish combinations,
-                and trying on seasonal looks virtually.
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              {faqSchema.mainEntity.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-7 rounded-2xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white hover:border-neutral-300 transition-colors"
-                >
-                  <h3 className="font-bold text-neutral-900 text-base sm:text-lg mb-3">
-                    {item.name}
-                  </h3>
-                  <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-                    {item.acceptedAnswer.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Related Tools & Guides ────────────────────────── */}
-        <section
-          data-nav-theme="light-bg"
-          className="relative z-[70] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#fafafa] py-20 px-6 border-t border-neutral-200/60"
-        >
-          <div className="max-w-6xl mx-auto">
-            {/* Related Tools */}
-            <div className="mb-14">
-              <h3 className="text-xl font-bold text-neutral-900 mb-6">Explore More Slidez AI Tools</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {RELATED_PAGES.map((page) => (
-                  <Link
-                    key={page.href}
-                    href={page.href}
-                    className="p-5 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all group flex flex-col justify-between"
-                  >
-                    <div>
-                      <h4 className="font-semibold text-neutral-900 text-sm group-hover:text-black mb-1 flex items-center justify-between">
-                        {page.label}
-                        <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                      </h4>
-                      <p className="text-neutral-500 text-xs leading-relaxed">{page.desc}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Recommended Reading */}
-            <div>
-              <h3 className="text-xl font-bold text-neutral-900 mb-6">Recommended Autumn Fashion Guides</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {RECOMMENDED_BLOGS.map((blog) => (
-                  <Link
-                    key={blog.href}
-                    href={blog.href}
-                    className="p-5 rounded-2xl border border-neutral-200 bg-white hover:border-neutral-400 hover:shadow-md transition-all group flex flex-col justify-between"
-                  >
-                    <div>
-                      <h4 className="font-semibold text-neutral-900 text-sm group-hover:text-black mb-1.5 leading-snug">
-                        {blog.title}
-                      </h4>
-                      <p className="text-neutral-500 text-xs leading-relaxed">{blog.desc}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <Footer />
-      </main>
+          <LinkRow eyebrow="Keep exploring" title="Explore More Slidez AI Tools" items={RELATED_PAGES} />
+          <LinkRow eyebrow="On the blog" title="Recommended Autumn Fashion Guides" items={RECOMMENDED_BLOGS.map((b) => ({ label: b.title, href: b.href, desc: b.desc }))} />
+        </div>
+      </LandingShell>
     </>
   );
 }
-

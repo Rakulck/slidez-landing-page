@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import StylistToolHeroSection from "@/components/features/ai-stylist/StylistToolHeroSection";
+import LandingShell from "@/components/templates/LandingShell";
 import StylistSections from "@/components/sections/StylistSections";
+import type { Metadata } from "next";
 import { CANONICAL_BASE, ASSETS_BASE_URL } from "@/lib/outfit-pages";
 
 /* ── Metadata ─────────────────────────────────────────────────── */
@@ -173,19 +171,14 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
 
-      <main className="overflow-clip">
-        <Navbar />
-
-        <StylistToolHeroSection
-          ariaLabel="Free AI stylist app"
-          title="Free AI Stylist App"
-          subtitle="Your free AI outfit generator and virtual stylist app — plan outfits, discover looks, and style your wardrobe with a free personal stylist powered by AI."
-          submitLabel="Style me"
-          chips={["Casual", "Office", "Date Night", "Winter", "Party", "Vacation"]}
-        />
-
-        {/* ── Content below the hero ────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-clip bg-white">
+      <LandingShell
+        hero={{
+          ariaLabel: "Free AI stylist app",
+          title: "Free AI Stylist App",
+          subtitle: "Your free AI outfit generator and virtual stylist app — plan outfits, discover looks, and style your wardrobe with a free personal stylist powered by AI.",
+          submitLabel: "Style me",
+        }}
+      >
           <StylistSections
             features={{ eyebrow: "Features", title: "What You Can Do With a Free AI Stylist App", items: FEATURES }}
             how={{ eyebrow: "Step by step", title: "How Slidez\u2019s Free AI Stylist App Helps", steps: HOW_IT_WORKS }}
@@ -196,24 +189,20 @@ export default function Page() {
               items: BENEFITS,
             }}
             cta={{
+              large: true,
               eyebrow: "Virtual try-on",
               title: "Open Slidez AI Stylist",
               lead: "Upload your photo, generate outfits with AI Stylist, and try clothes before buying.",
               label: "Open Slidez AI Stylist",
               href: "/download",
               note: "Free on iOS and Android",
-              leftImage: "/ai-stylist/look-6.png",
-              rightImage: "/ai-stylist/person-hoodie-clean.png",
+              leftImage: "/ai-stylist/cta-left.webp",
+              rightImage: "/ai-stylist/cta-right.webp",
             }}
             faq={{ eyebrow: "Questions", title: "Frequently Asked", items: FAQS }}
             related={{ eyebrow: "Keep exploring", title: "Related Pages", items: RELATED }}
           />
-        </section>
-
-        <div className="relative z-[65] -mt-10 rounded-t-[2.5rem] overflow-hidden">
-          <Footer />
-        </div>
-      </main>
+      </LandingShell>
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import "./stylist-sections.css";
 
 /**
@@ -9,7 +9,7 @@ import "./stylist-sections.css";
  * render in the order listed in the component.
  */
 
-export type StylistStep = { title: string; body: string };
+export type StylistStep = { title: string; body: string; tag?: string };
 export type StylistComparisonRow = { feature: string; ai: boolean; other: boolean };
 export type StylistFaq = { q: string; a: React.ReactNode };
 export type StylistRelated = { label: string; href: string; desc: string };
@@ -20,7 +20,7 @@ export type StylistPoints = {
   lead?: string;
   /** Optional block between the heading and the points, e.g. sample images. */
   media?: React.ReactNode;
-  items: { title: string; body: string }[];
+  items: { title: string; body: React.ReactNode }[];
 };
 export type StylistLinkRow = { eyebrow: string; title: string; items: StylistRelated[] };
 
@@ -28,14 +28,15 @@ export interface StylistSectionsProps {
   what?: { eyebrow: string; statement: string; statementMuted: string; columns: [React.ReactNode, React.ReactNode] };
   features?: StylistPoints;
   how?: { eyebrow: string; title: string; steps: StylistStep[] };
-  /** A worked example: the prompt beside the outfit it produced, with the reasoning. */
+  /** A worked example: the prompt and reasoning, the finished look, then its pieces. */
   example?: {
     eyebrow: string;
     title: string;
     promptLabel: string;
     prompt: string;
-    outfitLabel: string;
-    pieces: string[];
+    model: { src: string; alt: string };
+    piecesLabel: string;
+    pieces: { name: string; image: string }[];
     whyLabel: string;
     why: string;
     ctaLabel: string;
@@ -95,53 +96,77 @@ const Arrow = () => (
   </svg>
 );
 
-function Points({ id, eyebrow, title, lead, media, items }: StylistPoints & { id: string }) {
+/** A section with the centred mono eyebrow, heading and lead, followed by whatever it holds. */
+export function Block({
+  id,
+  eyebrow,
+  title,
+  lead,
+  children,
+}: {
+  /** Anchor for the section. */
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  const headingId = useId();
   return (
-    <section className="blk" aria-labelledby={id}>
-      <div className="shd">
-        <p className="fi">{eyebrow}</p>
-        <h2 id={id}>{title}</h2>
-        {lead && <p className="lead">{lead}</p>}
-      </div>
+    <section id={id} className="blk" aria-labelledby={title ? headingId : undefined}>
+      {(eyebrow || title || lead) && (
+        <div className="shd">
+          {eyebrow && <p className="fi">{eyebrow}</p>}
+          {title && <h2 id={headingId}>{title}</h2>}
+          {lead && <p className="lead">{lead}</p>}
+        </div>
+      )}
+      {children}
+    </section>
+  );
+}
+
+export function PointList({ items }: { items: StylistPoints["items"] }) {
+  return (
+    <ul className={`pts${items.length % 3 ? " two" : ""}`}>
+      {items.map((p) => (
+        <li key={p.title}>
+          <h3>{p.title}</h3>
+          {typeof p.body === "string" ? <p>{p.body}</p> : p.body}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Points({
+  id,
+  eyebrow,
+  title,
+  lead,
+  media,
+  items,
+  children,
+}: StylistPoints & { id?: string; children?: React.ReactNode }) {
+  return (
+    <Block id={id} eyebrow={eyebrow} title={title} lead={lead}>
       {media && <div className="media">{media}</div>}
-      <ul className={`pts${items.length % 3 ? " two" : ""}`}>
-        {items.map((p) => (
-          <li key={p.title}>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <PointList items={items} />
+      {children}
+    </Block>
   );
 }
 
-function LinkRow({ id, eyebrow, title, items }: StylistLinkRow & { id: string }) {
-  return (
-    <section className="blk" aria-labelledby={id}>
-      <div className="shd">
-        <p className="fi">{eyebrow}</p>
-        <h2 id={id}>{title}</h2>
-      </div>
-      <nav className={`rel${items.length === 2 ? " two" : ""}`} aria-label={title}>
-        {items.map((r) => (
-          <a key={r.href} href={r.href}>
-            <b>{r.label}</b>
-            <span>{r.desc}</span>
-            <Arrow />
-          </a>
-        ))}
-      </nav>
-    </section>
-  );
-}
-
-export default function StylistSections({ what, features, how, example, benefits, comparison, cta, faq, reading, related }: StylistSectionsProps) {
+export function Steps({
+  eyebrow,
+  title,
+  lead,
+  steps,
+}: NonNullable<StylistSectionsProps["how"]> & { lead?: React.ReactNode }) {
   const stepsRef = useRef<HTMLOListElement>(null);
   const [stepsIn, setStepsIn] = useState(false);
-  const [open, setOpen] = useState<number | null>(null);
 
-  /* steps: the line draws across each step once, as it comes into view */
+  /* the line draws across each step once, as it comes into view */
   useEffect(() => {
     const el = stepsRef.current;
     if (!el) return;
@@ -163,6 +188,165 @@ export default function StylistSections({ what, features, how, example, benefits
   }, []);
 
   return (
+    <Block eyebrow={eyebrow} title={title} lead={lead}>
+      <ol className={`steps${steps.length === 4 ? " four" : ""}${stepsIn ? " in" : ""}`} ref={stepsRef}>
+        {steps.map((s, i) => (
+          <li key={s.title}>
+            <span className="fi">
+              {String(i + 1).padStart(2, "0")}
+              {s.tag && ` · ${s.tag}`}
+            </span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </Block>
+  );
+}
+
+export function Example(example: NonNullable<StylistSectionsProps["example"]>) {
+  return (
+    <Block eyebrow={example.eyebrow} title={example.title}>
+      <div className="ex">
+        <div className="ex-p">
+          <p className="fi">{example.promptLabel}</p>
+          <blockquote>{example.prompt}</blockquote>
+          <p className="fi">{example.whyLabel}</p>
+          <p className="why">{example.why}</p>
+          <a className="btn" href={example.ctaHref}>{example.ctaLabel} <span aria-hidden="true">→</span></a>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="ex-m" src={example.model.src} alt={example.model.alt} width={616} height={1536} loading="lazy" />
+        <div className="ex-o">
+          <p className="fi">{example.piecesLabel}</p>
+          <ul>
+            {example.pieces.map((piece) => (
+              <li key={piece.name}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={piece.image} alt="" width={627} height={627} loading="lazy" />
+                {piece.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+export function Comparison(comparison: NonNullable<StylistSectionsProps["comparison"]>) {
+  return (
+    <Block eyebrow={comparison.eyebrow} title={comparison.title} lead={comparison.lead}>
+      <table className="cmp">
+        <caption className="sr">{comparison.caption}</caption>
+        <thead>
+          <tr>
+            <td />
+            <th scope="col" className="ai">{comparison.aiLabel}</th>
+            <th scope="col">{comparison.otherLabel}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.rows.map((r) => (
+            <tr key={r.feature}>
+              <th scope="row">{r.feature}</th>
+              <td className={`ai${r.ai ? "" : " no"}`}>{r.ai ? <Check /> : <Cross />}</td>
+              <td className={`pro${r.other ? "" : " no"}`}>{r.other ? <Check /> : <Cross />}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Block>
+  );
+}
+
+/** The grey panel with a model on each side. */
+export function Cta(cta: NonNullable<StylistSectionsProps["cta"]>) {
+  const headingId = useId();
+  return (
+    <section className="blk" aria-labelledby={headingId}>
+      <div className={`cta${cta.large ? " lg" : ""}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="mdl l" src={cta.leftImage} alt="" loading="lazy" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="mdl r" src={cta.rightImage} alt="" loading="lazy" />
+        <div className="in">
+          <p className="fi">{cta.eyebrow}</p>
+          <h2 id={headingId}>{cta.title}</h2>
+          <p className="lead">{cta.lead}</p>
+          <div className="acts">
+            <a className="btn" href={cta.href}>{cta.label}</a>
+            {cta.secondary && <a className="lnk" href={cta.secondary.href}>{cta.secondary.label}</a>}
+          </div>
+          {cta.note && <small>{cta.note}</small>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Faq({ id, eyebrow, title, lead, items }: NonNullable<StylistSectionsProps["faq"]> & { id?: string }) {
+  const uid = useId();
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <section id={id} className="blk" aria-labelledby={`${uid}h`}>
+      <div className="qa">
+        <div className="shd">
+          <p className="fi">{eyebrow}</p>
+          <h2 id={`${uid}h`}>{title}</h2>
+          {lead && <p className="lead">{lead}</p>}
+        </div>
+        <ul className="ql">
+          {items.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <li key={f.q} className={isOpen ? "open" : undefined}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`${uid}a${i}`}
+                    id={`${uid}b${i}`}
+                    onClick={() => setOpen(isOpen ? null : i)}
+                  >
+                    <span className="t">{f.q}</span>
+                    <span className="ic" aria-hidden="true" />
+                  </button>
+                </h3>
+                <div className="a" id={`${uid}a${i}`} role="region" aria-labelledby={`${uid}b${i}`}>
+                  <div>
+                    <p>{f.a}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function LinkRow({ eyebrow, title, items }: StylistLinkRow) {
+  const cols = items.length === 2 ? " two" : [3, 5, 6].includes(items.length) ? " three" : "";
+  return (
+    <Block eyebrow={eyebrow} title={title}>
+      <nav className={`rel${cols}`} aria-label={title}>
+        {items.map((r) => (
+          <a key={r.href} href={r.href}>
+            <b>{r.label}</b>
+            <span>{r.desc}</span>
+            <Arrow />
+          </a>
+        ))}
+      </nav>
+    </Block>
+  );
+}
+
+export default function StylistSections({ what, features, how, example, benefits, comparison, cta, faq, reading, related }: StylistSectionsProps) {
+  return (
     <div className="ais sx">
       {/* 1. Why */}
       {what && (
@@ -178,152 +362,21 @@ export default function StylistSections({ what, features, how, example, benefits
         </section>
       )}
 
-      {features && <Points id="feat-h" {...features} />}
-
+      {features && <Points {...features} />}
       {/* 2. How it works */}
-      {how && (
-        <section className="blk" aria-labelledby="how-h">
-          <div className="shd">
-            <p className="fi">{how.eyebrow}</p>
-            <h2 id="how-h">{how.title}</h2>
-          </div>
-          <ol className={`steps${how.steps.length === 4 ? " four" : ""}${stepsIn ? " in" : ""}`} ref={stepsRef}>
-            {how.steps.map((s, i) => (
-              <li key={s.title}>
-                <span className="fi">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
+      {how && <Steps {...how} />}
       {/* 2b. Worked example */}
-      {example && (
-        <section className="blk" aria-labelledby="ex-h">
-          <div className="shd">
-            <p className="fi">{example.eyebrow}</p>
-            <h2 id="ex-h">{example.title}</h2>
-          </div>
-          <div className="ex">
-            <div className="ex-p">
-              <p className="fi">{example.promptLabel}</p>
-              <blockquote>{example.prompt}</blockquote>
-            </div>
-            <div className="ex-o">
-              <p className="fi">{example.outfitLabel}</p>
-              <ul>
-                {example.pieces.map((piece) => (
-                  <li key={piece}>{piece}</li>
-                ))}
-              </ul>
-              <p className="fi">{example.whyLabel}</p>
-              <p className="why">{example.why}</p>
-            </div>
-          </div>
-          <div className="ex-cta">
-            <a className="btn" href={example.ctaHref}>{example.ctaLabel}</a>
-          </div>
-        </section>
-      )}
-
-      {benefits && <Points id="ben-h" {...benefits} />}
-
+      {example && <Example {...example} />}
+      {benefits && <Points {...benefits} />}
       {/* 3. Comparison */}
-      {comparison && (
-        <section className="blk" aria-labelledby="cmp-h">
-          <div className="shd">
-            <p className="fi">{comparison.eyebrow}</p>
-            <h2 id="cmp-h">{comparison.title}</h2>
-            <p className="lead">{comparison.lead}</p>
-          </div>
-          <table className="cmp">
-            <caption className="sr">{comparison.caption}</caption>
-            <thead>
-              <tr>
-                <td />
-                <th scope="col" className="ai">{comparison.aiLabel}</th>
-                <th scope="col">{comparison.otherLabel}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {comparison.rows.map((r) => (
-                <tr key={r.feature}>
-                  <th scope="row">{r.feature}</th>
-                  <td className={`ai${r.ai ? "" : " no"}`}>{r.ai ? <Check /> : <Cross />}</td>
-                  <td className={`pro${r.other ? "" : " no"}`}>{r.other ? <Check /> : <Cross />}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      )}
-
+      {comparison && <Comparison {...comparison} />}
       {/* 4. Download panel */}
-      {cta && (
-        <section className="blk" aria-labelledby="cta-h">
-          <div className={`cta${cta.large ? " lg" : ""}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="mdl l" src={cta.leftImage} alt="" loading="lazy" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="mdl r" src={cta.rightImage} alt="" loading="lazy" />
-            <div className="in">
-              <p className="fi">{cta.eyebrow}</p>
-              <h2 id="cta-h">{cta.title}</h2>
-              <p className="lead">{cta.lead}</p>
-              <div className="acts">
-                <a className="btn" href={cta.href}>{cta.label}</a>
-                {cta.secondary && <a className="lnk" href={cta.secondary.href}>{cta.secondary.label}</a>}
-              </div>
-              {cta.note && <small>{cta.note}</small>}
-            </div>
-          </div>
-        </section>
-      )}
-
+      {cta && <Cta {...cta} />}
       {/* 5. FAQ */}
-      {faq && (
-        <section className="blk" aria-labelledby="qa-h">
-          <div className="qa">
-            <div className="shd">
-              <p className="fi">{faq.eyebrow}</p>
-              <h2 id="qa-h">{faq.title}</h2>
-              {faq.lead && <p className="lead">{faq.lead}</p>}
-            </div>
-            <ul className="ql">
-              {faq.items.map((f, i) => {
-                const isOpen = open === i;
-                return (
-                  <li key={f.q} className={isOpen ? "open" : undefined}>
-                    <h3>
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={`qa${i}`}
-                        id={`qb${i}`}
-                        onClick={() => setOpen(isOpen ? null : i)}
-                      >
-                        <span className="t">{f.q}</span>
-                        <span className="ic" aria-hidden="true" />
-                      </button>
-                    </h3>
-                    <div className="a" id={`qa${i}`} role="region" aria-labelledby={`qb${i}`}>
-                      <div>
-                        <p>{f.a}</p>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-      )}
-
+      {faq && <Faq {...faq} />}
       {/* 6. Link rows */}
-      {reading && <LinkRow id="read-h" {...reading} />}
-      {related && <LinkRow id="rel-h" {...related} />}
+      {reading && <LinkRow {...reading} />}
+      {related && <LinkRow {...related} />}
     </div>
   );
 }

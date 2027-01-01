@@ -1,7 +1,7 @@
+import LandingShell from "@/components/templates/LandingShell";
+import { Points, Steps, Cta, Faq, LinkRow } from "@/components/sections/StylistSections";
+import "@/components/sections/stylist-sections.css";
 import type { Metadata } from "next";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import { ArrowRight } from "lucide-react";
 import { CANONICAL_BASE, ASSETS_BASE_URL } from "@/lib/outfit-pages";
 
 /* ── Metadata ─────────────────────────────────────────────────── */
@@ -150,135 +150,53 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
 
-      <main className="overflow-hidden">
-        <Navbar />
-
-        {/* ── Hero ──────────────────────────────────────────── */}
-        <section data-nav-theme="dark-bg" className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-28 pb-10 bg-[#080808]">
-          <div aria-hidden className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.06) 0%, transparent 70%)" }} />
-          <div className="relative z-10 max-w-3xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-6">Virtual Try-On</p>
-            <h1 className="text-[clamp(3rem,9vw,6.5rem)] font-bold leading-[1.05] tracking-tight text-white mb-6">
-              Try On from Anywhere
-            </h1>
-            <p className="text-4xl text-white/50 max-w-3xl mx-auto leading-[1.2] mt-6">
-              Spot something on Instagram or any shopping site. Import it into Slidez and try it on your own photo before you buy.
-            </p>
-          </div>
-        </section>
-
-        {/* ── Context ────────────────────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-white py-24 px-6">
-          <div className="max-w-2xl mx-auto text-center space-y-5 text-black/55 text-lg leading-relaxed">
-            <p>
-              You are scrolling Instagram, see an outfit on someone, and want to know if it will look as good on you. Until now, the only option was to find the item, buy it, try it on, and hope for the best.
-            </p>
-            <p>
-              Slidez changes that. Import any clothing item from any source — Instagram, ASOS, Amazon, a brand site, anywhere — and virtually try it on your own photo in seconds. The AI fits the garment to your body with realistic proportions and lighting.
-            </p>
-            <p>
-              The Slidez Chrome Extension makes it even easier — import directly from any product page without leaving the site. Then try it on, decide, and go back to buy. No guessing, no returns.
-            </p>
-          </div>
-        </section>
-
-        {/* ── How It Works ──────────────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-30 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-3xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">Step by Step</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-black tracking-tight mb-14 text-center">How to Try On from Any Source</h2>
-            <ol className="space-y-6">
-              {HOW_IT_WORKS.map(({ step, title, body }) => (
-                <li key={step} className="flex gap-6 p-6 rounded-2xl border border-black/[0.07] bg-white">
-                  <span className="text-2xl font-bold text-black/15 shrink-0 leading-none pt-0.5">{step}</span>
-                  <div>
-                    <p className="font-semibold text-black text-base mb-1.5">{title}</p>
-                    <p className="text-black/55 text-base leading-relaxed">{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* ── Works With ────────────────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-40 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-3xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">Sources</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-black tracking-tight mb-5 text-center">Works with Any Source</h2>
-            <p className="text-black/45 text-lg text-center mb-12">If you can see it online, you can try it on.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {SOURCES.map(({ label, desc }) => (
-                <div key={label} className="p-6 rounded-2xl border border-black/[0.07] bg-[#fafafa]">
-                  <p className="font-semibold text-black text-base mb-2">{label}</p>
-                  <p className="text-black/50 text-sm leading-relaxed">{desc}</p>
-                </div>
-              ))}
+      <LandingShell
+        hero={{
+          ariaLabel: "Try on from anywhere",
+          title: "Try On from Anywhere",
+          subtitle: "Spot something on Instagram or any shopping site. Import it into Slidez and try it on your own photo before you buy.",
+          submitLabel: "Try it on",
+        }}
+      >
+        <div className="ais sx">
+          <section className="what">
+            <p className="fi">Virtual Try-On</p>
+            <div className="cols three">
+              <p>You are scrolling Instagram, see an outfit on someone, and want to know if it will look as good on you. Until now, the only option was to find the item, buy it, try it on, and hope for the best.</p>
+              <p>Slidez changes that. Import any clothing item from any source — Instagram, ASOS, Amazon, a brand site, anywhere — and virtually try it on your own photo in seconds. The AI fits the garment to your body with realistic proportions and lighting.</p>
+              <p>The Slidez Chrome Extension makes it even easier — import directly from any product page without leaving the site. Then try it on, decide, and go back to buy. No guessing, no returns.</p>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ── CTA ───────────────────────────────────────────── */}
-        <section data-nav-theme="dark-bg" className="relative z-50 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-24 px-6">
-          <div aria-hidden className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.06) 0%, transparent 70%)" }} />
-          <div className="relative z-10 max-w-2xl mx-auto text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-6">Try It Free</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-5">Try On Anything, Anywhere</h2>
-            <p className="text-white/45 text-lg max-w-lg mx-auto mb-10 leading-relaxed">
-              Import from Instagram, any shopping site, or anywhere on the web. Try it on your photo. Buy with confidence. Free on iOS and Android.
-            </p>
-            <a href="/download" className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black text-sm font-semibold rounded-full shadow-[0_2px_16px_rgba(255,255,255,0.28),0_1px_4px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.05] hover:-translate-y-px active:scale-[0.97] transition-all duration-200">
-              Download Slidez — Free
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </section>
+          <Steps eyebrow="Step by Step" title="How to Try On from Any Source" steps={HOW_IT_WORKS} />
 
-        {/* ── FAQ ───────────────────────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-[55] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">FAQ</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-black tracking-tight mb-14 text-center">Frequently Asked Questions</h2>
-            <div>
-              {FAQS.map(({ q, a }, i) => (
-                <details key={i} className="group border-b border-black/[0.08] last:border-b-0">
-                  <summary className="flex items-center justify-between gap-4 py-5 list-none cursor-pointer [&::-webkit-details-marker]:hidden">
-                    <span className="text-base md:text-lg font-semibold text-black group-hover:text-black/70 transition-colors duration-200 text-left">{q}</span>
-                    <span className="shrink-0 w-7 h-7 rounded-full border border-black/10 flex items-center justify-center text-black/40 group-hover:border-black/25 transition-all duration-200 relative">
-                      <span className="block w-3 h-px bg-current" />
-                      <span className="block w-px h-3 bg-current absolute group-open:opacity-0 transition-opacity duration-200" />
-                    </span>
-                  </summary>
-                  <p className="pb-5 text-black/55 text-base leading-relaxed">{a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+          <Points
+            eyebrow="Sources"
+            title="Works with Any Source"
+            lead="If you can see it online, you can try it on."
+            items={SOURCES.map((s) => ({ title: s.label, body: s.desc }))}
+          />
 
-        {/* ── Related ───────────────────────────────────────── */}
-        <section data-nav-theme="dark-bg" className="relative z-[60] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-20 px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-4">Keep Exploring</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Related Pages</h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {RELATED.map(({ label, href, desc }) => (
-                <a key={label} href={href} className="group p-5 rounded-2xl border border-[rgba(192,192,192,0.1)] bg-[rgba(255,255,255,0.03)] hover:border-[rgba(192,192,192,0.25)] hover:bg-[rgba(255,255,255,0.05)] transition-all duration-200">
-                  <p className="font-semibold text-white text-sm mb-1.5">{label}</p>
-                  <p className="text-white/35 text-xs leading-relaxed">{desc}</p>
-                  <ArrowRight className="w-3.5 h-3.5 text-white/20 mt-3 group-hover:text-white/50 group-hover:translate-x-0.5 transition-all duration-200" />
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
+          <Cta
+            large
+            eyebrow="Try It Free"
+            title="Try On Anything, Anywhere"
+            lead="Import from Instagram, any shopping site, or anywhere on the web. Try it on your photo. Buy with confidence. Free on iOS and Android."
+            label="Download Slidez — Free"
+            href="/download"
+            leftImage="/ai-stylist/cta-left.webp"
+            rightImage="/ai-stylist/cta-right.webp"
+          />
 
-        <div className="relative z-[65] -mt-10 rounded-t-[2.5rem] overflow-hidden">
-          <Footer />
+          <Faq
+            eyebrow="FAQ"
+            title="Frequently Asked Questions"
+            items={FAQS}
+          />
+
+          <LinkRow eyebrow="Keep Exploring" title="Related Pages" items={RELATED} />
         </div>
-      </main>
+      </LandingShell>
     </>
   );
 }

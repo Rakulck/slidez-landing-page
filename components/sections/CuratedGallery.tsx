@@ -2,6 +2,7 @@ import Link from "next/link";
 import { EXPLORE_ENABLED } from "@/lib/features";
 import { imageSources, exploreHref } from "@/lib/explore-search";
 import type { CuratedSection } from "@/lib/curated-collections";
+import { Block } from "@/components/sections/StylistSections";
 
 const SIZES = "(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 46vw";
 
@@ -26,74 +27,60 @@ export default function CuratedGallery({
   if (shown.length === 0) return null;
 
   return (
-    <section
-      id="looks"
-      data-nav-theme="light-bg"
-      aria-label={label}
-      className="relative z-20 bg-[#ffffff] py-24 px-6"
-    >
-      <div className="max-w-6xl mx-auto space-y-20">
-        {shown.map((section) => (
-          <div key={section.id} id={section.id}>
-            <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-black leading-tight">{section.heading}</h2>
-              <p className="mt-4 text-black/45 text-lg max-w-xl mx-auto">{section.intro}</p>
+    <div id="looks" className="gal" aria-label={label}>
+      {shown.map((section) => (
+        <Block key={section.id} id={section.id} title={section.heading} lead={section.intro}>
+          <ul className="cards c4">
+            {section.looks.map((look) => {
+              const photo = (
+                <span className="ph" style={{ aspectRatio: "2/3" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={look.src}
+                    {...imageSources(look.src)}
+                    sizes={SIZES}
+                    alt={look.alt}
+                    width={look.w}
+                    height={look.h}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: "top" }}
+                  />
+                </span>
+              );
+              return (
+                <li key={look.id}>
+                  <figure className="card">
+                    {EXPLORE_ENABLED ? (
+                      // opens the same look in Explore's outfit sheet
+                      <Link href={exploreHref({ look: look.id })} className="card">
+                        {photo}
+                      </Link>
+                    ) : (
+                      photo
+                    )}
+                    <figcaption className="body">{look.caption}</figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+          {section.more && (
+            <div className="ex-cta">
+              <Link href={section.more.href} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+                {section.more.label}
+              </Link>
             </div>
-            <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 list-none p-0">
-              {section.looks.map((look) => {
-                const photo = (
-                  <span className="relative block w-full aspect-[2/3] overflow-hidden rounded-2xl bg-[#f4f3f0]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={look.src}
-                      {...imageSources(look.src)}
-                      sizes={SIZES}
-                      alt={look.alt}
-                      width={look.w}
-                      height={look.h}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover object-top"
-                    />
-                  </span>
-                );
-                return (
-                  <li key={look.id}>
-                    <figure className="m-0">
-                      {EXPLORE_ENABLED ? (
-                        // opens the same look in Explore's outfit sheet
-                        <Link href={exploreHref({ look: look.id })} className="block">
-                          {photo}
-                        </Link>
-                      ) : (
-                        photo
-                      )}
-                      <figcaption className="mt-3 text-sm leading-snug text-black/70">{look.caption}</figcaption>
-                    </figure>
-                  </li>
-                );
-              })}
-            </ul>
-            {section.more && (
-              <p className="mt-8 text-center">
-                <Link href={section.more.href} className="text-sm font-medium text-black/60 underline underline-offset-4 hover:text-black">
-                  {section.more.label}
-                </Link>
-              </p>
-            )}
-          </div>
-        ))}
-        {EXPLORE_ENABLED && cta && (
-          <p className="text-center">
-            <Link
-              href={cta.href}
-              className="inline-block border-b border-black pb-0.5 font-medium text-black hover:text-black/60 hover:border-black/60"
-            >
-              {cta.label}
-            </Link>
-          </p>
-        )}
-      </div>
-    </section>
+          )}
+        </Block>
+      ))}
+      {EXPLORE_ENABLED && cta && (
+        <div className="ex-cta" style={{ marginTop: 0, paddingBottom: 96 }}>
+          <Link href={cta.href} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+            {cta.label}
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }

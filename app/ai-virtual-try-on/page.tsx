@@ -1,7 +1,7 @@
+import LandingShell from "@/components/templates/LandingShell";
+import { Steps, Comparison, Cta, Faq, LinkRow } from "@/components/sections/StylistSections";
+import "@/components/sections/stylist-sections.css";
 import type { Metadata } from "next";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import { ArrowRight, Check, X } from "lucide-react";
 import { CANONICAL_BASE, ASSETS_BASE_URL } from "@/lib/outfit-pages";
 
 /* ── Metadata ─────────────────────────────────────────────────── */
@@ -237,200 +237,61 @@ const RELATED = [
 export default function Page() {
   return (
     <>
-      {/* JSON-LD */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
 
-      <main className="overflow-hidden">
-        <Navbar />
+      <LandingShell
+        hero={{
+          ariaLabel: "AI virtual try-on",
+          title: "What Is AI Virtual Try-On?",
+          subtitle: "AI virtual try-on lets you see how a clothing item looks on your body before buying. Upload a photo, pick an item, and AI overlays it with realistic fit and proportions.",
+          submitLabel: "Try it on",
+        }}
+      >
+        <div className="ais sx">
+          <section className="what">
+            <p className="fi">Virtual Try-On</p>
+            <div className="cols three">
+              <p>Traditional online shopping forces you to guess. You see a model wearing a garment, hope it looks the same on you, buy it, and often return it. AI virtual try-on removes the guesswork. Upload your own photo, select any item from a dress to a pair of sneakers, and the AI shows you exactly how it looks on your body.</p>
+              <p>Online clothing returns cost the fashion industry an estimated <b>$550 billion annually</b> (National Retail Federation, 2023), with fit being the leading cause. Virtual try-on directly addresses this by letting shoppers see fit and proportion before purchasing.</p>
+              <p>Slidez is a free AI virtual try-on app for iOS and Android. It combines virtual try-on with an AI stylist so you can generate full outfit ideas and try them on, all in one place.</p>
+            </div>
+          </section>
 
-        {/* ── Hero ──────────────────────────────────────────── */}
-        <section data-nav-theme="dark-bg" className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-28 pb-10 bg-[#080808]">
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.06) 0%, transparent 70%)" }}
+          <Steps eyebrow="Step by Step" title="How AI Virtual Try-On Works" steps={HOW_IT_WORKS} />
+
+          <Comparison
+            eyebrow="Comparison"
+            title="AI Virtual Try-On vs. Traditional Shopping"
+            lead="Buying clothes online without virtual try-on is a guessing game. Here is the difference."
+            caption="AI virtual try-on compared with traditional online shopping"
+            aiLabel="AI Virtual Try-On"
+            otherLabel="Traditional Shopping"
+            rows={COMPARISON.map((c) => ({ feature: c.feature, ai: c.aiTryOn, other: c.traditional }))}
           />
-          <div className="relative z-10 max-w-3xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-6">
-              Virtual Try-On
-            </p>
-            <h1 className="text-[clamp(3rem,9vw,6.5rem)] font-bold leading-[1.05] tracking-tight text-white mb-6">
-              What Is AI Virtual Try-On?
-            </h1>
-            <p className="text-4xl text-white/50 max-w-3xl mx-auto leading-[1.2] mt-6">
-              AI virtual try-on lets you see how a clothing item looks on your body before buying.
-              Upload a photo, pick an item, and AI overlays it with realistic fit and proportions.
-            </p>
-          </div>
-        </section>
 
-        {/* ── Context ────────────────────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-2xl mx-auto text-center space-y-5 text-black/55 text-lg leading-relaxed">
-            <p>
-              Traditional online shopping forces you to guess. You see a model wearing a garment, hope it looks the same on you, buy it, and often return it. AI virtual try-on removes the guesswork. Upload your own photo, select any item from a dress to a pair of sneakers, and the AI shows you exactly how it looks on your body.
-            </p>
-            <p>
-              Online clothing returns cost the fashion industry an estimated <strong className="text-black font-semibold">$550 billion annually</strong> (National Retail Federation, 2023), with fit being the leading cause. Virtual try-on directly addresses this by letting shoppers see fit and proportion before purchasing.
-            </p>
-            <p>
-              Slidez is a free AI virtual try-on app for iOS and Android. It combines virtual try-on with an AI stylist so you can generate full outfit ideas and try them on, all in one place.
-            </p>
-          </div>
-        </section>
-
-        {/* ── How It Works ──────────────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-30 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-3xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">Step by Step</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-black tracking-tight mb-14 text-center">
-              How AI Virtual Try-On Works
-            </h2>
-
-            <ol className="space-y-6">
-              {HOW_IT_WORKS.map(({ step, title, body }) => (
-                <li key={step} className="flex gap-6 p-6 rounded-2xl border border-black/[0.07] bg-white">
-                  <span className="text-2xl font-bold text-black/15 shrink-0 leading-none pt-0.5">{step}</span>
-                  <div>
-                    <p className="font-semibold text-black text-base mb-1.5">{title}</p>
-                    <p className="text-black/55 text-base leading-relaxed">{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* ── Comparison Table ──────────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-40 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-3xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">Comparison</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-black tracking-tight mb-5 text-center">
-              AI Virtual Try-On vs. Traditional Shopping
-            </h2>
-            <p className="text-black/45 text-lg text-center mb-12">
-              Buying clothes online without virtual try-on is a guessing game. Here is the difference.
-            </p>
-
-            <div className="rounded-2xl border border-black/[0.08] overflow-hidden">
-              <div className="grid grid-cols-3 bg-[#fafafa] border-b border-black/[0.08]">
-                <div className="p-4 text-xs font-semibold uppercase tracking-widest text-black/35" />
-                <div className="p-4 text-sm font-semibold text-black/40 text-center border-l border-black/[0.06]">
-                  Traditional Shopping
-                </div>
-                <div className="p-4 text-sm font-semibold text-black text-center border-l border-black/[0.06]">
-                  AI Virtual Try-On
-                </div>
-              </div>
-              {COMPARISON.map(({ feature, traditional, aiTryOn }, i) => (
-                <div
-                  key={feature}
-                  className={`grid grid-cols-3 border-b border-black/[0.06] last:border-b-0 ${i % 2 === 1 ? "bg-[#fafafa]" : "bg-white"}`}
-                >
-                  <div className="p-4 text-sm text-black/60 font-medium">{feature}</div>
-                  <div className="p-4 flex justify-center items-center border-l border-black/[0.06]">
-                    {traditional
-                      ? <Check className="w-4 h-4 text-black" />
-                      : <X className="w-4 h-4 text-black/20" />}
-                  </div>
-                  <div className="p-4 flex justify-center items-center border-l border-black/[0.06]">
-                    {aiTryOn
-                      ? <Check className="w-4 h-4 text-black" />
-                      : <X className="w-4 h-4 text-black/20" />}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── CTA ───────────────────────────────────────────── */}
-        <section data-nav-theme="dark-bg" className="relative z-50 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-24 px-6">
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.06) 0%, transparent 70%)" }}
+          <Cta
+            large
+            eyebrow="Try It Free"
+            title="Try On Clothes With Slidez"
+            lead="Slidez is a free AI virtual try-on app for iOS and Android. Upload your photo, pick any item, and see how it looks on you — before you buy."
+            label="Download Slidez — Free"
+            href="/download"
+            leftImage="/ai-stylist/cta-left.webp"
+            rightImage="/ai-stylist/cta-right.webp"
           />
-          <div className="relative z-10 max-w-2xl mx-auto text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-6">Try It Free</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-5">
-              Try On Clothes With Slidez
-            </h2>
-            <p className="text-white/45 text-lg max-w-lg mx-auto mb-10 leading-relaxed">
-              Slidez is a free AI virtual try-on app for iOS and Android. Upload your photo, pick any item, and see how it looks on you — before you buy.
-            </p>
-            <a
-              href="/download"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black text-sm font-semibold rounded-full
-                shadow-[0_2px_16px_rgba(255,255,255,0.28),0_1px_4px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.9)]
-                hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.05] hover:-translate-y-px
-                active:scale-[0.97] transition-all duration-200"
-            >
-              Download Slidez — Free
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </section>
 
-        {/* ── FAQ ───────────────────────────────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-[55] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">FAQ</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-black tracking-tight mb-14 text-center">
-              AI Virtual Try-On — Frequently Asked Questions
-            </h2>
+          <Faq
+            eyebrow="FAQ"
+            title="AI Virtual Try-On — Frequently Asked Questions"
+            items={FAQS}
+          />
 
-            <div>
-              {FAQS.map(({ q, a }, i) => (
-                <details key={i} className="group border-b border-black/[0.08] last:border-b-0">
-                  <summary className="flex items-center justify-between gap-4 py-5 list-none cursor-pointer [&::-webkit-details-marker]:hidden">
-                    <span className="text-base md:text-lg font-semibold text-black group-hover:text-black/70 transition-colors duration-200 text-left">
-                      {q}
-                    </span>
-                    <span className="shrink-0 w-7 h-7 rounded-full border border-black/10 flex items-center justify-center text-black/40 group-hover:border-black/25 transition-all duration-200 relative">
-                      <span className="block w-3 h-px bg-current" />
-                      <span className="block w-px h-3 bg-current absolute group-open:opacity-0 transition-opacity duration-200" />
-                    </span>
-                  </summary>
-                  <p className="pb-5 text-black/55 text-base leading-relaxed">{a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Related Pages ─────────────────────────────────── */}
-        <section data-nav-theme="dark-bg" className="relative z-[60] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-20 px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-4">Keep Exploring</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Related Pages</h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {RELATED.map(({ label, href, desc }) => (
-                <a
-                  key={label}
-                  href={href}
-                  className="group p-5 rounded-2xl border border-[rgba(192,192,192,0.1)] bg-[rgba(255,255,255,0.03)]
-                    hover:border-[rgba(192,192,192,0.25)] hover:bg-[rgba(255,255,255,0.05)]
-                    transition-all duration-200"
-                >
-                  <p className="font-semibold text-white text-sm mb-1.5">{label}</p>
-                  <p className="text-white/35 text-xs leading-relaxed">{desc}</p>
-                  <ArrowRight className="w-3.5 h-3.5 text-white/20 mt-3 group-hover:text-white/50 group-hover:translate-x-0.5 transition-all duration-200" />
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <div className="relative z-[65] -mt-10 rounded-t-[2.5rem] overflow-hidden">
-          <Footer />
+          <LinkRow eyebrow="Keep Exploring" title="Related Pages" items={RELATED} />
         </div>
-      </main>
+      </LandingShell>
     </>
   );
 }

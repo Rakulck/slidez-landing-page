@@ -33,11 +33,20 @@ export const AI_STYLIST_WAYS_TO_START = [
   },
 ];
 
-/** Illustrative example: replace with a real Slidez result once the final asset is chosen. */
+/** Illustrative example shown on /ai-stylist. */
 export const AI_STYLIST_EXAMPLE = {
-  prompt: "“Smart-casual dinner, dark trousers, and something layered.”",
-  pieces: ["Black blazer", "Ivory knit top", "Charcoal trousers", "Black loafers"],
-  why: "The ivory knit lightens the darker layers. The blazer dresses up the trousers, and the loafers keep the look relaxed.",
+  prompt: "“An old-money look for brunch on the Italian Riviera.”",
+  model: {
+    src: "/ai-stylist/brunch/model.webp",
+    alt: "Woman in a black polo with a white collar, white wide-leg trousers, a brown belt and a brown leather bag",
+  },
+  pieces: [
+    { name: "Contrast polo", image: "/ai-stylist/brunch/polo.webp" },
+    { name: "Leather bag", image: "/ai-stylist/brunch/bag.webp" },
+    { name: "Wide-leg trousers", image: "/ai-stylist/brunch/trousers.webp" },
+    { name: "Leather belt", image: "/ai-stylist/brunch/belt.webp" },
+  ],
+  why: "The white collar picks up the trousers. A brown belt and matching bag soften the black-and-white contrast.",
 };
 
 /**

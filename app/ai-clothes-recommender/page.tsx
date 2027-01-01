@@ -1,10 +1,8 @@
+import LandingShell from "@/components/templates/LandingShell";
+import { Block, PointList, Points, Steps, Cta, Faq, LinkRow } from "@/components/sections/StylistSections";
+import { Cards, Stats, Split } from "@/components/sections/LandingBlocks";
+import "@/components/sections/stylist-sections.css";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import StylistToolHeroSection from "@/components/features/ai-stylist/StylistToolHeroSection";
-import { ArrowRight, Sparkles, Shirt, Wand2, Eye, ShieldCheck, CheckCircle2, RefreshCw } from "lucide-react";
 import { CANONICAL_BASE, ASSETS_BASE_URL } from "@/lib/outfit-pages";
 
 /* ── Metadata ─────────────────────────────────────────────────── */
@@ -256,32 +254,26 @@ const HOW_IT_WORKS_STEPS = [
 
 const FEATURES_GRID = [
   {
-    icon: <Sparkles className="w-5 h-5 text-amber-500" />,
     title: "Personalized Fashion Recommendations",
     desc: "Algorithms that understand your unique aesthetic, preferences, and lifestyle to deliver looks you will genuinely love wearing.",
   },
   {
-    icon: <Wand2 className="w-5 h-5 text-indigo-500" />,
     title: "Instant Full-Outfit Generation",
     desc: "Get head-to-toe coordinated looks including tops, trousers, skirts, outerwear, shoes, and jewelry in under 3 seconds.",
   },
   {
-    icon: <Eye className="w-5 h-5 text-emerald-500" />,
     title: "Built-In AI Virtual Try-On",
     desc: "Preview any recommended piece directly on your own photo to see realistic drape, fit, and proportions before checking out.",
   },
   {
-    icon: <Shirt className="w-5 h-5 text-cyan-500" />,
     title: "Style With Clothes You Already Own",
     desc: "Integrate your existing closet. Tell the AI what you have, and it will recommend the missing pieces to complete the look.",
   },
   {
-    icon: <RefreshCw className="w-5 h-5 text-rose-500" />,
     title: "Multi-Occasion Style Intelligence",
     desc: "From smart casual and corporate office wear to festival streetwear, vacation vibes, and black-tie elegance.",
   },
   {
-    icon: <ShieldCheck className="w-5 h-5 text-teal-500" />,
     title: "100% Free Forever",
     desc: "No hidden subscriptions or paywalls. Access full-featured AI clothing recommendations and virtual try-on at zero cost.",
   },
@@ -350,378 +342,122 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
 
-      <main className="overflow-hidden">
-        <Navbar />
-
-        {/* ── Fold 1: Hero Section with Interactive Stylist Tool ── */}
-        <StylistToolHeroSection
-          ariaLabel="Free AI clothes recommender"
-          title="Free AI Clothes Recommender"
-          subtitle="Find clothes that match your style with an AI clothes recommender. Get personalized fashion recommendations, discover coordinated looks, and try clothes on before you buy."
-          submitLabel="Recommend outfits"
-          chips={["Casual Chic", "Date Night", "Smart Office", "Minimalist", "Streetwear", "Summer Vacation", "Winter Warm"]}
-          prompts={[
+      <LandingShell
+        hero={{
+          ariaLabel: "Free AI clothes recommender",
+          title: "Free AI Clothes Recommender",
+          subtitle: "Find clothes that match your style with an AI clothes recommender. Get personalized fashion recommendations, discover coordinated looks, and try clothes on before you buy.",
+          submitLabel: "Recommend outfits",
+          prompts: [
             "Find clothes that match a relaxed weekend brunch vibe",
             "Recommend an elegant dinner date outfit with leather jacket",
             "What should I wear to a creative office job interview?",
             "Style a monochrome minimalist outfit for autumn",
-          ]}
-        />
+          ],
+        }}
+      >
+        <div className="ais sx">
+          <Block
+            eyebrow="Personalized Fashion Intelligence"
+            title="Stop Guessing Which Clothes Will Suit You"
+            lead="Online shopping often leads to decision fatigue, mismatched items, and costly returns. Our AI clothing recommender analyzes cut, color, aesthetics, and proportions to ensure every piece works in harmony with your style."
+          >
+            <Cards
+              cols={2}
+              wide
+              items={PROBLEM_POINTS.map((c) => ({ title: c.title, body: c.desc, img: c.img, tag: c.badge }))}
+            />
+          </Block>
 
-        {/* ── Fold 2: Stop Guessing Which Clothes Will Suit You ── */}
-        <section data-nav-theme="light-bg" className="relative z-20 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-5xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">
-              Personalized Fashion Intelligence
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black tracking-tight mb-6 text-center max-w-3xl mx-auto">
-              Stop Guessing Which Clothes Will Suit You
-            </h2>
-            <p className="text-black/55 text-base sm:text-lg text-center max-w-2xl mx-auto mb-16 leading-relaxed">
-              Online shopping often leads to decision fatigue, mismatched items, and costly returns. Our AI clothing recommender analyzes cut, color, aesthetics, and proportions to ensure every piece works in harmony with your style.
-            </p>
+          <Block
+            eyebrow="Smart Curation Engine"
+            title="AI Clothing Recommendations Tailored to You"
+            lead="Experience full-look recommendations generated with deep understanding of garment pairing, body proportions, and lifestyle aesthetics."
+          >
+            <PointList
+              items={[
+              {
+                title: "Style Taste Learning",
+                body: (
+                  <>
+                    <p>The clothing recommendation app learns what you love and what you dismiss, continuously refining fashion recommendations to match your evolving wardrobe.</p>
+                    <p className="fi">Adaptive Taste Mapping</p>
+                  </>
+                ),
+              },
+              {
+                title: "Complete Coordinated Looks",
+                body: (
+                  <>
+                    <p>Never worry about how to style a single piece. Get head-to-toe outfits including tops, bottoms, shoes, and accessories assembled seamlessly.</p>
+                    <p className="fi">Full-Outfit Assembly</p>
+                  </>
+                ),
+              },
+              {
+                title: "Virtual Fitting Preview",
+                body: (
+                  <>
+                    <p>Preview AI clothing recommendations on your own photo with realistic virtual try-on, eliminating the uncertainty of online fashion purchases.</p>
+                    <p className="fi">Visual Try-On Included</p>
+                  </>
+                ),
+              },
+            ]}
+            />
+            <Stats
+              items={[["100%", "Free to Use"], ["< 3s", "Instant Styling"], ["500k+", "Looks Created"], ["24/7", "Always Available"]]}
+            />
+          </Block>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              {PROBLEM_POINTS.map(({ title, desc, img, badge }) => (
-                <div
-                  key={title}
-                  className="group rounded-3xl border border-black/[0.08] bg-[#fafafa] p-6 sm:p-7 hover:border-black/20 hover:bg-white hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden mb-6 bg-black/5">
-                    <Image
-                      src={img}
-                      alt={title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                    <span className="absolute top-3 left-3 px-3 py-1 bg-black/70 backdrop-blur-md text-white text-xs font-medium rounded-full">
-                      {badge}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-black mb-2">{title}</h3>
-                    <p className="text-black/60 text-sm leading-relaxed">{desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 3: Smart AI Fashion Recommendations In Action ── */}
-        <section data-nav-theme="dark-bg" className="relative z-30 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#0a0a0a] py-24 px-6 text-white">
-          <div aria-hidden className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.07) 0%, transparent 70%)" }} />
-          
-          <div className="relative z-10 max-w-5xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 mb-4">
-                Smart Curation Engine
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5">
-                AI Clothing Recommendations Tailored to You
-              </h2>
-              <p className="text-white/50 text-base sm:text-lg leading-relaxed">
-                Experience full-look recommendations generated with deep understanding of garment pairing, body proportions, and lifestyle aesthetics.
-              </p>
-            </div>
-
-            {/* Visual showcase grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-7 backdrop-blur-sm flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex p-3 rounded-2xl bg-white/[0.06] text-white mb-6">
-                    <Sparkles className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">Style Taste Learning</h3>
-                  <p className="text-white/45 text-sm leading-relaxed">
-                    The clothing recommendation app learns what you love and what you dismiss, continuously refining fashion recommendations to match your evolving wardrobe.
-                  </p>
-                </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center gap-2 text-white/70 text-xs font-semibold uppercase tracking-wider">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Adaptive Taste Mapping
-                </div>
-              </div>
-
-              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-7 backdrop-blur-sm flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex p-3 rounded-2xl bg-white/[0.06] text-white mb-6">
-                    <Shirt className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">Complete Coordinated Looks</h3>
-                  <p className="text-white/45 text-sm leading-relaxed">
-                    Never worry about how to style a single piece. Get head-to-toe outfits including tops, bottoms, shoes, and accessories assembled seamlessly.
-                  </p>
-                </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center gap-2 text-white/70 text-xs font-semibold uppercase tracking-wider">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Full-Outfit Assembly
-                </div>
-              </div>
-
-              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-7 backdrop-blur-sm flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex p-3 rounded-2xl bg-white/[0.06] text-white mb-6">
-                    <Eye className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">Virtual Fitting Preview</h3>
-                  <p className="text-white/45 text-sm leading-relaxed">
-                    Preview AI clothing recommendations on your own photo with realistic virtual try-on, eliminating the uncertainty of online fashion purchases.
-                  </p>
-                </div>
-                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center gap-2 text-white/70 text-xs font-semibold uppercase tracking-wider">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Visual Try-On Included
-                </div>
-              </div>
-            </div>
-
-            {/* Quick stats banner */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 sm:p-8 rounded-3xl border border-white/[0.08] bg-white/[0.02] text-center">
-              <div>
-                <p className="text-3xl sm:text-4xl font-bold text-white mb-1">100%</p>
-                <p className="text-white/40 text-xs font-medium uppercase tracking-wider">Free to Use</p>
-              </div>
-              <div>
-                <p className="text-3xl sm:text-4xl font-bold text-white mb-1">&lt; 3s</p>
-                <p className="text-white/40 text-xs font-medium uppercase tracking-wider">Instant Styling</p>
-              </div>
-              <div>
-                <p className="text-3xl sm:text-4xl font-bold text-white mb-1">500k+</p>
-                <p className="text-white/40 text-xs font-medium uppercase tracking-wider">Looks Created</p>
-              </div>
-              <div>
-                <p className="text-3xl sm:text-4xl font-bold text-white mb-1">24/7</p>
-                <p className="text-white/40 text-xs font-medium uppercase tracking-wider">Always Available</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 4: How Slidez's AI Clothes Recommender Works ── */}
-        <section data-nav-theme="light-bg" className="relative z-40 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-4xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">
-              Step by Step
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black tracking-tight mb-5 text-center">
-              How Slidez&apos;s AI Clothes Recommender Works
-            </h2>
-            <p className="text-black/50 text-base sm:text-lg text-center max-w-xl mx-auto mb-14 leading-relaxed">
-              From entering a simple idea to seeing complete, photorealistic outfit suggestions on your body in four straightforward steps.
-            </p>
-
-            <ol className="space-y-6">
-              {HOW_IT_WORKS_STEPS.map(({ step, title, body }) => (
-                <li
-                  key={step}
-                  className="flex flex-col sm:flex-row gap-5 sm:gap-7 p-6 sm:p-8 rounded-3xl border border-black/[0.07] bg-white shadow-sm hover:shadow-md transition-shadow duration-300"
-                >
-                  <span className="text-3xl sm:text-4xl font-extrabold text-black/20 shrink-0 leading-none pt-1">
-                    {step}
-                  </span>
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-black mb-2">{title}</h3>
-                    <p className="text-black/60 text-base leading-relaxed">{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* ── Fold 5: See How Your Choices Look Before You Buy ── */}
-        <section data-nav-theme="light-bg" className="relative z-[45] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6 border-b border-black/[0.05]">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4">
-                  Visual Fitting Room
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-black tracking-tight mb-6">
-                  See How Your Choices Could Look Before You Buy
-                </h2>
-                <p className="text-black/60 text-base sm:text-lg leading-relaxed mb-6">
-                  No more wondering whether a trending jacket matches your frame or if those trousers drape properly. With Slidez, you don&apos;t just receive text suggestions — you see the outfit realistically fitted onto your photo.
-                </p>
-                <div className="space-y-4 mb-8">
-                  <div className="flex items-start gap-3.5">
-                    <div className="p-1 rounded-full bg-emerald-100 text-emerald-700 mt-0.5">
-                      <CheckCircle2 className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-black text-sm">Eliminate Fitting Room Anxiety</p>
-                      <p className="text-black/50 text-xs sm:text-sm">Preview cuts, sleeve lengths, and proportions accurately on your own figure.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3.5">
-                    <div className="p-1 rounded-full bg-emerald-100 text-emerald-700 mt-0.5">
-                      <CheckCircle2 className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-black text-sm">Reduce Sizing and Return Hassles</p>
-                      <p className="text-black/50 text-xs sm:text-sm">Make confident purchasing decisions and stop returning ill-fitting garments.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3.5">
-                    <div className="p-1 rounded-full bg-emerald-100 text-emerald-700 mt-0.5">
-                      <CheckCircle2 className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-black text-sm">Mix Real Brands With Your Closet</p>
-                      <p className="text-black/50 text-xs sm:text-sm">Test new pieces from top fashion retailers alongside your staple clothing.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <a
-                  href="/download"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-black text-white text-sm font-semibold rounded-full hover:bg-black/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
-                >
-                  Try Virtual Dressing Room
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
-
-              <div className="relative aspect-[4/3] sm:aspect-[16/11] rounded-3xl overflow-hidden border border-black/[0.08] shadow-2xl bg-black/5">
-                <Image
-                  src="/screenshots/ai-stylist-demo.png"
-                  alt="Slidez AI Clothes Recommender and Virtual Try-On demonstration"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fold 6: Everything You Need to Plan Better Outfits ── */}
-        <section data-nav-theme="light-bg" className="relative z-50 -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-5xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">
-              All-In-One Styling Toolkit
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black tracking-tight mb-5 text-center">
-              Everything You Need to Plan Better Outfits
-            </h2>
-            <p className="text-black/50 text-base sm:text-lg text-center max-w-xl mx-auto mb-16 leading-relaxed">
-              Our fashion recommendation app combines deep style analysis, instant outfit assembly, and digital closet planning into one seamless experience.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {FEATURES_GRID.map(({ icon, title, desc }) => (
-                <div
-                  key={title}
-                  className="p-7 rounded-3xl border border-black/[0.07] bg-white hover:border-black/20 hover:shadow-lg transition-all duration-200"
-                >
-                  <div className="p-3 rounded-2xl bg-black/[0.04] w-fit mb-5">{icon}</div>
-                  <h3 className="font-bold text-black text-lg mb-2">{title}</h3>
-                  <p className="text-black/55 text-sm leading-relaxed">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── CTA Banner ────────────────────────────────────────── */}
-        <section data-nav-theme="dark-bg" className="relative z-[55] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-24 px-6">
-          <div
-            aria-hidden
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, rgba(192,192,192,0.06) 0%, transparent 70%)" }}
+          <Steps
+            eyebrow="Step by Step"
+            title="How Slidez's AI Clothes Recommender Works"
+            lead={"From entering a simple idea to seeing complete, photorealistic outfit suggestions on your body in four straightforward steps."}
+            steps={HOW_IT_WORKS_STEPS}
           />
-          <div className="relative z-10 max-w-3xl mx-auto text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-5">
-              Available Free on iOS & Android
-            </p>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight mb-6">
-              Get Personalized Clothing Recommendations Today
-            </h2>
-            <p className="text-white/45 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
-              Join thousands who style smarter, dress with confidence, and try on clothes virtually before purchasing.
-            </p>
-            <a
-              href="/download"
-              className="inline-flex items-center gap-2 px-9 py-4 bg-white text-black text-sm font-semibold rounded-full shadow-[0_2px_16px_rgba(255,255,255,0.28),0_1px_4px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_4px_24px_rgba(255,255,255,0.45)] hover:scale-[1.05] hover:-translate-y-px active:scale-[0.97] transition-all duration-200"
-            >
-              Open Slidez AI Clothes Recommender
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </section>
 
-        {/* ── Fold 7: Frequently Asked Questions ────────────────── */}
-        <section data-nav-theme="light-bg" className="relative z-[60] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#ffffff] py-24 px-6">
-          <div className="max-w-3xl mx-auto">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/35 mb-4 text-center">
-              Questions & Answers
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black tracking-tight mb-14 text-center">
-              Frequently Asked
-            </h2>
+          <Split
+            eyebrow="Visual Fitting Room"
+            title="See How Your Choices Could Look Before You Buy"
+            lead="No more wondering whether a trending jacket matches your frame or if those trousers drape properly. With Slidez, you don't just receive text suggestions — you see the outfit realistically fitted onto your photo."
+            points={[
+              { title: "Eliminate Fitting Room Anxiety", body: "Preview cuts, sleeve lengths, and proportions accurately on your own figure." },
+              { title: "Reduce Sizing and Return Hassles", body: "Make confident purchasing decisions and stop returning ill-fitting garments." },
+              { title: "Mix Real Brands With Your Closet", body: "Test new pieces from top fashion retailers alongside your staple clothing." },
+            ]}
+            cta={{ label: "Try Virtual Dressing Room", href: "/download" }}
+            img="/screenshots/ai-stylist-demo.png"
+            alt="Slidez AI Clothes Recommender and Virtual Try-On demonstration"
+          />
 
-            <div className="space-y-4">
-              {FAQS_LIST.map(({ q, a }, idx) => (
-                <details
-                  key={idx}
-                  className="group rounded-2xl border border-black/[0.07] bg-white p-6 transition-all duration-200 [&_summary::-webkit-details-marker]:hidden"
-                >
-                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
-                    <span className="text-base sm:text-lg font-bold text-black group-hover:text-black/70 transition-colors duration-200 text-left">
-                      {q}
-                    </span>
-                    <span className="shrink-0 w-8 h-8 rounded-full border border-black/10 flex items-center justify-center text-black/50 group-hover:border-black/30 transition-all duration-200 relative">
-                      <span className="block w-3.5 h-px bg-current" />
-                      <span className="block w-px h-3.5 bg-current absolute group-open:opacity-0 transition-opacity duration-200" />
-                    </span>
-                  </summary>
-                  <p className="pt-4 text-black/65 text-sm sm:text-base leading-relaxed border-t border-black/[0.05] mt-4">
-                    {a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+          <Points
+            eyebrow="All-In-One Styling Toolkit"
+            title="Everything You Need to Plan Better Outfits"
+            lead="Our fashion recommendation app combines deep style analysis, instant outfit assembly, and digital closet planning into one seamless experience."
+            items={FEATURES_GRID.map((f) => ({ title: f.title, body: f.desc }))}
+          />
 
-        {/* ── Related Pages ─────────────────────────────────────── */}
-        <section data-nav-theme="dark-bg" className="relative z-[65] -mt-10 rounded-t-[2.5rem] overflow-hidden bg-[#080808] py-20 px-6">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-4">
-                Explore More
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                Related Styling Features
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {RELATED_PAGES.map(({ label, href, desc }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  className="group p-6 rounded-3xl border border-[rgba(192,192,192,0.1)] bg-[rgba(255,255,255,0.03)] hover:border-[rgba(192,192,192,0.25)] hover:bg-[rgba(255,255,255,0.06)] transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <h3 className="font-bold text-white text-base mb-1.5">{label}</h3>
-                    <p className="text-white/40 text-xs sm:text-sm leading-relaxed">{desc}</p>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs text-white/50 font-semibold mt-4 group-hover:text-white transition-colors duration-200">
-                    Explore
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+          <Cta
+            large
+            eyebrow="Available Free on iOS & Android"
+            title="Get Personalized Clothing Recommendations Today"
+            lead="Join thousands who style smarter, dress with confidence, and try on clothes virtually before purchasing."
+            label="Open Slidez AI Clothes Recommender"
+            href="/download"
+            leftImage="/ai-stylist/cta-left.webp"
+            rightImage="/ai-stylist/cta-right.webp"
+          />
 
-        <div className="relative z-[70] -mt-10 rounded-t-[2.5rem] overflow-hidden">
-          <Footer />
+          <Faq
+            eyebrow="Questions & Answers"
+            title="Frequently Asked"
+            items={FAQS_LIST}
+          />
+
+          <LinkRow eyebrow="Explore More" title="Related Styling Features" items={RELATED_PAGES} />
         </div>
-      </main>
+      </LandingShell>
     </>
   );
 }
