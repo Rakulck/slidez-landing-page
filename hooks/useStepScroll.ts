@@ -13,6 +13,10 @@ export type ScrollStop = {
   from: number;
   to: number;
   featureEnd?: boolean;
+  /** Length of the move down into this stop. Default: by distance. */
+  ms?: number;
+  /** Length of the move up out of this stop. Default: by distance. */
+  upMs?: number;
 };
 
 type Options = {
@@ -96,7 +100,7 @@ const targetOwnsKey = (target: EventTarget | null, key: string) =>
  * the next stop, up to the previous feature. The scene's own scroll-driven
  * timelines follow along, and input is held until the move has finished. The momentum tail of a swipe
  * never starts a second step.
- * Below the scene (FAQ, CTA, footer) scrolling is native. Mobile widths and
+ * From the last stop down (FAQ, CTA, footer) scrolling is native. Mobile widths and
  * reduced motion keep native scrolling everywhere, with no listeners attached.
  * Nothing ever snaps on its own: anchors, restored positions and back/forward
  * are left where the browser puts them.
@@ -137,21 +141,20 @@ export function useStepScroll(
     };
     /** Scroll position measured from the top of `.pg`. */
     const current = () => window.scrollY - pgTop();
-    /** FAQ top = bottom of `.pg` (pinned travel + one viewport). */
-    const faqTop = () => pgRef.current?.offsetHeight ?? Infinity;
+    /** The last stop. From here down (FAQ, CTA, footer) the page scrolls natively. */
+    const last = stops[stops.length - 1];
+    const sceneEnd = last.at;
 
-    const allStops = (): ScrollStop[] => {
-      const faq = faqTop();
-      return [...stops, { at: faq, from: faq, to: faq, featureEnd: true }];
-    };
+    // Anything past the last stop is below it, so scrolling up lands back on it.
+    const stepStops = [...stops.slice(0, -1), { ...last, to: last.at }];
 
     const targetFor = (dir: number, s: number) => {
-      const list = allStops();
-      if (dir > 0) return list.find((st) => st.from > s + EPS)?.at ?? null;
+      const list = stepStops;
+      if (dir > 0) return list.find((st) => st.from > s + EPS) ?? null;
       for (let i = list.length - 1; i >= 0; i--) {
-        if (list[i].featureEnd && list[i].to < s - EPS) return list[i].at;
+        if (list[i].featureEnd && list[i].to < s - EPS) return list[i];
       }
-      return s > EPS ? list[0].at : null;
+      return s > EPS ? list[0] : null;
     };
 
     const stopTween = () => {
@@ -185,7 +188,7 @@ export function useStepScroll(
       if (next) step(next);
     };
 
-    const tweenTo = (target: number) => {
+    const tweenTo = (target: number, duration?: number) => {
       const top = pgTop();
       const maxScroll =
         document.documentElement.scrollHeight - window.innerHeight;
@@ -198,7 +201,7 @@ export function useStepScroll(
       window.clearTimeout(releaseTimer);
       stopTween();
 
-      const ms = durationFor(dist);
+      const ms = duration ?? durationFor(dist);
       const t0 = performance.now();
       lastSet = startY;
 
@@ -224,8 +227,11 @@ export function useStepScroll(
     };
 
     const step = (dir: number) => {
-      const target = targetFor(dir, current());
-      if (target !== null) tweenTo(target);
+      const s = current();
+      const target = targetFor(dir, s);
+      if (!target) return;
+      const leaving = stepStops.find((st) => Math.abs(st.at - s) <= EPS);
+      tweenTo(target.at, dir > 0 ? target.ms : leaving?.upMs);
     };
 
     /** Splits the wheel stream into gestures. */
@@ -283,14 +289,13 @@ export function useStepScroll(
       }
 
       const s = current();
-      const faq = faqTop();
-      const inScene = s < faq - 1;
-      const crossesUp = dy < 0 && s + dy < faq - 1;
+      const inScene = s < sceneEnd - 1;
+      const crossesUp = dy < 0 && s + dy < sceneEnd - 1;
       const consumed = gestureId === consumedId;
 
       if (!inScene && !crossesUp) {
         // FAQ and below scroll natively, except the momentum of the swipe
-        // that just brought the page here.
+        // that just brought the page to the last stop.
         if (consumed) e.preventDefault();
         return;
       }
@@ -298,8 +303,8 @@ export function useStepScroll(
       e.preventDefault();
       if (consumed) return;
 
-      // Scrolling up inside FAQ reaches the scene: stop hard at FAQ top.
-      if (!inScene && s > faq + 1) {
+      // Scrolling up from below reaches the scene: settle on its last stop.
+      if (!inScene && s > sceneEnd + 1) {
         consumedId = gestureId;
         step(-1);
         return;
@@ -316,9 +321,8 @@ export function useStepScroll(
 
       const dir = keyDirection(e);
       const s = current();
-      const faq = faqTop();
-      const inScene = s < faq - 1;
-      const crossesUp = dir < 0 && s - nativeKeyDistance(e) < faq - 1;
+      const inScene = s < sceneEnd - 1;
+      const crossesUp = dir < 0 && s - nativeKeyDistance(e) < sceneEnd - 1;
       if (!locked && !inScene && !crossesUp) return;
 
       // Held keys: swallow the repeats so the browser doesn't auto-scroll,
