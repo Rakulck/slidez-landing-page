@@ -569,8 +569,8 @@ export default function AITravelOutfitGeneratorPage() {
               to={{
                 step: "Step 2",
                 title: "See It On Your Body",
-                img: "/models/brunette-woman.png",
-                alt: "Virtual try-on model preview wearing travel outfit",
+                img: "/models/travel-beach-tryon.jpg",
+                alt: "Virtual try-on model preview wearing cream linen tie-front top and maxi skirt",
                 note: "Realistic fit, drape, and proportion",
               }}
             />
