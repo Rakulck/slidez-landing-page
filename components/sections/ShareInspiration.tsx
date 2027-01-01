@@ -2,6 +2,16 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { trackDownloadClick } from "@/lib/gtag";
+import {
+  PinCard,
+  ProductCard,
+  TikTokCard,
+  type Pin,
+  type ProductPage,
+  type TikTokPost,
+} from "./ShareSources";
+import { AVATAR_LOOKS, type AvatarId, type FeatureFigure, type SharePiece } from "@/lib/avatar-looks";
+import { boxStyle } from "./outfit-image";
 import "./share-inspiration.css";
 
 const DOWNLOAD_URL = "/download";
@@ -12,37 +22,52 @@ type ShareContent = {
   modelSrc: string;
   modelAlt: string;
   fallbackModelSrc: string;
-  pin: { src: string; alt: string; caption: string };
-  tiktok: { src: string; alt: string; handle: string; caption: string };
+  pin: Pin;
+  tiktok: TikTokPost;
+  product: ProductPage;
   google: {
     query: string;
     r1: { src: string; alt: string };
     r2: { src: string; alt: string };
   };
-  instagram: { handle: string; src: string; alt: string };
-  pieces: readonly [
-    { src: string; name: string; brand: string },
-    { src: string; name: string; brand: string },
-    { src: string; name: string; brand: string },
-  ];
+  /** `outfit`: the photo is a full-length cutout, shown as an upper-body crop. */
+  instagram: { handle: string; src: string; alt: string; outfit?: boolean };
+  pieces: readonly [SharePiece, SharePiece, SharePiece];
+  /** Where each piece's guide line ends, in the 1440x900 hero frame. */
+  dots: readonly (readonly [number, number])[];
 };
 
-const CONTENT: Record<Gender, ShareContent> = {
+/** Dots on the first woman's recreated look. */
+const DEFAULT_DOTS = [[768, 362], [716, 330], [698, 492]] as const;
+
+const CONTENT: Record<Gender, Omit<ShareContent, "dots">> = {
   w: {
     modelSrc: "/share-inspiration/model-w.webp",
     modelAlt:
       "A woman in a long black coat, black turtleneck, grey plaid mini skirt, sheer tights and black knee boots",
     fallbackModelSrc: "/hero-carousel/onboarding_ai_stylist_model.webp",
     pin: {
-      src: "/share-inspiration/insp-1-w.webp",
-      alt: "Pinterest pin: camel trench coat with wide black trousers",
-      caption: "Camel coat and wide trousers",
+      src: "/share-inspiration/insp-8-w.webp",
+      alt: "Pinterest pin: black blazer over a navy knit",
+      caption: "Black blazer, navy knit",
+      author: "Workwear ideas",
     },
     tiktok: {
-      src: "/share-inspiration/insp-8-w.webp",
-      alt: "TikTok photo post: black blazer over a navy knit",
+      src: "/share-inspiration/insp-1-w.webp",
+      alt: "TikTok photo post: camel trench coat with wide black trousers",
       handle: "@ninastyle",
-      caption: "Blazer weather 4 ways",
+      caption: "Camel coat weather 4 ways",
+      likes: "24.1K",
+      comments: "312",
+      saves: "5,840",
+    },
+    product: {
+      src: "/share-inspiration/insp-6-w.webp",
+      alt: "Store product page: cream cable knit sweater",
+      url: "yourstore.com/cable-knit",
+      name: "Cable knit sweater",
+      price: "$68",
+      swatches: ["#efe6d6", "#1f2a44", "#3b2a20"],
     },
     google: {
       query: "cream knit outfit",
@@ -61,9 +86,9 @@ const CONTENT: Record<Gender, ShareContent> = {
       alt: "Instagram post: brown leather jacket, black top and light trousers",
     },
     pieces: [
-      { src: "/share-inspiration/g-bomber-w.webp", name: "Leather jacket", brand: "Mango" },
-      { src: "/share-inspiration/g-crew-w.webp", name: "Crewneck knit", brand: "COS" },
-      { src: "/share-inspiration/g-jeans-w.webp", name: "Wide-leg jeans", brand: "Zara" },
+      { src: "/share-inspiration/piece-jacket-w.webp", name: "Leather jacket", brand: "Mango" },
+      { src: "/share-inspiration/piece-knit-w.webp", name: "Crewneck knit", brand: "COS" },
+      { src: "/share-inspiration/piece-jeans-w.webp", name: "Wide-leg jeans", brand: "Zara" },
     ],
   },
   m: {
@@ -72,15 +97,27 @@ const CONTENT: Record<Gender, ShareContent> = {
       "A man in a black wool bomber jacket, cream knit sweater, and taupe tailored trousers",
     fallbackModelSrc: "/hero-carousel/look_m_office.webp",
     pin: {
-      src: "/share-inspiration/insp-1-m.webp",
-      alt: "Pinterest pin: navy polo with white tailored trousers",
-      caption: "Navy polo and white trousers",
+      src: "/share-inspiration/insp-8-m.webp",
+      alt: "Pinterest pin: black racing jacket over black denim",
+      caption: "Racing jacket, black denim",
+      author: "Street style ideas",
     },
     tiktok: {
-      src: "/share-inspiration/insp-8-m.webp",
-      alt: "TikTok photo post: black racing jacket over black denim",
+      src: "/share-inspiration/insp-1-m.webp",
+      alt: "TikTok photo post: navy polo with white tailored trousers",
       handle: "@ethanfits",
-      caption: "Jacket weather 4 ways",
+      caption: "Polo and trousers 4 ways",
+      likes: "24.1K",
+      comments: "312",
+      saves: "5,840",
+    },
+    product: {
+      src: "/share-inspiration/insp-6-m.webp",
+      alt: "Store product page: light blue shirt",
+      url: "yourstore.com/blue-shirt",
+      name: "Light blue shirt",
+      price: "$54",
+      swatches: ["#bcd0e6", "#ffffff", "#1f2a44"],
     },
     google: {
       query: "smart casual outfit",
@@ -105,6 +142,42 @@ const CONTENT: Record<Gender, ShareContent> = {
     ],
   },
 };
+
+/**
+ * The gender's example sources, with the post and the pieces taken from the
+ * avatar's own recreated outfit where there is no matching photo or product.
+ */
+function shareContentFor(gender: Gender, avatar?: AvatarId): ShareContent {
+  const base = CONTENT[gender];
+  const share = avatar ? AVATAR_LOOKS[avatar]?.share : undefined;
+  if (!share?.look) return { ...base, dots: DEFAULT_DOTS };
+  return {
+    ...base,
+    instagram: { handle: base.instagram.handle, src: share.src, alt: `Instagram post: ${share.alt}`, outfit: true },
+    pieces: share.look.pieces,
+    dots: share.look.dots,
+  };
+}
+
+/** A piece's product photo, or its part of the outfit image. */
+function PieceThumb({ piece, alt = "" }: { piece: SharePiece; alt?: string }) {
+  if (!piece.crop) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={piece.src} width={64} height={80} alt={alt} loading="lazy" decoding="async" />;
+  }
+  return (
+    <svg
+      className="shi-crop"
+      viewBox={piece.crop.join(" ")}
+      preserveAspectRatio="xMidYMid slice"
+      role={alt ? "img" : undefined}
+      aria-label={alt || undefined}
+      aria-hidden={alt ? undefined : true}
+    >
+      <image href={piece.src} width="512" height="1280" />
+    </svg>
+  );
+}
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -156,9 +229,9 @@ export type ShareInspirationOverlayHandle = {
  */
 export const ShareInspirationOverlay = forwardRef<
   ShareInspirationOverlayHandle,
-  { gender?: Gender }
->(function ShareInspirationOverlay({ gender = "w" }, ref) {
-    const content = CONTENT[gender];
+  { gender?: Gender; avatar?: AvatarId }
+>(function ShareInspirationOverlay({ gender = "w", avatar }, ref) {
+    const content = shareContentFor(gender, avatar);
     const rootRef = useRef<HTMLElement>(null);
     const fallbackModelRef = useRef<HTMLImageElement>(null);
 
@@ -212,6 +285,11 @@ export const ShareInspirationOverlay = forwardRef<
         mq.removeEventListener("change", onChange);
       };
     }, []);
+
+    // new pieces need painting even at an unchanged scroll position
+    useEffect(() => {
+      lastKeyRef.current = "";
+    }, [gender, avatar]);
 
     useImperativeHandle(ref, () => ({
       render(
@@ -283,7 +361,6 @@ export const ShareInspirationOverlay = forwardRef<
           [pin, tt, gi].forEach((el) => {
             el.style.opacity = "0";
             el.style.transform = "";
-            el.style.filter = "";
           });
           hl.style.setProperty("--hl", "0");
           send.style.opacity = "1";
@@ -310,8 +387,7 @@ export const ShareInspirationOverlay = forwardRef<
         }
 
         /* 1 · Discover: the four sources arrive, Instagram takes the lead */
-        const lead = win(p, 0.2, 0.28);
-        const back = win(p, 0.36, 0.5);
+        const lead = win(p, 0.3, 0.38);
         const gone = win(p, 0.58, 0.64);
         const igArrive = win(p, 0.02, 0.1);
         const leadActive = lead * (1 - gone);
@@ -330,27 +406,14 @@ export const ShareInspirationOverlay = forwardRef<
           leadActive
         )})`;
 
-        const others: readonly [
-          HTMLElement,
-          number,
-          number,
-          readonly [number, number],
-        ][] = [
-          [pin, 0.04, 0.12, [0, 0]],
-          [tt, 0.06, 0.14, [36, -9]],
-          [gi, 0.08, 0.16, [26, 36]],
-        ];
-
-        for (const [el, a, b, o] of others) {
-          const t = win(p, a, b);
-          el.style.opacity = String(
-            t * lerp(1, 0.4, lead) * lerp(1, 0.4, back) * (1 - gone)
-          );
-          el.style.transform = `translate(${o[0] * back}px, ${
-            (1 - t) * 7 + o[1] * back
-          }px)`;
-          el.style.filter = `blur(${lead + back}px)`;
-        }
+        // TikTok, Pinterest and the product page arrive one after another and stay
+        // sharp at full strength, then clear out together once Instagram is picked.
+        const leave = win(p, 0.38, 0.5);
+        [tt, pin, gi].forEach((el, i) => {
+          const t = win(p, 0.04 + i * 0.035, 0.12 + i * 0.035);
+          el.style.opacity = String(t * (1 - leave));
+          el.style.transform = `translate(${leave * 40}px, ${(1 - t) * 28}px)`;
+        });
 
         rise(n1HRef.current, win(p, 0.1, 0.18));
 
@@ -410,7 +473,7 @@ export const ShareInspirationOverlay = forwardRef<
             Share the Look. Find the Pieces.
           </h2>
           <p className="shi-desc">
-            Found an outfit on Instagram, Pinterest, TikTok, or Google Images?
+            Found an outfit on Instagram, Pinterest, TikTok, or a store page?
             Share the outfit photo with Slidez.
             <br /> We&rsquo;ll find pieces from real brands to help you
             recreate the look.
@@ -431,78 +494,9 @@ export const ShareInspirationOverlay = forwardRef<
         />
 
         {/* Discover: platform sources */}
-        <figure ref={pinRef} className="shi-card shi-pin">
-          <div className="ph">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={content.pin.src}
-              alt={content.pin.alt}
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="save">Save</span>
-          </div>
-          <figcaption>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/share-inspiration/icon-pinterest.png"
-              alt=""
-              aria-hidden="true"
-            />
-            {content.pin.caption}
-          </figcaption>
-        </figure>
-
-        <figure ref={ttRef} className="shi-card shi-tt">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={content.tiktok.src}
-            alt={content.tiktok.alt}
-            loading="lazy"
-            decoding="async"
-          />
-          <span className="badge">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/share-inspiration/icon-tiktok.png"
-              alt=""
-              aria-hidden="true"
-            />
-            Photo
-          </span>
-          <span className="cap">
-            <b>{content.tiktok.handle}</b>
-            {content.tiktok.caption}
-          </span>
-        </figure>
-
-        <figure ref={giRef} className="shi-card shi-gi">
-          <div className="bar">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/share-inspiration/icon-google.png"
-              alt=""
-              aria-hidden="true"
-            />
-            {content.google.query}
-          </div>
-          <div className="grid">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={content.google.r1.src}
-              alt={content.google.r1.alt}
-              loading="lazy"
-              decoding="async"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={content.google.r2.src}
-              alt={content.google.r2.alt}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </figure>
+        <TikTokCard ref={ttRef} post={content.tiktok} />
+        <PinCard ref={pinRef} pin={content.pin} />
+        <ProductCard ref={giRef} product={content.product} />
 
         <figure ref={igRef} className="shi-card shi-ig">
           <header>
@@ -524,7 +518,7 @@ export const ShareInspirationOverlay = forwardRef<
           </header>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            className="ph"
+            className={content.instagram.outfit ? "ph crop-outfit" : "ph"}
             src={content.instagram.src}
             alt={content.instagram.alt}
             loading="eager"
@@ -577,6 +571,7 @@ export const ShareInspirationOverlay = forwardRef<
             <img
               ref={slotImgRef}
               src={content.instagram.src}
+              className={content.instagram.outfit ? "crop-outfit" : undefined}
               alt=""
             />
           </span>
@@ -606,7 +601,7 @@ export const ShareInspirationOverlay = forwardRef<
 
         <div ref={thumbRef} className="shi-thumb" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={content.instagram.src} alt="" />
+          <img src={content.instagram.src} className={content.instagram.outfit ? "crop-outfit" : undefined} alt="" />
         </div>
 
         <div className="shi-note shi-n2">
@@ -620,66 +615,32 @@ export const ShareInspirationOverlay = forwardRef<
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <line
-            ref={(el) => {
-              drawRefs.current[0] = el;
-            }}
-            className="shi-draw"
-            pathLength={1}
-            x1="892"
-            y1="326"
-            x2="768"
-            y2="362"
-          />
-          <line
-            ref={(el) => {
-              drawRefs.current[1] = el;
-            }}
-            className="shi-draw"
-            pathLength={1}
-            x1="892"
-            y1="418"
-            x2="716"
-            y2="330"
-          />
-          <line
-            ref={(el) => {
-              drawRefs.current[2] = el;
-            }}
-            className="shi-draw"
-            pathLength={1}
-            x1="892"
-            y1="510"
-            x2="698"
-            y2="492"
-          />
-          <circle
-            ref={(el) => {
-              dotRefs.current[0] = el;
-            }}
-            className="shi-dot"
-            cx="768"
-            cy="362"
-            r="4.5"
-          />
-          <circle
-            ref={(el) => {
-              dotRefs.current[1] = el;
-            }}
-            className="shi-dot"
-            cx="716"
-            cy="330"
-            r="4.5"
-          />
-          <circle
-            ref={(el) => {
-              dotRefs.current[2] = el;
-            }}
-            className="shi-dot"
-            cx="698"
-            cy="492"
-            r="4.5"
-          />
+          {content.dots.map(([x, y], i) => (
+            <line
+              key={i}
+              ref={(el) => {
+                drawRefs.current[i] = el;
+              }}
+              className="shi-draw"
+              pathLength={1}
+              x1="892"
+              y1={326 + i * 92}
+              x2={x}
+              y2={y}
+            />
+          ))}
+          {content.dots.map(([x, y], i) => (
+            <circle
+              key={i}
+              ref={(el) => {
+                dotRefs.current[i] = el;
+              }}
+              className="shi-dot"
+              cx={x}
+              cy={y}
+              r="4.5"
+            />
+          ))}
         </svg>
 
         <div className="shi-pieces">
@@ -691,18 +652,10 @@ export const ShareInspirationOverlay = forwardRef<
                   itemRefs.current[i] = el;
                 }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={piece.src}
-                  width={64}
-                  height={80}
-                  alt={piece.name}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <PieceThumb piece={piece} alt={piece.name} />
                 <span>
                   <b>{piece.name}</b>
-                  <small>{piece.brand}</small>
+                  {piece.brand && <small>{piece.brand}</small>}
                 </span>
               </li>
             ))}
@@ -732,12 +685,14 @@ export const ShareInspirationOverlay = forwardRef<
  */
 export default function ShareInspiration({
   gender = "w",
+  avatar,
   figure,
 }: {
   gender?: Gender;
-  figure?: { src: string; alt: string };
+  avatar?: AvatarId;
+  figure?: FeatureFigure;
 }) {
-  const content = CONTENT[gender];
+  const content = shareContentFor(gender, avatar);
   const secRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const modelRef = useRef<HTMLDivElement>(null);
@@ -980,8 +935,7 @@ export default function ShareInspiration({
                   Share the Look. Find the Pieces.
                 </h2>
                 <p className="shi-desc">
-                  Found an outfit on Instagram, Pinterest, TikTok, or Google
-                  Images? Share the outfit photo with Slidez.
+                  Found an outfit on Instagram, Pinterest, TikTok, or a store page? Share the outfit photo with Slidez.
                   <br /> We&rsquo;ll find pieces from real brands to help you
                   recreate the look.
                 </p>
@@ -992,6 +946,7 @@ export default function ShareInspiration({
                 <img
                   className="before"
                   src={figure?.src ?? content.modelSrc}
+                  style={boxStyle(figure?.box)}
                   width={420}
                   height={655}
                   alt={figure?.alt ?? content.modelAlt}
@@ -1093,7 +1048,7 @@ export default function ShareInspiration({
                 </header>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  className="ph"
+                  className={content.instagram.outfit ? "ph crop-outfit" : "ph"}
                   src={content.instagram.src}
                   alt={content.instagram.alt}
                   loading="lazy"
@@ -1145,6 +1100,7 @@ export default function ShareInspiration({
                   <img
                     ref={slotImgRef}
                     src={content.instagram.src}
+                    className={content.instagram.outfit ? "crop-outfit" : undefined}
                     alt=""
                   />
                 </span>
@@ -1174,7 +1130,7 @@ export default function ShareInspiration({
 
               <div ref={thumbRef} className="shi-thumb" aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={content.instagram.src} alt="" />
+                <img src={content.instagram.src} className={content.instagram.outfit ? "crop-outfit" : undefined} alt="" />
               </div>
 
               <div className="shi-note shi-n2">
@@ -1258,18 +1214,10 @@ export default function ShareInspiration({
                         itemRefs.current[i] = el;
                       }}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={piece.src}
-                        width={64}
-                        height={80}
-                        alt={piece.name}
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <PieceThumb piece={piece} alt={piece.name} />
                       <span>
                         <b>{piece.name}</b>
-                        <small>{piece.brand}</small>
+                        {piece.brand && <small>{piece.brand}</small>}
                       </span>
                     </li>
                   ))}
@@ -1296,4 +1244,4 @@ export default function ShareInspiration({
   );
 }
 
-export { CONTENT as SHARE_CONTENT };
+export { shareContentFor, PieceThumb };

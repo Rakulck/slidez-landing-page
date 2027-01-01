@@ -110,6 +110,29 @@
   opacity: 1;
 }
 
+/* the three examples of an avatar share one slot */
+.ais-model .fig-stack {
+  position: absolute;
+  inset: 0;
+}
+
+.fig-stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  visibility: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fig-stack img.on {
+  opacity: 1;
+}
+
 /* prompt across her lower half */
 .ais-prompt {
   left: calc(var(--u) * 555);
@@ -323,6 +346,13 @@
   transition:
     opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
     visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ais-tagset,
+  .ais-tagset.on {
+    transition: none;
+  }
 }
 
 .ais-tdot {
@@ -702,6 +732,23 @@
   font: 400 16.5px / 1.3 var(--ais-sans);
 }
 
+/* an avatar's example prompt has to be readable in full */
+.ais-overlay .ais-prompt.example {
+  left: 495px;
+  width: 450px;
+}
+
+.ais-overlay .ais-prompt.example input {
+  font-size: 14.5px;
+}
+
+/* garment-only labels also sit on black and navy clothes: ring the dot */
+.ais-overlay .ais-plain .ais-tdot {
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 0 1.5px #ffffff;
+}
+
 .ais-overlay .ais-go {
   width: 42px;
   height: 42px;
@@ -858,4 +905,30 @@
 }
 .ais-learn:hover {
   opacity: 0.7;
+}
+
+/* example prompt with its garment names, for the stacked layout only */
+.ais-example {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .ais .ais-example {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    order: 1;
+    max-width: 340px;
+    /* clear of the feet, which show below the prompt bar */
+    margin: 48px auto 0;
+    text-align: center;
+    font: 400 13px / 1.4 var(--ais-sans);
+    color: #6b6b6b;
+  }
+
+  .ais-example b {
+    font-weight: 500;
+    font-size: 15px;
+    color: #0a0a0a;
+  }
 }

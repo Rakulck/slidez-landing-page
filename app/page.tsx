@@ -3,7 +3,6 @@ import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import HomeBelowHeroNav from "@/components/sections/HomeBelowHeroNav";
 
-const ExploreOutfitIdeas = dynamic(() => import("@/components/sections/ExploreOutfitIdeas"));
 const FAQ    = dynamic(() => import("@/components/sections/FAQ"));
 const CTA    = dynamic(() => import("@/components/sections/CTA"));
 const Footer = dynamic(() => import("@/components/sections/Footer"));
@@ -24,7 +23,6 @@ export default function Home() {
       </div>
 
       <div className="relative z-20 overflow-hidden">
-        <ExploreOutfitIdeas />
         <FAQ />
       </div>
 

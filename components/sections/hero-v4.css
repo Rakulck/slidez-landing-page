@@ -4,7 +4,8 @@
   flex: none;
   position: relative;
   width: 100%;
-  height: calc(7450px + 100vh);
+  /* --scene-len comes from SCENE_LEN in Hero.tsx */
+  height: calc(var(--scene-len) + 100vh);
   background: #ffffff;
   color: #0a0a0a;
   font-family: var(--font-geist-sans), "Geist", system-ui, sans-serif;
@@ -382,6 +383,25 @@
   opacity: 1;
   visibility: visible;
   will-change: clip-path, opacity;
+  /* set by HeroMobileStory while a later outfit wipes over this one */
+  clip-path: var(--base-clip, none);
+}
+
+/* Later sections' outfits, phones and tablets only (desktop uses .feat-outfit) */
+.hs .stage .story-fig {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ...except that the AI Stylist's and Explore's figures are stacks of images, shown and hidden as one */
+.hs .stage .xp-figure img,
+.hs .stage .fig-stack img {
+  visibility: inherit;
+  clip-path: none;
 }
 
 .hs .floor {
@@ -1079,6 +1099,11 @@
   pointer-events: none;
 }
 
+.pg .feat-outfit {
+  opacity: 1;
+  visibility: hidden;
+}
+
 /* Menu button and in-menu account link, phones only */
 .pg .burger,
 .pg .links .menu-account {
@@ -1190,7 +1215,7 @@
     scale: 1;
   }
 
-  .hs .stage.feat img:not(.f) {
+  .hs .stage.feat img:not(.f):not(.story-fig) {
     visibility: visible;
   }
 
@@ -1674,6 +1699,10 @@
   }
 
   .pg-mobile-story {
+    display: block;
+  }
+
+  .hs .stage .story-fig {
     display: block;
   }
 

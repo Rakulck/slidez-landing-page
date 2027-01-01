@@ -1,0 +1,360 @@
+/* Explore: outfit cards either side of the pinned model. */
+
+.xp,
+.xp-overlay,
+.xp-strip {
+  --xp-sans: var(--font-geist-sans), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--xp-sans);
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.xp-eyebrow {
+  margin: 0 -0.42em 0 0;
+  font: 400 12px / 1 var(--xp-sans);
+  letter-spacing: 0.42em;
+  color: #515151;
+}
+
+.xp-h {
+  margin: 8px 0 0;
+  font: 500 40px / 1.06 var(--type-display);
+  font-variation-settings: var(--type-display-opsz);
+  letter-spacing: var(--type-display-tracking);
+}
+
+.xp-desc {
+  margin: 4px 0 0;
+  font: 400 15px / 22px var(--xp-sans);
+  color: #666666;
+}
+
+/* ---------- centre figure ---------- */
+.xp-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  visibility: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
+.xp-figure img.on {
+  opacity: 1;
+}
+
+/* ---------- tabs ---------- */
+.xp-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 4px;
+}
+
+.xp-tabs button {
+  padding: 2px 0 3px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: 500 15px / 20px var(--xp-sans);
+  color: #666666;
+  cursor: pointer;
+}
+
+.xp-tabs button:hover {
+  color: #0a0a0a;
+}
+
+.xp-tabs button[aria-pressed="true"] {
+  border-color: #0a0a0a;
+  color: #0a0a0a;
+}
+
+/* ---------- cards ---------- */
+.pg .xp-card {
+  display: block;
+  flex: none;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: #0a0a0a;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.pg .xp-card.dim {
+  opacity: 0.25;
+}
+
+.xp-ph {
+  position: relative;
+  display: block;
+  height: var(--h);
+  border-radius: 16px;
+}
+
+.xp-ph img {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: top center;
+  background: #f2f1ef;
+}
+
+/* Cutouts used as card photos: zoom in so the outfit fills the card. */
+.xp-ph.cut {
+  overflow: hidden;
+  background: #f2f1ef;
+}
+
+.xp-ph.cut img {
+  transform: scale(1.3);
+  transform-origin: 50% 4%;
+}
+
+.xp-card.on .xp-ph {
+  box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #0a0a0a;
+}
+
+/* an avatar's own cutout: the whole outfit, shoes included */
+.xp-ph.whole img {
+  object-fit: contain;
+  object-position: bottom center;
+  transform: none;
+}
+
+.xp-tick {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  box-shadow: 0 0 0 1.5px #ffffff;
+}
+
+.xp-name {
+  display: block;
+  margin-top: 8px;
+  font: 500 15px / 20px var(--xp-sans);
+  letter-spacing: -0.01em;
+}
+
+.pg .xp-card:focus-visible,
+.pg .xp-tabs button:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- button ---------- */
+.pg .xp-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  /* same pill as the hero's Download App button (.hs .act .btn), 226×60 */
+  min-width: 226px;
+  height: 60px;
+  padding: 0 38px;
+  border-radius: 30px;
+  background: #0a0a0a;
+  font: 500 18px / 1 var(--xp-sans);
+  letter-spacing: -0.2px;
+  color: #ffffff;
+  white-space: nowrap;
+  box-shadow:
+    0 2px 4px rgba(10, 10, 10, 0.12),
+    0 10px 24px rgba(10, 10, 10, 0.2);
+  transition: scale 0.15s ease;
+}
+
+.pg .xp-cta:hover {
+  color: #ffffff;
+}
+
+.pg .xp-cta:active {
+  scale: 0.97;
+}
+
+.xp-cta .xp-ch {
+  display: inline-block;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.xp-cta .xp-ch i {
+  display: block;
+  font-style: normal;
+  text-shadow: 0 1.25em 0 #ffffff;
+  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xp-cta:hover .xp-ch i,
+  .xp-cta:focus-visible .xp-ch i {
+    transform: translateY(-1.25em);
+  }
+}
+
+.xp-cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- desktop overlay, 1440×900 frame ---------- */
+.xp-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.xp-overlay.live .xp-card,
+.xp-overlay.live .xp-tabs button,
+.xp-overlay.live .xp-cta {
+  pointer-events: auto;
+}
+
+/* Not arrived yet: nothing to click there. */
+.xp-overlay .xp-item.off .xp-card {
+  pointer-events: none;
+}
+
+/* Sits between the nav pill (ends at 74px) and the model's head (201px). */
+.xp-overlay .xp-head {
+  position: absolute;
+  inset: 78px 0 auto;
+  text-align: center;
+}
+
+.xp-overlay .xp-cols {
+  position: absolute;
+  inset: 204px 0 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 36px), transparent);
+}
+
+/* Columns mirror the reference layout and leave the middle clear for the model. */
+.xp-overlay .xp-col {
+  position: absolute;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.xp-col:nth-child(1) {
+  left: 73px;
+  width: 240px;
+}
+
+.xp-col:nth-child(2) {
+  left: 339px;
+  width: 232px;
+}
+
+.xp-col:nth-child(3) {
+  left: 869px;
+  width: 232px;
+}
+
+.xp-col:nth-child(4) {
+  left: 1127px;
+  width: 240px;
+}
+
+.pg .xp-overlay .xp-cta {
+  position: absolute;
+  left: 50%;
+  top: 827px;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1100px) {
+  .xp-overlay {
+    display: none;
+  }
+}
+
+/* ---------- swipeable row ---------- */
+.xp-strip {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 20px;
+  scrollbar-width: none;
+}
+
+.xp-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.xp-strip .xp-item {
+  flex: none;
+  width: 74px;
+  scroll-snap-align: start;
+}
+
+.xp-strip .xp-ph {
+  height: 92px;
+  border-radius: 12px;
+}
+
+.xp-strip .xp-ph img {
+  border-radius: 12px;
+}
+
+.xp-strip .xp-card.on .xp-ph {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0a0a0a;
+}
+
+.xp-strip .xp-tick {
+  top: 5px;
+  right: 5px;
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+}
+
+.xp-strip .xp-name {
+  overflow: hidden;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- stacked fallback ---------- */
+.xp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.xp-inline {
+  position: relative;
+  width: min(300px, 76vw);
+  aspect-ratio: 420 / 650;
+}

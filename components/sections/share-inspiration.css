@@ -582,7 +582,8 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.shi-pieces li img {
+.shi-pieces li img,
+.shi-pieces li svg {
   width: calc(var(--u) * 64);
   height: calc(var(--u) * 80);
   object-fit: contain;
@@ -1020,4 +1021,319 @@
   .shi-overlay .shi-dot {
     will-change: auto;
   }
+}
+
+/* ---------- where looks come from: TikTok, Pinterest, a product page (1440×900 frame) ---------- */
+.shi-overlay .src-card {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.12);
+  will-change: opacity, transform;
+}
+
+.src-card img {
+  display: block;
+  object-fit: cover;
+  object-position: top;
+}
+
+.src-card .by {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.src-card .by img {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+/* TikTok */
+.shi-overlay .src-tt {
+  left: 892px;
+  top: 256px;
+  width: 200px;
+  height: 352px;
+  background: #000000;
+  color: #ffffff;
+  font: 400 12px / 1.35 var(--shi-sans);
+}
+
+.src-tt .photo {
+  width: 100%;
+  height: 100%;
+}
+
+.src-tt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), transparent 18%, transparent 62%, rgba(0, 0, 0, 0.65));
+}
+
+.src-tt .feed,
+.src-tt .rail,
+.src-tt .cap {
+  position: absolute;
+  z-index: 1;
+}
+
+.src-tt .feed {
+  inset: 12px 0 auto;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.src-tt .feed b {
+  margin-left: 8px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid #ffffff;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.src-tt .rail {
+  right: 8px;
+  bottom: 74px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.src-tt .rail > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 13px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.src-tt .rail svg {
+  width: 25px;
+  height: 25px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.src-tt .rail .like svg {
+  color: #fe2c55;
+}
+
+.src-tt .cap {
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+}
+
+.src-tt .cap b {
+  display: block;
+  font-weight: 600;
+}
+
+.src-tt .by {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Pinterest */
+.shi-overlay .src-pin {
+  left: 1108px;
+  top: 256px;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  height: 352px;
+  padding: 8px 8px 12px;
+  color: #111111;
+  font: 400 12px / 16px var(--shi-sans);
+}
+
+.src-pin .ph {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.src-pin .ph img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.src-pin .save {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 9px 14px;
+  border-radius: 18px;
+  background: #e60023;
+  font: 600 13px / 1 var(--shi-sans);
+  color: #ffffff;
+}
+
+.src-pin .tools {
+  display: flex;
+  gap: 12px;
+  margin: 10px 4px 8px;
+}
+
+.src-pin .tools svg {
+  width: 19px;
+  height: 19px;
+}
+
+.src-pin > b {
+  margin: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.src-pin .by {
+  margin: 5px 4px 0;
+  color: #5f5f5f;
+}
+
+.src-pin .by img {
+  border-radius: 50%;
+}
+
+/* Product page */
+.shi-overlay .src-web {
+  left: 892px;
+  top: 624px;
+  width: 416px;
+  height: 188px;
+  color: #111111;
+  font: 400 12px / 16px var(--shi-sans);
+}
+
+.src-web .chrome {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  background: #f1f1f0;
+}
+
+.src-web .chrome > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cfcfcd;
+}
+
+.src-web .url {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 5px;
+  height: 18px;
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: #ffffff;
+  font-size: 11px;
+  color: #555555;
+}
+
+.src-web .url svg {
+  width: 10px;
+  height: 10px;
+}
+
+.src-web .page {
+  display: flex;
+  height: 160px;
+}
+
+.src-web .page > img {
+  width: 164px;
+  height: 100%;
+  object-position: 50% 12%;
+}
+
+.src-web .info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 12px 16px;
+}
+
+.src-web .info > b {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.src-web .price {
+  font-size: 13px;
+  color: #555555;
+}
+
+.src-web .sw,
+.src-web .sizes {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.src-web .sw i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.src-web .sw i.on {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px #111111;
+}
+
+.src-web .sizes i {
+  min-width: 28px;
+  padding: 2px 0;
+  border: 1px solid #d8d8d6;
+  border-radius: 5px;
+  font-size: 11px;
+  font-style: normal;
+  text-align: center;
+}
+
+.src-web .sizes i.on {
+  border-color: #111111;
+  font-weight: 600;
+}
+
+.src-web .bag {
+  margin-top: auto;
+  border-radius: 15px;
+  background: #111111;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.shi-pieces li img {
+  border-radius: 8px;
+}
+
+/* An avatar's recreated outfit stands in for the post's photo: a deliberate
+   upper-body crop of the full-length cutout. */
+.shi img.crop-outfit,
+.shi-overlay img.crop-outfit {
+  object-fit: cover;
+  object-position: 50% 6%;
+  background: #efedea;
+}
+
+.shi-pieces li svg.shi-crop {
+  overflow: hidden;
+  border-radius: calc(var(--u) * 8);
+  background: #f4f3f1;
 }

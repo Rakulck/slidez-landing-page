@@ -1,19 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { trackDownloadClick } from "@/lib/gtag";
 import { HWS_LOOKS, HWS_COPY, OFFICE_LOOK, bracket } from "./HowWeStyle";
-import { OCCASIONS } from "./AiStylist";
-import { SHARE_CONTENT } from "./ShareInspiration";
+import { PieceThumb, shareContentFor } from "./ShareInspiration";
+import { AVATAR_LOOKS, type AvatarId } from "@/lib/avatar-looks";
+import { OCCASION_LABELS, type StylistSelection } from "./stylist-examples";
+import { OUTFIT_READY, outfitReady, slotClip } from "./outfit-image";
+import { EXPLORE_COPY, ExploreStrip } from "./ExploreStage";
+import { BROWSE_HREF } from "@/lib/features";
 import "./hero-mobile-story.css";
 
-export const STORY_BEATS = 9;
+export const STORY_BEATS = 11;
 /** Scroll before the story starts: the hero's copy fades out and its character moves into place. */
 export const HERO_BEATS = 1;
 export const STORY_TOTAL_BEATS = HERO_BEATS + STORY_BEATS;
 /** Beat position where each act becomes the current one (used for nav anchors). */
-export const STORY_ACT_B = { how: 0.1, ai: 3.15, share: 6.15 } as const;
+export const STORY_ACT_B = { how: 0.1, ai: 3.15, share: 6.15, explore: 9.25 } as const;
 
 const EXPLORE_HREF = "/ai-stylist";
 const CREATE_HREF = "/ai-outfit-generator";
@@ -26,18 +30,11 @@ const pos = (x: number, y: number) => ({
   top: `${(((y - BOX.y) / BOX.h) * 100).toFixed(2)}%`,
 });
 
-type StoryTag = {
-  dotX: number;
-  top: number;
-  item: string;
-  brand: string;
-  logo: string;
-};
-
-type Props = {
+type Props = Omit<StylistSelection, "avatar"> & {
   gender: "w" | "m";
   lookId: string;
-  look: { src: string; alt: string; tags: readonly StoryTag[] };
+  explorePick: string;
+  onExplorePick: (id: string) => void;
 };
 
 type Fx = "rise" | "left" | "right" | "scale" | "fade" | "draw";
@@ -68,10 +65,14 @@ const beat = (j: number, last = false) => ({
   "data-beat": "",
 });
 
+/** Beat where each act's outfit starts to wipe in. Share (2) waits until the photo is sent. */
+const OUTFIT_FROM: Record<number, number> = { 1: 2.82, 2: 7.9, 3: 8.82 };
+
 const ACTS = [
   { eyebrow: "HOW WE STYLE", title: "Every Piece. Considered." },
   { eyebrow: "AI STYLIST", title: "Your Plans. Styled." },
-  { eyebrow: "SHARE INSPIRATION", title: "Share the Look. Find the Pieces." },
+  { eyebrow: "SHARE INSPIRATION", title: "Share the Look. Find the Pieces.", long: true },
+  { eyebrow: EXPLORE_COPY.eyebrow, title: EXPLORE_COPY.title },
 ] as const;
 
 function Arrow() {
@@ -96,12 +97,21 @@ type Node = {
   ltout: number;
 };
 
-export default function HeroMobileStory({ gender, lookId, look }: Props) {
+export default function HeroMobileStory({
+  gender,
+  lookId,
+  occasion,
+  shown,
+  onChoose,
+  explorePick,
+  onExplorePick,
+}: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [occ, setOcc] = useState(0);
-
   const hws = HWS_LOOKS[lookId] ?? OFFICE_LOOK;
-  const share = SHARE_CONTENT[gender];
+  const avatar = lookId as AvatarId;
+  const share = shareContentFor(gender, avatar);
+  const example = AVATAR_LOOKS[avatar].stylist[shown];
+  const stylistTags = example.tags;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -138,6 +148,13 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
       .map((sel, i) => [hs.querySelector<HTMLElement>(sel), -1 + i * 0.015, -0.55 + i * 0.015] as const)
       .filter((x): x is readonly [HTMLElement, number, number] => !!x[0]);
 
+    /* Later acts' outfits, last first: each wipes in over the one before. */
+    const outfits = Array.from(
+      stage.querySelectorAll<HTMLElement>(".story-fig"),
+    )
+      .map((el) => ({ el, from: OUTFIT_FROM[Number(el.dataset.act)] }))
+      .reverse();
+
     let nat = { x: 0, y: 0, w: 1 };
     let tgt = { x: 0, y: 0, w: 1 };
     const measure = () => {
@@ -159,6 +176,12 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
       }
       stage.style.transform = "";
       stage.style.pointerEvents = "";
+      stage.style.removeProperty("--base-clip");
+      for (const { el } of outfits) {
+        el.style.opacity = "";
+        el.style.visibility = "";
+        el.style.clipPath = "";
+      }
       for (const [el] of leaving) {
         el.style.opacity = "";
         el.style.translate = "";
@@ -169,6 +192,7 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
 
     let raf = 0;
     let wasOn = false;
+    let stale = false;
     const render = () => {
       raf = 0;
       const span = pg.offsetHeight - pin.offsetHeight;
@@ -177,8 +201,9 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
         wasOn = false;
         return;
       }
-      if (!wasOn) {
+      if (!wasOn || stale) {
         wasOn = true;
+        stale = false;
         measure();
       }
       const b =
@@ -193,6 +218,19 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
         ? `translate(${(tgt.x - nat.x) * e}px, ${(tgt.y - nat.y) * e}px) scale(${1 + (k - 1) * e})`
         : "";
       stage.style.pointerEvents = b > -0.97 ? "none" : "";
+
+      let cut = 0;
+      for (const { el, from } of outfits) {
+        // an outfit still loading leaves the one before it in place
+        const shown = outfitReady(el) ? clamp((b - from) / 0.28) : 0;
+        const visible = shown > 0 && cut < 1;
+        el.style.opacity = visible ? "1" : "";
+        el.style.visibility = visible ? "visible" : "";
+        el.style.clipPath = visible ? slotClip(el, cut, shown) : "";
+        cut = Math.max(cut, shown);
+      }
+      if (cut > 0) stage.style.setProperty("--base-clip", `inset(${cut * 100}% 0 0 0)`);
+      else stage.style.removeProperty("--base-clip");
 
       for (const [el, a, c] of leaving) {
         const t = win(b, a, c);
@@ -235,8 +273,9 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
     const ask = () => {
       if (!raf) raf = requestAnimationFrame(render);
     };
+    // `wasOn` stays as it is: a resize to desktop still has to run clearHero.
     const remeasure = () => {
-      wasOn = false;
+      stale = true;
       ask();
     };
 
@@ -268,6 +307,7 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
 
     window.addEventListener("scroll", ask, { passive: true });
     window.addEventListener("resize", remeasure);
+    hs.addEventListener(OUTFIT_READY, ask);
     root.addEventListener("focusin", onFocusIn);
     const ro = new ResizeObserver(remeasure);
     ro.observe(hs);
@@ -277,13 +317,14 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
     return () => {
       window.removeEventListener("scroll", ask);
       window.removeEventListener("resize", remeasure);
+      hs.removeEventListener(OUTFIT_READY, ask);
       root.removeEventListener("focusin", onFocusIn);
       ro.disconnect();
       if (raf) cancelAnimationFrame(raf);
       clearHero();
       root.classList.remove("ms-js");
     };
-  }, [lookId, gender]);
+  }, [lookId, gender, explorePick, shown]);
 
   const colorDot = pos(...hws.colorDot);
   const layerDot = pos(...hws.layerDot);
@@ -300,10 +341,10 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
                 className="ms-act"
                 {...(k === 0
                   ? at(-0.45, -0.1, 2.82, 2.95)
-                  : at(3 * k - 0.05, 3 * k + 0.1, k < 2 ? 3 * k + 2.82 : undefined, k < 2 ? 3 * k + 2.95 : undefined))}
+                  : at(3 * k - 0.05, 3 * k + 0.1, k < ACTS.length - 1 ? 3 * k + 2.82 : undefined, k < ACTS.length - 1 ? 3 * k + 2.95 : undefined))}
               >
                 <p className="ms-eyebrow">{act.eyebrow}</p>
-                <h2 className="ms-title">{act.title}</h2>
+                <h2 className={"long" in act ? "ms-title ms-title-long" : "ms-title"}>{act.title}</h2>
               </div>
             ))}
           </div>
@@ -365,7 +406,7 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
             </div>
 
             {/* AI stylist: numbered garment dots */}
-            {look.tags.map((tag, i) => (
+            {stylistTags.map((tag, i) => (
               <span
                 key={tag.item}
                 className="ms-tagdot"
@@ -379,19 +420,20 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
             {/* Share: discover cards in the margins */}
             <div className="ms-src ms-src-l" style={{ top: "6%" }} {...at(6.1, 6.4, 6.82, 6.95, "left")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={share.pin.src} alt={share.pin.alt} loading="lazy" decoding="async" />
+              <img key={share.pin.src} src={share.pin.src} alt={share.pin.alt} loading="lazy" decoding="async" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="ms-badge" src="/share-inspiration/icon-pinterest.png" alt="" loading="lazy" />
             </div>
             <div className="ms-src ms-src-l" style={{ top: "52%" }} {...at(6.18, 6.48, 6.82, 6.95, "left")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={share.google.r1.src} alt={share.google.r1.alt} loading="lazy" decoding="async" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="ms-badge" src="/share-inspiration/icon-google.png" alt="" loading="lazy" />
+              <img key={share.product.src} src={share.product.src} alt={share.product.alt} loading="lazy" decoding="async" />
+              <svg className="ms-badge" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 8h14l1 12H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3" />
+              </svg>
             </div>
             <div className="ms-src ms-src-r" style={{ top: "22%" }} {...at(6.14, 6.44, 6.82, 6.95, "right")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={share.tiktok.src} alt={share.tiktok.alt} loading="lazy" decoding="async" />
+              <img key={share.tiktok.src} src={share.tiktok.src} alt={share.tiktok.alt} loading="lazy" decoding="async" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="ms-badge" src="/share-inspiration/icon-tiktok.png" alt="" loading="lazy" />
             </div>
@@ -425,14 +467,16 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
             </div>
             <div className="ms-beat" {...beat(4)}>
               <ol className="ms-legend">
-                {look.tags.map((tag, i) => (
-                  <li key={tag.item} {...at(4.12 + i * 0.07, 4.36 + i * 0.07)}>
+                {stylistTags.map((tag, i) => (
+                  <li key={tag.item} className={tag.logo ? undefined : "plain"} {...at(4.12 + i * 0.07, 4.36 + i * 0.07)}>
                     <span className="ms-n">{i + 1}</span>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={tag.logo} alt="" loading="lazy" decoding="async" />
+                    {tag.logo && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={tag.logo} alt="" loading="lazy" decoding="async" />
+                    )}
                     <span className="ms-lt">
                       <b>{tag.item}</b>
-                      <i>{tag.brand}</i>
+                      {tag.brand && <i>{tag.brand}</i>}
                     </span>
                   </li>
                 ))}
@@ -443,22 +487,23 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z" />
                 </svg>
-                <span>{OCCASIONS[occ].phrase}</span>
+                <span className="full">{example.prompt}</span>
                 <em aria-label="Style this"><Arrow /></em>
               </Link>
               <div className="ms-chips" role="group" aria-label="Try an occasion" {...at(5.2, 5.5)}>
-                {OCCASIONS.map((o, i) => (
+                {OCCASION_LABELS.map((label, i) => (
                   <button
-                    key={o.label}
+                    key={label}
                     type="button"
                    
-                    aria-pressed={occ === i}
-                    onClick={() => setOcc(i)}
+                    aria-pressed={occasion === i}
+                    onClick={() => onChoose(i)}
                   >
-                    {o.label}
+                    {label}
                   </button>
                 ))}
               </div>
+              <p className="sr-only" aria-live="polite">{example.alt}</p>
               <Link className="ms-link" href={CREATE_HREF} {...at(5.3, 5.55)}>
                 Create an Outfit <Arrow />
               </Link>
@@ -472,7 +517,7 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
               <h3>Share the photo</h3>
               <div className="ms-send" {...at(7.12, 7.45)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={share.instagram.src} alt={share.instagram.alt} loading="lazy" decoding="async" />
+                <img key={share.instagram.src} className={share.instagram.outfit ? "crop-outfit" : undefined} src={share.instagram.src} alt={share.instagram.alt} loading="lazy" decoding="async" />
                 <Arrow />
                 <span className="ms-sent">
                   Sent to Slidez
@@ -482,15 +527,14 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
                 </span>
               </div>
             </div>
-            <div className="ms-beat" {...beat(8, true)}>
+            <div className="ms-beat" {...beat(8)}>
               <h3>Shop the pieces</h3>
               <ul className="ms-pieces">
                 {share.pieces.map((piece, i) => (
                   <li key={piece.name} {...at(8.1 + i * 0.07, 8.35 + i * 0.07)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={piece.src} alt="" loading="lazy" decoding="async" />
+                    <PieceThumb key={piece.src} piece={piece} />
                     <b>{piece.name}</b>
-                    <i>{piece.brand}</i>
+                    {piece.brand && <i>{piece.brand}</i>}
                   </li>
                 ))}
               </ul>
@@ -503,6 +547,21 @@ export default function HeroMobileStory({ gender, lookId, look }: Props) {
               >
                 Get the App <Arrow />
               </a>
+            </div>
+
+            {/* Explore */}
+            <div className="ms-beat ms-explore" {...beat(9, true)}>
+              <p>{EXPLORE_COPY.desc}</p>
+              <ExploreStrip
+                gender={gender}
+                avatar={avatar}
+                pick={explorePick}
+                onPick={onExplorePick}
+                itemProps={(i) => at(9.15 + i * 0.16, 9.4 + i * 0.16)}
+              />
+              <Link className="ms-link" href={BROWSE_HREF} data-track="home_explore_cta_clicked">
+                {EXPLORE_COPY.cta} <Arrow />
+              </Link>
             </div>
           </div>
       </div>

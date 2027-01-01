@@ -519,9 +519,13 @@ export const HowWeStyleOverlay = forwardRef<
  */
 export default function HowWeStyle({
   figure,
+  lookId = "w-office",
 }: {
   figure?: { src: string; alt: string };
+  /** Whose swatches and layering pieces go with `figure`. */
+  lookId?: string;
 }) {
+  const look = HWS_LOOKS[lookId] ?? OFFICE_LOOK;
   const secRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const swRefs = useRef<(HTMLElement | null)[]>([]);
@@ -702,28 +706,18 @@ export default function HowWeStyle({
               </svg>
 
               <div className="hws-flats" aria-hidden="false">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  ref={coatRef}
-                  className="hws-coat"
-                  src="/how-we-style/coat.webp"
-                  width={166}
-                  height={304}
-                  alt="Black wool coat"
-                  loading="lazy"
-                  decoding="async"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  ref={knitRef}
-                  className="hws-knit"
-                  src="/how-we-style/knit.webp"
-                  width={172}
-                  height={214}
-                  alt="Black ribbed turtleneck"
-                  loading="lazy"
-                  decoding="async"
-                />
+                {look.pieces.map((piece, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={piece.src}
+                    ref={i === 0 ? coatRef : knitRef}
+                    className={`${i === 0 ? "hws-coat" : "hws-knit"}${look.pieceKind === "flat" ? "" : ` hws-own-${look.pieceKind}`}`}
+                    src={piece.src}
+                    alt={piece.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
               </div>
 
               <svg
@@ -753,7 +747,7 @@ export default function HowWeStyle({
               </svg>
 
               <div className="hws-sw" aria-hidden="true">
-                {SWATCHES.map((hex, i) => (
+                {look.swatches.map((hex, i) => (
                   <i
                     key={hex}
                     ref={(el) => {
@@ -773,7 +767,7 @@ export default function HowWeStyle({
                 <p ref={n2PRef}>{HWS_COPY.fit}</p>
               </div>
               <div className="hws-note hws-n3">
-                <h3 ref={n3HRef}>{HWS_COPY.layerTitle}</h3>
+                <h3 ref={n3HRef}>{look.layerTitle ?? HWS_COPY.layerTitle}</h3>
                 <p ref={n3PRef}>{HWS_COPY.layer}</p>
               </div>
 

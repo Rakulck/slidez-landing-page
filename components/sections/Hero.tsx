@@ -1,5 +1,9 @@
 "use client";
 
+// Dev only: remount on every edit. The scroll loop below is set up once, so a
+// tab left open would otherwise keep running the old timings.
+// @refresh reset
+
 import {
   useState,
   useEffect,
@@ -29,12 +33,23 @@ import AiStylist, {
   AiStylistOverlay,
   type AiStylistOverlayHandle,
 } from "./AiStylist";
+import ExploreStage, {
+  defaultPick,
+  EXPLORE_STEP_IN,
+  EXPLORE_STEPS,
+  ExploreFigure,
+  ExploreOverlay,
+  type ExploreOverlayHandle,
+} from "./ExploreStage";
 import HeroMobileStory, {
   HERO_BEATS,
   STORY_ACT_B,
   STORY_TOTAL_BEATS,
 } from "./HeroMobileStory";
 import { BROWSE_HREF, BROWSE_LABEL } from "@/lib/features";
+import { AVATAR_LOOKS, type AvatarId, type FeatureFigure } from "@/lib/avatar-looks";
+import { DATE_NIGHT, StylistFigure, useDecodedOccasion } from "./stylist-examples";
+import { boxStyle, OUTFIT_READY, outfitReady, slotClip, watchDecode } from "./outfit-image";
 import "./hero-v4.css";
 
 type Gender = "w" | "m";
@@ -80,6 +95,17 @@ const AIS_EXIT_END = 3950;
 const SHARE_ENTER = 3950;
 const SHARE_PLAY_START = 4150;
 const SHARE_PLAY_LEN = 3100;
+const SHARE_HOLD_END = 7300;
+const SHARE_EXIT_END = 7500;
+const XP_ENTER = 7500;
+const XP_PLAY_START = 7700;
+/** Scroll per group of Explore cards. */
+const XP_STEP = 760;
+/** Where scroll step `i` of Explore rests, with its cards settled. */
+const xpStop = (i: number) => XP_PLAY_START + XP_STEP * i + 730;
+const XP_LAST_STOP = xpStop(EXPLORE_STEPS - 1);
+/** Pinned travel of the whole scene; the page scrolls on to the FAQ after it. */
+const SCENE_LEN = XP_LAST_STOP + 10;
 
 // Desktop step-scroll: one scroll per beat. `at` is where the beat rests;
 // `from`–`to` is the range where it is fully settled (from the overlay
@@ -92,9 +118,19 @@ const STEP_STOPS: ScrollStop[] = [
   { at: AIS_PLAY_START, from: AIS_PLAY_START, to: 2950 }, // AI Stylist: text
   { at: 3225, from: 3150, to: 3300 }, // AI Stylist: tags
   { at: 3625, from: 3500, to: AIS_HOLD_END, featureEnd: true }, // AI Stylist: prompt + occasions
-  { at: 5080, from: 5018, to: 5142 }, // Share: discover
-  { at: 6200, from: 6134, to: 6382 }, // Share: share
-  { at: 7150, from: 7033, to: SHARE_PLAY_START + SHARE_PLAY_LEN, featureEnd: true }, // Share: recreate
+  { at: 4900, from: 4750, to: 5070, ms: 1400 }, // Share: every source, sharp
+  { at: 6200, from: 6134, to: 6382, ms: 1500 }, // Share: share
+  { at: 7150, from: 7033, to: SHARE_PLAY_START + SHARE_PLAY_LEN, featureEnd: true, ms: 1400 }, // Share: recreate + outfit change
+  // Explore: the top row of cards, then the bottom row
+  ...Array.from({ length: EXPLORE_STEPS }, (_, i) => ({
+    at: xpStop(i),
+    from: XP_PLAY_START + XP_STEP * (i + EXPLORE_STEP_IN),
+    to: XP_PLAY_START + XP_STEP * (i + 1),
+    featureEnd: i === EXPLORE_STEPS - 1,
+    // the cards cross most of the screen, so they need longer than the small moves elsewhere
+    ms: i === 0 ? 1900 : 1600,
+    upMs: 2000,
+  })),
 ];
 const STAGE_WIDTH = 1440;
 const TAG_LINE_LENGTH = 60; // 80% shorter than ~300px
@@ -191,8 +227,8 @@ const LOOKS: Record<Gender, LookAsset[]> = {
         },
         {
           side: "L",
-          top: 598,
-          dotX: 633,
+          top: 700,
+          dotX: 708,
           item: "Leather boots",
           brand: "H&M",
           logo: "/hero-carousel/paywall_hm_logo.png",
@@ -539,6 +575,18 @@ const LOOKS: Record<Gender, LookAsset[]> = {
 const DEFAULT_LOOK: Record<Gender, LookKey> = { w: "office", m: "errands" };
 const FEATURE_LOOK = LOOKS.w.find((look) => look.key === DEFAULT_LOOK.w)!;
 
+/** An outfit's place in the 1440x900 frame (`.feat-model` is 174px down, 650px tall). */
+const figureStyle = ({ box }: FeatureFigure) =>
+  box && { top: 174 + box.top * 650, height: box.height * 650 };
+
+/** Scroll range over which each section's outfit wipes in, top to bottom. */
+const FIGURE_WIPES = [
+  [HWS_HOLD_END, AIS_PLAY_START],
+  // Share: only once the photo is sent, as the matching pieces arrive on the right
+  [6300, 6850],
+  [SHARE_HOLD_END, XP_PLAY_START],
+] as const;
+
 type TransitionState = {
   id: number;
   fromGender: Gender;
@@ -548,7 +596,7 @@ type TransitionState = {
 } | null;
 
 type SceneState = {
-  step: number; // 0 = hero, 1 = how we style, 2 = ai stylist, 3 = share inspiration
+  step: number; // 0 = hero, 1 = how we style, 2 = ai stylist, 3 = share inspiration, 4 = explore
   dir: ScrollDir;
 };
 
@@ -580,7 +628,7 @@ const rectBox = (r: DOMRect) => ({
 export default function Hero() {
   const { user, loading: authLoading } = useAuth();
   const [narrowNav, setNarrowNav] = useState(false);
-  const [narrowActive, setNarrowActive] = useState<"ai" | "how" | null>(null);
+  const [narrowActive, setNarrowActive] = useState<"ai" | "how" | "explore" | null>(null);
   // The nav slides away while scrolling down and returns on any scroll up.
   const [navHidden, setNavHidden] = useState(false);
   const navHoldUntilRef = useRef(0);
@@ -588,6 +636,8 @@ export default function Hero() {
   const [gender, setGender] = useState<Gender>("w");
   const [activeLook, setActiveLook] = useState<LookKey>(DEFAULT_LOOK.w);
   const [toggleAnim, setToggleAnim] = useState<"toR" | "toL" | null>(null);
+  // Explore's selected card, remembered per avatar
+  const [explorePicks, setExplorePicks] = useState<Record<string, string>>({});
   const [transition, setTransition] = useState<TransitionState>(null);
   const [scene, setScene] = useState<SceneState>({
     step: 0,
@@ -606,7 +656,9 @@ export default function Hero() {
   const hwsOverlayRef = useRef<HowWeStyleOverlayHandle>(null);
   const shareOverlayRef = useRef<ShareInspirationOverlayHandle>(null);
   const aisOverlayRef = useRef<AiStylistOverlayHandle>(null);
+  const xpOverlayRef = useRef<ExploreOverlayHandle>(null);
   const featModelRef = useRef<HTMLImageElement>(null);
+  const featFigureRefs = useRef<(HTMLElement | null)[]>([]);
   const scanRef = useRef<HTMLDivElement>(null);
   const curRef = useRef<HTMLDivElement>(null);
   const imgRefs = useRef<Record<string, HTMLImageElement | null>>({});
@@ -774,6 +826,29 @@ export default function Hero() {
     [gender, activeLook, runWipe],
   );
 
+  // The hero's look is the avatar every later section is about.
+  const avatar = `${gender}-${activeLook}` as AvatarId;
+  const avatarLooks = AVATAR_LOOKS[avatar];
+  const explorePick = explorePicks[avatar] ?? defaultPick(gender, avatar);
+
+  // The AI Stylist's occasion carries over from one avatar to the next.
+  const [occasion, setOccasion] = useState(DATE_NIGHT);
+  const shownOccasion = useDecodedOccasion(avatar, occasion);
+  const stylist = { avatar, occasion, shown: shownOccasion, onChoose: setOccasion };
+
+  const handleExplorePick = useCallback(
+    (id: string) => setExplorePicks((prev) => ({ ...prev, [avatar]: id })),
+    [avatar],
+  );
+
+  const stylistFigureRef = useCallback((el: HTMLDivElement | null) => {
+    featFigureRefs.current[0] = el;
+  }, []);
+
+  const exploreFigureRef = useCallback((el: HTMLDivElement | null) => {
+    featFigureRefs.current[2] = el;
+  }, []);
+
   const handleCycleLook = useCallback(() => {
     const idx = LOOK_ORDER.findIndex((item) => item.key === activeLook);
     const next = LOOK_ORDER[(idx + 1) % LOOK_ORDER.length].key;
@@ -782,7 +857,7 @@ export default function Hero() {
 
   useStepScroll(pgRef, { stops: STEP_STOPS });
 
-  // Keyboard and screen-reader focus. The three feature sections live in the
+  // Keyboard and screen-reader focus. The feature sections live in the
   // pinned frame and only show at their own scroll position, so focus moving
   // into one that is off screen (Tab, Shift+Tab, a screen reader's cursor)
   // brings the scene to it. Their controls stay in the tab order at all times.
@@ -793,6 +868,7 @@ export default function Hero() {
       { sel: ".hws-overlay", from: 2074, to: HWS_HOLD_END, at: 2100 },
       { sel: ".ais-overlay", from: 3500, to: AIS_HOLD_END, at: 3625 },
       { sel: ".shi-overlay", from: 7033, to: SHARE_PLAY_START + SHARE_PLAY_LEN, at: 7150 },
+      { sel: ".xp-overlay", from: xpStop(0), to: SCENE_LEN, at: XP_LAST_STOP },
     ];
     const onFocusIn = (e: FocusEvent) => {
       if (window.innerWidth <= 1100 || !(e.target instanceof Element)) return;
@@ -801,7 +877,8 @@ export default function Hero() {
       if (!zone) return;
       const top = pg.getBoundingClientRect().top + window.scrollY;
       const s = window.scrollY - top;
-      if (s >= zone.from && s <= zone.to) return;
+      // an Explore card that has not arrived yet still needs the scroll
+      if (s >= zone.from - 2 && s <= zone.to && !target.closest(".xp-item.off")) return;
       window.scrollTo({ top: top + zone.at, behavior: "instant" });
     };
     pg.addEventListener("focusin", onFocusIn);
@@ -811,7 +888,7 @@ export default function Hero() {
   // The scene loop only runs on scroll; re-run it when the look/gender props the overlays render from change.
   useEffect(() => {
     resyncRef.current?.();
-  }, [gender, activeLook]);
+  }, [gender, activeLook, explorePick]);
 
   // Pinned scene loop + 1440x900 fit scaling + spring navbar CTA docking
   useEffect(() => {
@@ -1005,15 +1082,29 @@ export default function Hero() {
       lastS = -1;
     };
 
+    // Crossing down from the desktop layout: drop what its scroll left behind. Phones
+    // reuse the hero stage as their only model, so its inline fade would hide it.
+    const leaveDesktop = () => {
+      if (stageRef.current) stageRef.current.style.opacity = "";
+      if (dockedRef.current) setDock(false);
+      if (stepRef.current > 0) {
+        stepRef.current = 0;
+        setScene({ step: 0, dir: "u" });
+      }
+    };
+
     // Runs only when the page scrolls or resizes (rAF-coalesced), not on every frame.
     const sync = () => {
       rafId = 0;
-      if (!isMobileViewport()) {
+      if (isMobileViewport()) {
+        leaveDesktop();
+      } else {
         const s = Math.max(0, window.scrollY - pgDocTop);
         if (s === lastS) return;
         lastS = s;
         let st = 0;
-        if (s >= SHARE_ENTER) st = 3;
+        if (s >= XP_ENTER) st = 4;
+        else if (s >= SHARE_ENTER) st = 3;
         else if (s >= AIS_ENTER) st = 2;
         else if (s >= HWS_ENTER) st = 1;
 
@@ -1065,7 +1156,7 @@ export default function Hero() {
           }
         }
 
-        // Drive embedded Share Inspiration overlay (step 3 — holds cleanly into FAQ unpin)
+        // Drive embedded Share Inspiration overlay (step 3)
         const shareApi = shareOverlayRef.current;
         if (shareApi) {
           if (s < SHARE_ENTER) {
@@ -1073,16 +1164,32 @@ export default function Hero() {
           } else if (s < SHARE_PLAY_START) {
             const inT = (s - SHARE_ENTER) / (SHARE_PLAY_START - SHARE_ENTER);
             shareApi.render(0, inT, inT > 0.5, false);
-          } else {
+          } else if (s <= SHARE_HOLD_END) {
             const p = Math.min(1, (s - SHARE_PLAY_START) / SHARE_PLAY_LEN);
             shareApi.render(p, 1, true, false);
+          } else {
+            const exitT = Math.min(
+              1,
+              (s - SHARE_HOLD_END) / (SHARE_EXIT_END - SHARE_HOLD_END),
+            );
+            shareApi.render(1, 1 - exitT, false, false);
           }
         }
 
-        // One character through every feature: whichever look is active in the
-        // hero stage stays in place, with no fade or swap between How We Style,
-        // AI Stylist and Share — the active model fades in over the stage as
-        // How We Style enters, then holds for the rest of the scroll.
+        // Drive embedded Explore overlay (step 4, holds into the FAQ unpin)
+        const xpApi = xpOverlayRef.current;
+        if (xpApi) {
+          const inT = (s - XP_ENTER) / (XP_PLAY_START - XP_ENTER);
+          // From the last stop on, every card is in: none may still be arriving
+          // while the page scrolls on to the FAQ.
+          const steps =
+            s >= XP_LAST_STOP - 2 ? Infinity : (s - XP_PLAY_START) / XP_STEP;
+          xpApi.render(steps, inT, inT > 0.5);
+        }
+
+        // One character through every feature: the look active in the hero stage
+        // fades in over the stage as How We Style enters and stays in place.
+        // Later sections wipe their outfit over it, top to bottom, in the same spot.
         const featT = Math.min(
           1,
           Math.max(0, (s - HWS_ENTER) / (HWS_PLAY_START - HWS_ENTER)),
@@ -1093,6 +1200,24 @@ export default function Hero() {
         }
         if (featModelRef.current) {
           featModelRef.current.style.opacity = String(featT);
+        }
+        const reduceMotion = prefersReducedMotion();
+        // Back to front: each figure is cut away by the next one that exists.
+        let cut = 0;
+        for (let i = FIGURE_WIPES.length - 1; i >= -1; i--) {
+          const el = i < 0 ? featModelRef.current : featFigureRefs.current[i];
+          if (!el) continue;
+          let shown = 1;
+          if (i >= 0) {
+            const [a, b] = FIGURE_WIPES[i];
+            shown = Math.min(1, Math.max(0, (s - a) / (b - a)));
+            if (reduceMotion) shown = Math.round(shown);
+            // an outfit still loading leaves the one before it in place
+            if (!outfitReady(el)) shown = 0;
+          }
+          el.style.visibility = shown > 0 && cut < 1 ? "visible" : "hidden";
+          el.style.clipPath = slotClip(el, cut, shown);
+          cut = Math.max(cut, shown);
         }
 
         if (!dockedRef.current && s > H * 0.5) {
@@ -1125,8 +1250,12 @@ export default function Hero() {
     window.addEventListener("resize", onResize);
     // Fonts/images above the scene can shift it once they land.
     window.addEventListener("load", onResize);
+    // an outfit that decodes after its scroll position was painted
+    const onOutfit = () => resyncRef.current?.();
+    pg.addEventListener(OUTFIT_READY, onOutfit);
 
     return () => {
+      pg.removeEventListener(OUTFIT_READY, onOutfit);
       window.removeEventListener("scroll", ask);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", onResize);
@@ -1216,6 +1345,7 @@ export default function Hero() {
           ["how-it-works", STORY_ACT_B.how],
           ["ai-stylist", STORY_ACT_B.ai],
           ["share-inspiration", STORY_ACT_B.share],
+          ["explore-outfit-ideas", STORY_ACT_B.explore],
         ] as const) {
           const anchor = document.getElementById(id);
           if (!anchor) continue;
@@ -1225,7 +1355,7 @@ export default function Hero() {
         const pgRect = pg.getBoundingClientRect();
         const nowB = (-pgRect.top / span) * STORY_TOTAL_BEATS - HERO_BEATS;
         const pinned = pgRect.top <= 0 && pgRect.bottom > window.innerHeight * 0.5;
-        setNarrowActive(pinned ? (nowB < 3 ? (nowB > -0.5 ? "how" : null) : nowB < 6 ? "ai" : null) : null);
+        setNarrowActive(pinned ? (nowB < 3 ? (nowB > -0.5 ? "how" : null) : nowB < 6 ? "ai" : nowB < 9 ? null : "explore") : null);
         return;
       }
 
@@ -1234,6 +1364,7 @@ export default function Hero() {
         ["how-it-works", ".pg-mobile-hws"],
         ["ai-stylist", ".pg-mobile-ais"],
         ["share-inspiration", ".pg-mobile-share"],
+        ["explore-outfit-ideas", ".pg-mobile-explore"],
       ] as const) {
         const anchor = document.getElementById(id);
         const sec = pg.querySelector(sel);
@@ -1249,7 +1380,7 @@ export default function Hero() {
         return r.top <= probe && r.bottom > probe;
       };
       setNarrowActive(
-        inView(".pg-mobile-hws") ? "how" : inView(".pg-mobile-ais") ? "ai" : null,
+        inView(".pg-mobile-hws") ? "how" : inView(".pg-mobile-ais") ? "ai" : inView(".pg-mobile-explore") ? "explore" : null,
       );
     };
     const onChange = () => {
@@ -1268,7 +1399,9 @@ export default function Hero() {
       const y = window.scrollY;
       // Desktop keeps it for the whole first step, while the download button docks into it.
       const keepUntil = window.innerWidth > 1100 ? 1100 : 80;
-      if (y <= keepUntil || performance.now() < navHoldUntilRef.current) {
+      // ...and it stays up through Explore, whose header leaves room for it.
+      const onExplore = window.innerWidth > 1100 && stepRef.current === 4;
+      if (onExplore || y <= keepUntil || performance.now() < navHoldUntilRef.current) {
         setNavHidden(false);
         lastY = y;
       } else if (Math.abs(y - lastY) > 6) {
@@ -1316,23 +1449,29 @@ export default function Hero() {
   const heroLook =
     currentGenderLooks.find((look) => look.key === activeLook) ??
     FEATURE_LOOK;
+  const shareFigure: FeatureFigure | undefined = avatarLooks?.share;
   const isHeroAway = scene.step > 0;
   // Which nav link matches the section on screen: desktop reads the pinned scene,
   // narrow widths read the stacked sections.
-  const activeLink: "ai" | "how" | null = narrowNav
+  const activeLink: "ai" | "how" | "explore" | null = narrowNav
     ? narrowActive
     : scene.step === 1
       ? "how"
       : scene.step === 2
         ? "ai"
-        : null;
+        : scene.step === 4
+          ? "explore"
+          : null;
 
   return (
     <div
       ref={pgRef}
       className="pg"
       data-dir={scene.dir}
-      style={{ ["--ms-beats" as string]: STORY_TOTAL_BEATS }}
+      style={{
+        ["--ms-beats" as string]: STORY_TOTAL_BEATS,
+        ["--scene-len" as string]: `${SCENE_LEN}px`,
+      }}
     >
       {/* Scroll anchor targets for nav & deep links. Desktop: the step-scroll
           stop where each feature starts. Mobile: unchanged positions. */}
@@ -1359,8 +1498,17 @@ export default function Hero() {
         className="scroll-anchor"
         aria-hidden="true"
         style={{
-          ["--anchor-desktop" as string]: `${5080}px`,
+          ["--anchor-desktop" as string]: `${4900}px`,
           ["--anchor-mobile" as string]: `${SHARE_PLAY_START}px`,
+        }}
+      />
+      <div
+        id="explore-outfit-ideas"
+        className="scroll-anchor"
+        aria-hidden="true"
+        style={{
+          ["--anchor-desktop" as string]: `${XP_LAST_STOP}px`,
+          ["--anchor-mobile" as string]: `${XP_PLAY_START}px`,
         }}
       />
 
@@ -1386,7 +1534,12 @@ export default function Hero() {
                 setNavHidden(false);
               }}
             >
-              <Link href={BROWSE_HREF}>{BROWSE_LABEL}</Link>
+              <Link
+                href={BROWSE_HREF}
+                aria-current={activeLink === "explore" ? "location" : undefined}
+              >
+                {BROWSE_LABEL}
+              </Link>
               <Link
                 href="/ai-stylist"
                 aria-current={activeLink === "ai" ? "location" : undefined}
@@ -1535,6 +1688,40 @@ export default function Hero() {
                   );
                 }),
               )}
+
+              {/* Phones and tablets: later sections' outfits, wiped in by HeroMobileStory */}
+              <StylistFigure
+                avatar={avatar}
+                shown={shownOccasion}
+                className="story-fig"
+                act={1}
+                lazy
+              />
+              {shareFigure && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={shareFigure.src}
+                  ref={watchDecode}
+                  className="story-fig"
+                  data-act={2}
+                  data-box-top={shareFigure.box?.top}
+                  data-box-height={shareFigure.box?.height}
+                  style={boxStyle(shareFigure.box)}
+                  src={shareFigure.src}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <ExploreFigure
+                gender={gender}
+                avatar={avatar}
+                pick={explorePick}
+                className="story-fig"
+                act={3}
+                lazy
+              />
 
               <div ref={scanRef} className="scan" aria-hidden="true" />
             </div>
@@ -1689,8 +1876,8 @@ export default function Hero() {
             </div>
           </section>
 
-          {/* The one character shown through all features: whichever look is
-              active in the hero stage (see `tick`). Same slot as the stage. */}
+          {/* The one character shown through all features, in the same slot as the
+              stage: the hero's active look, then each section's own outfit (see `sync`). */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             ref={featModelRef}
@@ -1701,6 +1888,44 @@ export default function Hero() {
             decoding="async"
           />
 
+          <StylistFigure
+            ref={stylistFigureRef}
+            avatar={avatar}
+            shown={shownOccasion}
+            className="feat-model feat-outfit"
+          />
+          {shareFigure && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={shareFigure.src}
+              ref={(el) => {
+                if (!el) return;
+                featFigureRefs.current[1] = el;
+                const unwatch = watchDecode(el);
+                return () => {
+                  unwatch();
+                  featFigureRefs.current[1] = null;
+                };
+              }}
+              className="feat-model feat-outfit"
+              data-box-top={shareFigure.box?.top}
+              data-box-height={shareFigure.box?.height}
+              style={figureStyle(shareFigure)}
+              src={shareFigure.src}
+              alt=""
+              aria-hidden="true"
+              fetchPriority="low"
+              decoding="async"
+            />
+          )}
+          <ExploreFigure
+            ref={exploreFigureRef}
+            gender={gender}
+            avatar={avatar}
+            pick={explorePick}
+            className="feat-model feat-outfit"
+          />
+
           {/* Immersive Feature 01: How we style scrollytelling overlay */}
           <HowWeStyleOverlay
             ref={hwsOverlayRef}
@@ -1708,20 +1933,29 @@ export default function Hero() {
           />
 
           {/* Immersive Feature 02: AI Stylist occasion prompt overlay */}
-          <AiStylistOverlay
-            ref={aisOverlayRef}
-            gender={gender}
-            fixedTags={heroLook.tags}
-          />
+          <AiStylistOverlay ref={aisOverlayRef} {...stylist} />
 
           {/* Immersive Feature 03: Share Inspiration scrollytelling overlay */}
-          <ShareInspirationOverlay ref={shareOverlayRef} gender={gender} />
+          <ShareInspirationOverlay ref={shareOverlayRef} gender={gender} avatar={avatar} />
+
+          {/* Immersive Feature 04: Explore overlay */}
+          <ExploreOverlay
+            ref={xpOverlayRef}
+            gender={gender}
+            avatar={avatar}
+            pick={explorePick}
+            onPick={handleExplorePick}
+          />
 
           {/* Phones and tablets: the hero's own character stays pinned; features animate around it on scroll */}
           <HeroMobileStory
             gender={gender}
             lookId={`${gender}-${activeLook}`}
-            look={heroLook}
+            occasion={occasion}
+            shown={shownOccasion}
+            onChoose={setOccasion}
+            explorePick={explorePick}
+            onExplorePick={handleExplorePick}
           />
         </div>
       </div>
@@ -1729,13 +1963,22 @@ export default function Hero() {
       {/* Stacked feature sections: the reduced-motion fallback on phones and tablets */}
       <div className="pg-mobile-features">
         <div className="pg-mobile-hws">
-          <HowWeStyle figure={heroLook} />
+          {/* remounted per avatar: a lazy image with a swapped source keeps showing the old picture */}
+          <HowWeStyle key={avatar} figure={heroLook} lookId={avatar} />
         </div>
         <div className="pg-mobile-ais">
-          <AiStylist gender={gender} figure={heroLook} />
+          <AiStylist {...stylist} />
         </div>
         <div className="pg-mobile-share">
-          <ShareInspiration gender={gender} figure={heroLook} />
+          <ShareInspiration key={avatar} gender={gender} avatar={avatar} figure={avatarLooks?.share ?? heroLook} />
+        </div>
+        <div className="pg-mobile-explore">
+          <ExploreStage
+            gender={gender}
+            avatar={avatar}
+            pick={explorePick}
+            onPick={handleExplorePick}
+          />
         </div>
       </div>
     </div>

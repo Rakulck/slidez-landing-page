@@ -632,3 +632,25 @@
     will-change: auto;
   }
 }
+
+/* Phone stack: another avatar's layering examples in the garment-flat slot */
+.hws:not(.hws-overlay) .hws-flats .hws-own-chip {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #efefef;
+}
+
+.hws:not(.hws-overlay) .hws-flats .hws-knit.hws-own-chip {
+  left: 112px;
+  top: 100px;
+  border: 4px solid #ffffff;
+}
+
+.hws:not(.hws-overlay) .hws-flats .hws-own-outfit {
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
