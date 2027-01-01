@@ -476,6 +476,83 @@
   .sx-bl .sx-err { position: absolute; left: 1120px; top: 794px; width: 300px; margin: 0; text-align: left; z-index: 7; }
 }
 
+/* ── tablets: real sizes, no zoom, height follows the content ──
+   Stacked and centred. --h is the model height; the other model sizes keep the desktop
+   ratios (420×650 stage, side models ±252 / -100). */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .sx-bl.sx-input .sx-fr {
+    width: 100%;
+    height: auto;
+    zoom: 1 !important;
+    /* top: fixed nav; bottom: the 40px the next section overlaps, plus air */
+    padding: 104px 0 72px;
+  }
+  .sx-bl .sx-copy {
+    position: static;
+    width: auto;
+    max-width: 584px;
+    margin: 0 auto;
+    padding: 0 32px;
+    text-align: center;
+  }
+  .sx-bl .sx-h1 { font-size: 48px; }
+
+  .sx-bl .sx-v {
+    --h: clamp(440px, calc(100svh - 500px), 680px);
+    --side: min(calc(var(--h) * 0.388), calc(50vw - var(--h) * 0.245 - 16px));
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: var(--h);
+    margin-top: 24px;
+  }
+  .sx-bl .sx-m { width: calc(var(--h) * 0.646); height: var(--h); margin-left: calc(var(--h) * -0.323); }
+  .sx-bl .sx-m::before { left: 14.3%; right: 14.3%; }
+  .sx-bl .sx-m.dp1 { --x: var(--side); --y: calc(var(--h) * -0.154); }
+  .sx-bl .sx-m.dm1 { --x: calc(var(--side) * -1); --y: calc(var(--h) * -0.154); }
+  .sx-bl .sx-m-clear::after { content: ""; position: absolute; inset: -8px; }
+
+  .sx-bl .sx-upw { position: static; margin-top: 12px; }
+  .sx-bl .sx-tg button { min-height: 44px; }
+
+  .sx-bl .sx-pr {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(640px, 100% - 48px);
+    height: 68px;
+    margin: 16px auto 0;
+    border-radius: 34px;
+  }
+  .sx-bl .sx-pr .sx-go { width: 52px; height: 52px; border-radius: 26px; }
+  .sx-bl .sx-err { position: static; width: auto; margin: 12px auto 0; text-align: center; }
+}
+
+/* wide landscape tablets: the desktop composition, copy bottom-left and the stage beside it */
+@media (min-width: 900px) and (max-width: 1024px) and (orientation: landscape) {
+  .sx-bl.sx-input .sx-fr { padding: 80px 0 64px; }
+  .sx-bl .sx-copy {
+    position: absolute;
+    left: 32px;
+    bottom: 64px;
+    width: 280px;
+    max-width: none;
+    padding: 0;
+    text-align: left;
+  }
+  .sx-bl .sx-h1 { font-size: 40px; }
+  .sx-bl .sx-lead { font-size: 16px; line-height: 25px; }
+  .sx-bl .sx-stage { margin: 0 24px 0 338px; }
+  .sx-bl .sx-v {
+    --h: clamp(430px, calc(100svh - 280px), 660px);
+    --side: min(calc(var(--h) * 0.388), calc(50vw - 181px - var(--h) * 0.245));
+    margin-top: 0;
+  }
+  .sx-bl .sx-upw { margin-top: 10px; }
+  .sx-bl .sx-pr { width: min(600px, 100%); margin-top: 12px; }
+}
+
 /* ── phones: real sizes, no zoom ───────────────────────────── */
 @media (max-width: 700px) {
   .sx.sx-input {
