@@ -61,6 +61,38 @@ function useKeyboardInset(ref: MutableRefObject<HTMLElement | null>) {
 }
 
 /**
+ * Makes the expanded sheet behave as a modal: everything around it is inert and the page cannot
+ * scroll. Done by hand because the dialog also has to stay mounted as a small, non-modal card when
+ * minimised (Radix remounts the content, losing the run, if `modal` is switched).
+ */
+function useModalWhile(el: HTMLElement | null, active: boolean) {
+  useEffect(() => {
+    if (!el || !active) return;
+    const inerted: HTMLElement[] = [];
+    for (let node = el; node !== document.body && node.parentElement; node = node.parentElement) {
+      for (const sib of Array.from(node.parentElement.children)) {
+        if (sib === node || !(sib instanceof HTMLElement) || sib.inert || sib.classList.contains("ls-ov")) continue;
+        sib.inert = true;
+        inerted.push(sib);
+      }
+    }
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    const padding = document.body.style.paddingRight;
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.overflow = "hidden";
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+    // restoring from the minimised card (or from a card in the grid) leaves focus outside
+    if (!el.contains(document.activeElement)) el.querySelector<HTMLElement>(".ls-top .ls-ib")?.focus({ preventScroll: true });
+    return () => {
+      inerted.forEach((node) => (node.inert = false));
+      root.style.overflow = overflow;
+      document.body.style.paddingRight = padding;
+    };
+  }, [el, active]);
+}
+
+/**
  * "Choose a model": the avatars stand in a shallow V and take all the height the sheet has left.
  * The active one is centred, larger and lower; tap another, use the arrow keys or swipe to bring
  * it to the centre. The Woman / Man toggle sits beside the heading, "Upload your photo" beside the
@@ -172,9 +204,11 @@ type PanelProps = {
   occasion: string;
   contentRef: MutableRefObject<HTMLElement | null>;
   onClose: () => void;
+  minimized: boolean;
+  onMinimizedChange: (minimized: boolean) => void;
 };
 
-function SheetPanel({ look, occasion, contentRef, onClose }: PanelProps) {
+function SheetPanel({ look, occasion, contentRef, onClose, minimized, onMinimizedChange }: PanelProps) {
   const [prompt, setPrompt] = useState(() => lookPrompt(look, occasion));
   const [run, setRun] = useState<Run | null>(null);
   const [flow, setFlow] = useState<WtwFlowScreen>("input");
@@ -184,6 +218,11 @@ function SheetPanel({ look, occasion, contentRef, onClose }: PanelProps) {
   const sawFlow = useRef(false);
   const firstView = useRef(true);
   const dragY = useRef<number | null>(null);
+  const expandRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (minimized) expandRef.current?.focus({ preventScroll: true });
+  }, [minimized]);
 
   useKeyboardInset(contentRef);
 
@@ -258,8 +297,39 @@ function SheetPanel({ look, occasion, contentRef, onClose }: PanelProps) {
     else el?.style.removeProperty("--ls-dy");
   };
 
+  const status = !running
+    ? "Pick a model to style it"
+    : flow === "result"
+      ? "Your look is ready"
+      : flow === "loading"
+        ? "Styling your look…"
+        : "Getting your stylist ready…";
+
   return (
     <>
+      {minimized && (
+        <div className="ls-mini">
+          <button ref={expandRef} className="ls-mini-open" type="button" onClick={() => onMinimizedChange(false)} aria-label={`Expand AI Stylist. ${status}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={look.src} alt="" width={look.w} height={look.h} />
+            <span>
+              <b>AI Stylist</b>
+              <span className="ls-fi" aria-live="polite">
+                {status}
+              </span>
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 15l6-6 6 6" />
+            </svg>
+          </button>
+          <Dialog.Close className="ls-ib" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+              <path d="M7 7l10 10M17 7L7 17" />
+            </svg>
+          </Dialog.Close>
+        </div>
+      )}
+
       <div className="ls-grab" aria-hidden="true" onPointerDown={grabDown} onPointerMove={grabMove} onPointerUp={grabUp} onPointerCancel={grabUp}>
         <i />
       </div>
@@ -284,6 +354,11 @@ function SheetPanel({ look, occasion, contentRef, onClose }: PanelProps) {
             <b>{look.caption}</b>
           </div>
         </div>
+        <button className="ls-ib" type="button" onClick={() => onMinimizedChange(true)} aria-label="Minimize">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 12h12" />
+          </svg>
+        </button>
         <Dialog.Close className="ls-ib" aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
             <path d="M7 7l10 10M17 7L7 17" />
@@ -366,6 +441,9 @@ type LookSheetProps = {
   look: Look | null;
   occasion: string;
   onClose: () => void;
+  /** Collapsed to a card in the bottom-right corner; the run carries on behind it. */
+  minimized: boolean;
+  onMinimizedChange: (minimized: boolean) => void;
   /** The card that opened the sheet; it gets focus back on close. */
   returnFocus: MutableRefObject<HTMLElement | null>;
   /** Where to mount: inside Explore's root, so its type and focus styles apply. */
@@ -375,39 +453,63 @@ type LookSheetProps = {
 /**
  * Explore's AI Stylist sheet. Tapping an inspiration opens it straight on "Choose a model", with a
  * prompt prefilled from the look and one button to style it; loading and the result happen inside
- * the sheet, without leaving /explore. A modal dialog (Radix): focus is trapped, Escape, the
- * backdrop and a drag on the handle close it, and the page behind is scroll-locked and hidden
- * from assistive tech while it is open.
+ * the sheet, without leaving /explore. While expanded it is modal: Escape, the backdrop and a drag
+ * on the handle close it, and the page behind is scroll-locked and inert. The minimize button
+ * collapses it to a card in the bottom-right corner, leaving the page usable.
  */
-export default function LookSheet({ look, occasion, onClose, returnFocus, container }: LookSheetProps) {
+export default function LookSheet({ look, occasion, onClose, minimized, onMinimizedChange, returnFocus, container }: LookSheetProps) {
   const contentRef = useRef<HTMLElement | null>(null);
   const scrollY = useRef(0);
+  const [content, setContent] = useState<HTMLDivElement | null>(null);
+  const setContentRef = useCallback((el: HTMLDivElement | null) => {
+    contentRef.current = el;
+    setContent(el);
+  }, []);
+  useModalWhile(content, !!look && !minimized);
   // keep the last look rendered while the sheet slides away
   const [shown, setShown] = useState<Look | null>(look);
   if (look && look !== shown) setShown(look);
 
   useEffect(() => {
-    if (look) scrollY.current = window.scrollY;
-  }, [look]);
+    if (look && !minimized) scrollY.current = window.scrollY;
+  }, [look, minimized]);
 
   if (!container) return null;
 
   return (
-    <Dialog.Root open={!!look} onOpenChange={(o) => !o && onClose()}>
+    <Dialog.Root modal={false} open={!!look} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal container={container}>
-        <Dialog.Overlay className="ls-ov" />
+        {/* Radix renders no overlay for a non-modal dialog */}
+        <div className="ls-ov" data-state={look ? "open" : "closed"} hidden={minimized} aria-hidden="true" onClick={onClose} />
         <Dialog.Content
-          ref={contentRef as MutableRefObject<HTMLDivElement | null>}
+          ref={setContentRef}
           className="ls"
+          data-min={minimized ? "" : undefined}
           aria-describedby={undefined}
+          onInteractOutside={(e) => e.preventDefault()}
+          onEscapeKeyDown={(e) => {
+            if (minimized) e.preventDefault();
+          }}
           onCloseAutoFocus={(e) => {
-            // back to the card that was tapped, with the grid exactly where it was
             e.preventDefault();
+            // closed from the minimised card: the page may have moved on, so leave it be
+            if (minimized) return;
+            // back to the card that was tapped, with the grid exactly where it was
             returnFocus.current?.focus({ preventScroll: true });
             if (Math.abs(window.scrollY - scrollY.current) > 1) window.scrollTo({ top: scrollY.current, behavior: "instant" });
           }}
         >
-          {shown && <SheetPanel key={shown.id} look={shown} occasion={occasion} contentRef={contentRef} onClose={onClose} />}
+          {shown && (
+            <SheetPanel
+              key={shown.id}
+              look={shown}
+              occasion={occasion}
+              contentRef={contentRef}
+              onClose={onClose}
+              minimized={minimized}
+              onMinimizedChange={onMinimizedChange}
+            />
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

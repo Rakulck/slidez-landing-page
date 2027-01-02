@@ -336,6 +336,41 @@
   .ls-tg { --tw: 66px; }
   .ls-tg button { font-size: 13px; }
 }
+/* ===== minimised: a card in the bottom-right corner, the run carries on behind it ===== */
+.ls[data-min] {
+  --ls-tx: 0px;
+  left: auto;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  width: min(320px, calc(100% - 32px));
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(10, 10, 10, 0.08);
+}
+.ls[data-min][data-state="closed"] { animation: ls-fade-out 0.2s ease both; }
+/* everything but the card stays mounted, just out of sight */
+.ls[data-min] > :not(.ls-mini) { display: none; }
+.ls-mini { display: flex; align-items: center; gap: 4px; padding: 10px; }
+.ls-mini-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0a0a0a;
+  text-align: left;
+  cursor: pointer;
+}
+.ls-mini-open img { flex: none; width: 36px; height: 46px; border-radius: 8px; object-fit: cover; background: #f4f3f0; }
+.ls-mini-open > span { flex: 1; min-width: 0; }
+.ls-mini-open b { display: block; margin-bottom: 4px; font-weight: 500; font-size: 15px; line-height: 1.3; letter-spacing: -0.01em; }
+.ls-mini-open svg { flex: none; width: 20px; height: 20px; }
+@media (max-width: 760px) {
+  .ls[data-min] { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+}
 @media (prefers-reduced-motion: reduce) {
   .ls, .ls-ov { animation: none !important; transition: none; }
   .ls-m { transition: none; }

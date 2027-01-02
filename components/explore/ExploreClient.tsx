@@ -114,10 +114,12 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
   /* the outfit sheet: opens over the grid, so filters, scroll and the URL stay as they are */
   const [rootEl, setRootEl] = useState<HTMLDivElement | null>(null);
   const [sheetLook, setSheetLook] = useState<Look | null>(initialLook);
+  const [sheetMinimized, setSheetMinimized] = useState(false);
   const sheetTrigger = useRef<HTMLElement | null>(null);
   const openLook = useCallback((look: Look, trigger: HTMLElement) => {
     sheetTrigger.current = trigger;
     setSheetLook(look);
+    setSheetMinimized(false);
   }, []);
   const closeLook = useCallback(() => setSheetLook(null), []);
 
@@ -667,7 +669,7 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
         </p>
       </main>
 
-      <LookSheet look={sheetLook} occasion={occasion} onClose={closeLook} returnFocus={sheetTrigger} container={rootEl} />
+      <LookSheet look={sheetLook} occasion={occasion} onClose={closeLook} minimized={sheetMinimized} onMinimizedChange={setSheetMinimized} returnFocus={sheetTrigger} container={rootEl} />
     </div>
   );
 }
