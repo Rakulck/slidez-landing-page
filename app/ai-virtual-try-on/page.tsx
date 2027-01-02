@@ -255,7 +255,7 @@ export default function Page() {
             <p className="fi">Virtual Try-On</p>
             <div className="cols three">
               <p>Traditional online shopping forces you to guess. You see a model wearing a garment, hope it looks the same on you, buy it, and often return it. AI virtual try-on removes the guesswork. Upload your own photo, select any item from a dress to a pair of sneakers, and the AI shows you exactly how it looks on your body.</p>
-              <p>Online clothing returns cost the fashion industry an estimated <b>$550 billion annually</b> (National Retail Federation, 2023), with fit being the leading cause. Virtual try-on directly addresses this by letting shoppers see fit and proportion before purchasing.</p>
+              <p>U.S. retailers expected <b>19.3% of online sales</b> to be returned in 2025, across all categories (<a href="https://nrf.com/research/2025-retail-returns-landscape">National Retail Federation and Happy Returns, 2025</a>). Virtual try-on takes some of the guesswork out of one part of that decision: you can see how a piece looks on you before you buy it.</p>
               <p>Slidez is a free AI virtual try-on app for iOS and Android. It combines virtual try-on with an AI stylist so you can generate full outfit ideas and try them on, all in one place.</p>
             </div>
           </section>
