@@ -195,9 +195,9 @@
   text-underline-offset: 4px;
 }
 
-/* ── the pieces ────────────────────────────────────────────── */
+/* ── the pieces: compact, so two or three are in view ──────── */
 .wr-blk {
-  margin-top: 28px;
+  margin-top: 16px;
 }
 .wr-bh {
   display: flex;
@@ -207,17 +207,17 @@
 }
 .wr .wr-bh h3 {
   margin: 0;
-  font: 500 18px/1.3 var(--font-geist-sans), "Geist", sans-serif;
+  font: 500 16px/1.3 var(--font-geist-sans), "Geist", sans-serif;
   letter-spacing: -0.01em;
 }
 .wr-bh p {
   margin: 0;
-  font-size: 16px;
+  font-size: 14px;
   color: #6b6b6b;
 }
 .wr-rows {
   list-style: none;
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   border-top: 1px solid var(--wr-line);
 }
@@ -226,20 +226,15 @@
 }
 .wr-row {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  grid-template-areas:
-    "ti tx"
-    "ti buy";
-  grid-template-rows: 1fr 1fr;
-  column-gap: 16px;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  column-gap: 14px;
   align-items: center;
-  padding: 12px 0;
+  padding: 7px 0;
 }
 .wr-ti {
-  grid-area: ti;
   display: block;
   aspect-ratio: 1;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   background: #f4f2ee;
 }
@@ -247,7 +242,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  padding: 7%;
+  padding: 6%;
   object-fit: contain;
   mix-blend-mode: multiply; /* white product shots sit on the well */
   transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
@@ -256,21 +251,14 @@ a.wr-row:hover .wr-ti img {
   transform: scale(1.06);
 }
 .wr-tx {
-  grid-area: tx;
-  align-self: end;
   min-width: 0;
-}
-/* a row with nothing to buy has the words in the middle */
-div.wr-row .wr-tx {
-  grid-row: 1 / -1;
-  align-self: center;
 }
 .wr-brand {
   display: block;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.3;
   text-transform: uppercase;
   color: #6b6b6b;
@@ -280,47 +268,28 @@ div.wr-row .wr-tx {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  margin-top: 4px;
-  font-size: 15px;
+  margin-top: 2px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.01em;
 }
 .wr-buy {
-  grid-area: buy;
-  align-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  font-size: 15px;
+  gap: 5px;
+  padding-right: 4px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
 .wr-buy svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 a.wr-row:hover .wr-buy svg {
   transform: translate(2px, -2px);
-}
-/* room for the button at the end of the row */
-@container (min-width: 520px) {
-  .wr-row {
-    grid-template-columns: 108px minmax(0, 1fr) auto;
-    grid-template-areas: "ti tx buy";
-    grid-template-rows: auto;
-    column-gap: 28px;
-  }
-  .wr-tx,
-  .wr-buy {
-    align-self: center;
-  }
-  .wr-buy {
-    margin-top: 0;
-    padding-right: 6px;
-  }
 }
 
 /* ── download ──────────────────────────────────────────────── */
