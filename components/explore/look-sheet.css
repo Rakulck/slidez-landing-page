@@ -43,7 +43,7 @@
 @keyframes ls-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ls-fade-out { from { opacity: 1; } to { opacity: 0; } }
 
-/* the handle: drag it down to dismiss */
+/* the handle: drag it down to minimise */
 .ls-grab { flex: none; display: flex; justify-content: center; padding: 10px 0 2px; cursor: grab; touch-action: none; }
 .ls-grab i { width: 44px; height: 5px; border-radius: 3px; background: rgba(10, 10, 10, 0.16); }
 

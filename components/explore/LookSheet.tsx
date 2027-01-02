@@ -203,12 +203,11 @@ type PanelProps = {
   look: Look;
   occasion: string;
   contentRef: MutableRefObject<HTMLElement | null>;
-  onClose: () => void;
   minimized: boolean;
   onMinimizedChange: (minimized: boolean) => void;
 };
 
-function SheetPanel({ look, occasion, contentRef, onClose, minimized, onMinimizedChange }: PanelProps) {
+function SheetPanel({ look, occasion, contentRef, minimized, onMinimizedChange }: PanelProps) {
   const [prompt, setPrompt] = useState(() => lookPrompt(look, occasion));
   const [run, setRun] = useState<Run | null>(null);
   const [flow, setFlow] = useState<WtwFlowScreen>("input");
@@ -276,7 +275,7 @@ function SheetPanel({ look, occasion, contentRef, onClose, minimized, onMinimize
     });
   };
 
-  /* drag the handle down to dismiss; letting go early springs it back */
+  /* drag the handle down to minimise; letting go early springs it back */
   const grabDown = (e: PointerEvent<HTMLDivElement>) => {
     dragY.current = e.clientY;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -292,9 +291,8 @@ function SheetPanel({ look, occasion, contentRef, onClose, minimized, onMinimize
     dragY.current = null;
     const el = contentRef.current;
     if (el) delete el.dataset.drag;
-    // past the threshold the closing animation carries on from where the sheet was dropped
-    if (dy > 110) onClose();
-    else el?.style.removeProperty("--ls-dy");
+    el?.style.removeProperty("--ls-dy");
+    if (dy > 110) onMinimizedChange(true);
   };
 
   const status = !running
@@ -453,9 +451,10 @@ type LookSheetProps = {
 /**
  * Explore's AI Stylist sheet. Tapping an inspiration opens it straight on "Choose a model", with a
  * prompt prefilled from the look and one button to style it; loading and the result happen inside
- * the sheet, without leaving /explore. While expanded it is modal: Escape, the backdrop and a drag
- * on the handle close it, and the page behind is scroll-locked and inert. The minimize button
- * collapses it to a card in the bottom-right corner, leaving the page usable.
+ * the sheet, without leaving /explore. While expanded it is modal, and the page behind is
+ * scroll-locked and inert. The minimize button, Escape, a press on the backdrop and a drag down on
+ * the handle all collapse it to a card in the bottom-right corner, leaving the page usable; only
+ * the close button ends it.
  */
 export default function LookSheet({ look, occasion, onClose, minimized, onMinimizedChange, returnFocus, container }: LookSheetProps) {
   const contentRef = useRef<HTMLElement | null>(null);
@@ -480,7 +479,7 @@ export default function LookSheet({ look, occasion, onClose, minimized, onMinimi
     <Dialog.Root modal={false} open={!!look} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal container={container}>
         {/* Radix renders no overlay for a non-modal dialog */}
-        <div className="ls-ov" data-state={look ? "open" : "closed"} hidden={minimized} aria-hidden="true" onClick={onClose} />
+        <div className="ls-ov" data-state={look ? "open" : "closed"} hidden={minimized} aria-hidden="true" onClick={() => onMinimizedChange(true)} />
         <Dialog.Content
           ref={setContentRef}
           className="ls"
@@ -488,7 +487,9 @@ export default function LookSheet({ look, occasion, onClose, minimized, onMinimi
           aria-describedby={undefined}
           onInteractOutside={(e) => e.preventDefault()}
           onEscapeKeyDown={(e) => {
-            if (minimized) e.preventDefault();
+            // only the close button ends a run: Escape tucks the sheet into the corner
+            e.preventDefault();
+            if (!minimized) onMinimizedChange(true);
           }}
           onCloseAutoFocus={(e) => {
             e.preventDefault();
@@ -505,7 +506,6 @@ export default function LookSheet({ look, occasion, onClose, minimized, onMinimi
               look={shown}
               occasion={occasion}
               contentRef={contentRef}
-              onClose={onClose}
               minimized={minimized}
               onMinimizedChange={onMinimizedChange}
             />
