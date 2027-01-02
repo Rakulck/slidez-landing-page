@@ -41,10 +41,14 @@
 /* contents rail + body */
 .ba-reader { display: grid; grid-template-columns: 224px minmax(0, 700px) minmax(0, 1fr); gap: 72px; align-items: start; padding-top: 64px; padding-bottom: 96px; }
 .ba-toc { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: thin; }
-.ba-toc-title { margin: 0 0 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+.ba-toc-title { margin: 0 0 12px; font-size: 13px; font-weight: 600; }
 .ba-toc ul, .ba-toc-mobile ul { list-style: none; margin: 0; padding: 0; }
-.ba-toc a, .ba-toc-mobile li a { display: block; padding: 8px 0 8px 13px; border-left: 1px solid var(--line); font-size: 13px; line-height: 1.4; color: var(--muted); }
-.ba-toc a:hover, .ba-toc a[aria-current], .ba-toc-mobile a[aria-current] { padding-left: 12px; border-left: 2px solid var(--ink); color: var(--ink); font-weight: 500; }
+/* Same look as the home page's section list: grey, with the current one dark and underlined. */
+.ba-toc a, .ba-toc-mobile li a { display: block; padding: 8px 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.ba-toc a:hover, .ba-toc a[aria-current], .ba-toc-mobile a[aria-current] { color: var(--ink); }
+/* A background, not text-decoration, so the line can draw in; cloned so wrapped labels get one per line. */
+.ba-toc a span, .ba-toc-mobile li a span { padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 0.4s cubic-bezier(0.32, 0.72, 0, 1); }
+.ba-toc a[aria-current] span, .ba-toc-mobile a[aria-current] span { background-size: 100% 1px; }
 .ba-toc-mobile { display: none; }
 .ba-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--ink); }
 .ba-end > a, .ba-share button { padding: 10px 0; }
@@ -132,7 +136,7 @@
   .ba-toc-mobile summary::after { content: "+"; font-size: 22px; line-height: 1; }
   .ba-toc-mobile[open] summary::after { content: "−"; }
   .ba-toc-mobile ul { padding-bottom: 16px; }
-  .ba-toc-mobile li a { padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
+  .ba-toc-mobile li a { padding-top: 10px; padding-bottom: 10px; }
   .ba-features { grid-template-columns: repeat(2, 1fr); }
   .ba-feature:nth-child(odd) { border-left: 0; padding-left: 0; }
   .ba-feature:nth-child(even) { padding-right: 0; }

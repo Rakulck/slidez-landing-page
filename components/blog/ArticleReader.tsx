@@ -71,7 +71,7 @@ export function TocLinks({ items, onPick }: { items: TocItem[]; onPick?: () => v
       {items.map(({ id, label }) => (
         <li key={id}>
           <a href={`#${id}`} aria-current={current === id ? "location" : undefined} onClick={onPick}>
-            {label}
+            <span>{label}</span>
           </a>
         </li>
       ))}
