@@ -294,6 +294,8 @@ a.wr-row:hover .wr-buy svg {
 
 /* ── download ──────────────────────────────────────────────── */
 .wr-foot {
+  display: flex;
+  justify-content: flex-end;
   position: sticky;
   bottom: 0;
   z-index: 2;
@@ -302,26 +304,37 @@ a.wr-row:hover .wr-buy svg {
   border-top: 1px solid var(--wr-line);
 }
 .wr-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: 100%;
-  height: 56px;
-  border-radius: 28px;
-  background: #0a0a0a;
+  gap: 8px;
+  height: 52px;
+  padding: 0 30px;
+  border-radius: 26px;
+  background: #1a1a1e;
   color: #fff;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: opacity 0.2s;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s, background-color 0.15s;
 }
-.wr-btn:hover {
-  opacity: 0.85;
+.wr .wr-btn:hover {
+  background: #000;
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+  transform: scale(1.02);
+}
+.wr .wr-btn:active {
+  transform: scale(0.98);
+}
+.wr .wr-btn:focus-visible {
+  border-radius: 26px;
 }
 .wr-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 /* ── wide: look left, details right ────────────────────────── */
