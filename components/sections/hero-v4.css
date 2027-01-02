@@ -603,6 +603,62 @@
   color: #0a0a0a;
 }
 
+/* Section list in the left margin, clear of Explore's cards (they start 73px in) */
+.pg .secnav {
+  position: absolute;
+  left: 10px;
+  top: 410px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  z-index: 15;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+
+.pg .secnav.off {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.pg .secnav a {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  font-size: 15px;
+  color: #6b6b6b;
+  white-space: nowrap;
+}
+
+.pg .secnav a:hover,
+.pg .secnav a[aria-current] {
+  color: #0a0a0a;
+}
+
+.pg .secnav span {
+  position: relative;
+  padding: 4px 0;
+}
+
+.pg .secnav span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #0a0a0a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.pg .secnav a[aria-current] span::after {
+  transform: scaleX(1);
+}
+
 /* Bottom-right CTA */
 .hs .act {
   position: absolute;
@@ -1130,6 +1186,10 @@
   }
 
   .pg .feat-model {
+    display: none;
+  }
+
+  .pg .secnav {
     display: none;
   }
 

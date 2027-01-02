@@ -50,6 +50,7 @@ import { BROWSE_HREF, BROWSE_LABEL } from "@/lib/features";
 import { AVATAR_LOOKS, type AvatarId, type FeatureFigure } from "@/lib/avatar-looks";
 import { DATE_NIGHT, StylistFigure, useDecodedOccasion } from "./stylist-examples";
 import { boxStyle, OUTFIT_READY, outfitReady, slotClip, slotX, slotY, watchDecode } from "./outfit-image";
+import SectionRail from "./SectionRail";
 import "./hero-v4.css";
 
 type Gender = "w" | "m";
@@ -132,6 +133,8 @@ const STEP_STOPS: ScrollStop[] = [
     upMs: 2000,
   })),
 ];
+/** Where each feature rests fully revealed, indexed by scene step (0 is the hero). */
+const FEATURE_ENDS = STEP_STOPS.filter((stop) => stop.featureEnd).map((stop) => stop.at);
 const STAGE_WIDTH = 1440;
 const TAG_LINE_LENGTH = 60; // 80% shorter than ~300px
 const TAG_GAP = 10;
@@ -1444,6 +1447,20 @@ export default function Hero() {
 
   const isSignedIn = !authLoading && !!user && !user.isAnonymous;
 
+  // a link jump scrolls a long way: keep the nav (and its underline) on screen
+  const holdNav = () => {
+    navHoldUntilRef.current = performance.now() + 1500;
+    setNavHidden(false);
+  };
+
+  const jumpToSection = (step: number) => {
+    const pg = pgRef.current;
+    if (!pg) return;
+    holdNav();
+    const top = pg.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + FEATURE_ENDS[step], behavior: "instant" });
+  };
+
   const currentGenderLooks = LOOKS[gender];
   // The feature sections mirror whichever look is active in the hero stage.
   const heroLook =
@@ -1529,9 +1546,7 @@ export default function Hero() {
               className="links"
               onClick={() => {
                 setMenuOpen(false);
-                // a link jump scrolls a long way: keep the nav (and its underline) on screen
-                navHoldUntilRef.current = performance.now() + 1500;
-                setNavHidden(false);
+                holdNav();
               }}
             >
               <Link
@@ -1594,6 +1609,8 @@ export default function Hero() {
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </nav>
+
+          <SectionRail step={scene.step} onJump={jumpToSection} />
 
           {/* Hero Section */}
           <section
