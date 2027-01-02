@@ -43,6 +43,9 @@ export function useSavedLooks() {
   return { saved, toggleSave, announcement };
 }
 
+/* Save is hidden for now, on the Explore cards and on the Stylist result. */
+export const SHOW_SAVE = false;
+
 export const SaveIcon = () => (
   <svg viewBox="0 0 24 24" strokeLinejoin="round" aria-hidden="true">
     <path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z" />
@@ -174,16 +177,18 @@ export const LookCard = memo(function LookCard({
             />
           ))}
         <div className="ex-act">
-          <button
-            className="ex-save ex-glass"
-            type="button"
-            aria-pressed={saved}
-            aria-label={`Save: ${look.caption}`}
-            tabIndex={visible ? 0 : -1}
-            onClick={() => onToggleSave(look.id)}
-          >
-            <SaveIcon />
-          </button>
+          {SHOW_SAVE && (
+            <button
+              className="ex-save ex-glass"
+              type="button"
+              aria-pressed={saved}
+              aria-label={`Save: ${look.caption}`}
+              tabIndex={visible ? 0 : -1}
+              onClick={() => onToggleSave(look.id)}
+            >
+              <SaveIcon />
+            </button>
+          )}
           {open ? (
             <span className="ex-style" aria-hidden="true">
               {sparkle}

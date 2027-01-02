@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { AnimatePresence } from "framer-motion";
-import { SaveIcon, useSavedLooks } from "@/components/explore/LookCard";
+import { SaveIcon, SHOW_SAVE, useSavedLooks } from "@/components/explore/LookCard";
 import AuthGate from "@/components/features/ai-stylist/AuthGate";
 import { trackWebEvent } from "@/lib/webAnalytics";
 import { inferBrandFromLink, type WtwProductItem } from "./wtw-utils";
@@ -148,7 +148,7 @@ export default function WtwResult({
                 )}
               </AnimatePresence>
             </div>
-            {!isGated && saveId && (
+            {SHOW_SAVE && !isGated && saveId && (
               <button type="button" className="wr-save" aria-pressed={saved.has(saveId)} onClick={() => toggleSave(saveId)}>
                 <SaveIcon />
                 {saved.has(saveId) ? "Saved" : "Save look"}
