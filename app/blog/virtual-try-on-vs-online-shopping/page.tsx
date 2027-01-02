@@ -40,7 +40,9 @@ export default function BlogPost() {
           { id: "convenience", label: "Convenience" },
           { id: "changing-ecommerce", label: "Changing E-Commerce" },
           { id: "who-benefits", label: "Who Benefits Most" },
+          { id: "when-traditional-shopping-works", label: "When Traditional Shopping Works" },
           { id: "pros-cons", label: "Pros & Cons" },
+          { id: "traditional-pros-cons", label: "Traditional Shopping Pros & Cons" },
           { id: "future", label: "The Future" },
           { id: "conclusion", label: "Conclusion" },
           { id: "faqs", label: "FAQs" },
@@ -294,7 +296,7 @@ export default function BlogPost() {
         </div>
 
         {/* Situations Where Traditional Shopping Still Makes Sense */}
-        <div className="mb-16 scroll-mt-32">
+        <div id="when-traditional-shopping-works" className="mb-16 scroll-mt-32">
           <h2>Situations Where Traditional Online Shopping Still Makes Sense</h2>
           <p>Virtual try-on is not the right tool for every purchase. Traditional online shopping is still fine when:</p>
           <ul>
@@ -336,7 +338,7 @@ export default function BlogPost() {
             </div>
           </div>
 
-          <h2>The Pros and Cons of Traditional Online Shopping</h2>
+          <h2 id="traditional-pros-cons">The Pros and Cons of Traditional Online Shopping</h2>
           <div className="grid sm:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-[#f0faf0] border border-green-200/60">
               <h4 className="font-semibold text-[#0a0a0a] mb-4 text-[15px]">✅ Pros</h4>

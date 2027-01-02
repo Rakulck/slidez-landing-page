@@ -43,6 +43,7 @@ export default function BlogPost() {
           { id: "vs-traditional", label: "AI vs Traditional" },
           { id: "limitations", label: "Limitations" },
           { id: "future", label: "The Future" },
+          { id: "conclusion", label: "Conclusion" },
           { id: "faqs", label: "FAQs" },
         ]}
       >
