@@ -57,7 +57,7 @@ export default function BrandsStrip({
   const subtitleColor = isDark ? "text-white/50" : "text-[#6b6b6b]";
   const dotColor      = isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)";
 
-  const brandTextColor = isDark ? "text-white/30" : "text-black/25";
+  const brandTextColor = isDark ? "text-white/50" : "text-[#6b6b6b]";
 
   return (
     <section aria-label="Brands featured on Slidez" className={`w-full ${sectionPy} overflow-hidden`}>
