@@ -22,7 +22,7 @@ import {
 } from "@/lib/explore-search";
 import { matchCollection } from "@/lib/collections";
 import { LookCard, useSavedLooks } from "./LookCard";
-import LookSheet from "./LookSheet";
+import { preloadLookSheet, useOpenLook } from "./StylistDock";
 import { layoutMasonry, type Pos } from "./masonry";
 import "./explore.css";
 
@@ -111,17 +111,16 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
   const [stuck, setStuck] = useState(false);
   const [away, setAway] = useState(false);
 
-  /* the outfit sheet: opens over the grid, so filters, scroll and the URL stay as they are */
-  const [rootEl, setRootEl] = useState<HTMLDivElement | null>(null);
-  const [sheetLook, setSheetLook] = useState<Look | null>(initialLook);
-  const [sheetMinimized, setSheetMinimized] = useState(false);
-  const sheetTrigger = useRef<HTMLElement | null>(null);
-  const openLook = useCallback((look: Look, trigger: HTMLElement) => {
-    sheetTrigger.current = trigger;
-    setSheetLook(look);
-    setSheetMinimized(false);
+  /* the outfit sheet: opens over the grid, so filters, scroll and the URL stay as they are.
+     It lives in the root layout (StylistDock), so it can follow the visitor to other pages. */
+  const openSheet = useOpenLook();
+  const openLook = useCallback((look: Look, trigger: HTMLElement) => openSheet(look, occasion, trigger), [openSheet, occasion]);
+  useEffect(() => {
+    if (initialLook) openSheet(initialLook, occasion);
+    else void preloadLookSheet();
+    // on arrival only: later changes of occasion must not reopen the sheet
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const closeLook = useCallback(() => setSheetLook(null), []);
 
   const gridRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -471,7 +470,7 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
   const audienceIndex = AUDIENCES.findIndex((a) => a.value === audience);
 
   return (
-    <div className="ex" ref={setRootEl}>
+    <div className="ex">
       <main className="ex-wrap">
         <div className="ex-head">
           <h1 className="ex-h1">Find your next look.</h1>
@@ -669,7 +668,6 @@ export default function ExploreClient({ seed = null, initialLook = null }: Explo
         </p>
       </main>
 
-      <LookSheet look={sheetLook} occasion={occasion} onClose={closeLook} minimized={sheetMinimized} onMinimizedChange={setSheetMinimized} returnFocus={sheetTrigger} container={rootEl} />
     </div>
   );
 }

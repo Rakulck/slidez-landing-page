@@ -5,6 +5,7 @@ import "./globals.css";
 import Analytics from "@/components/Analytics";
 import WebEventTracker from "@/components/WebEventTracker";
 import WebMcpProvider from "@/components/WebMcpProvider";
+import StylistDock from "@/components/explore/StylistDock";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -197,7 +198,7 @@ export default function RootLayout({
             `,
           }}
         />
-        {children}
+        <StylistDock>{children}</StylistDock>
         <Analytics />
         <WebEventTracker />
         <WebMcpProvider />

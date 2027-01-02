@@ -349,7 +349,7 @@
 /* The grid grows above the footer as pages arrive. With scroll anchoring on, the browser scrolls to keep
    the footer where it was, which keeps "Show more looks" in view and pulls in every page. The masonry
    lays itself out, so there is nothing for the browser to anchor to. */
-html:has(.ex), body:has(.ex) { overflow-anchor: none; }
+html:has(.ex:not(.ex-dock)), body:has(.ex:not(.ex-dock)) { overflow-anchor: none; }
 @media (max-width: 760px) { .ex-more { margin-bottom: 80px; } }
 
 @media (max-width: 1024px) { .ex-wrap { padding: 0 32px; } }
