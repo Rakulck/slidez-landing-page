@@ -1,5 +1,5 @@
 /* Explore's AI Stylist sheet. Mounted inside .ex, so type, resets, glass and focus rings come from explore.css.
-   Desktop: a centred 820px bottom sheet. Phones (<= 760px): full width. Same tokens as the rest of Explore:
+   Desktop: a centred 908px bottom sheet. Phones (<= 760px): full width. Same tokens as the rest of Explore:
    #0a0a0a ink, #6b6b6b secondary, #f4f3f0 photo wells, hairlines at 6-12% ink. */
 
 .ls-ov {
@@ -20,7 +20,7 @@
   z-index: 1001;
   left: 50%;
   bottom: var(--ls-kb, 0px); /* lifted above the on-screen keyboard (see useKeyboardInset) */
-  width: min(820px, calc(100% - 48px));
+  width: min(908px, calc(100% - 48px));
   /* one steady height on desktop, so the sheet doesn't jump between the picker and the result */
   height: min(840px, 92dvh);
   max-height: min(92dvh, calc(var(--ls-vh, 100dvh) - 8px));
