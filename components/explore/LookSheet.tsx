@@ -375,7 +375,7 @@ function SheetPanel({ look, occasion, contentRef, minimized, onMinimizedChange }
             <path d="M6 12h12" />
           </svg>
         </button>
-        <Dialog.Close className="ls-ib" aria-label="Close">
+        <Dialog.Close className="ls-ib ls-x" aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
             <path d="M7 7l10 10M17 7L7 17" />
           </svg>
