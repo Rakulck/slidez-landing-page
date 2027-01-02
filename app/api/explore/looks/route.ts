@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { EXPLORE_FEED_ENABLED } from "@/lib/features";
 import { ExploreConfigError, searchLooks } from "@/lib/explore-algolia";
+import { ExploreBudgetError } from "@/lib/explore-budget";
 import { MAX_PAGE, OCCASION_FACETS, cleanQuery, type AudienceFilter } from "@/lib/explore-search";
 
 /**
@@ -52,6 +53,10 @@ export async function GET(request: NextRequest) {
     if (err instanceof ExploreConfigError) {
       console.error(`[explore] not configured: ${err.message}`);
       return json({ error: "not_configured" }, 503, NO_STORE);
+    }
+    if (err instanceof ExploreBudgetError) {
+      console.error(`[explore] ${err.message}`);
+      return json({ error: "over_budget" }, 503, NO_STORE);
     }
     console.error(`[explore] Algolia request failed: ${err instanceof Error ? err.message : "unknown error"}`);
     return json({ error: "upstream" }, 502, NO_STORE);

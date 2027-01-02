@@ -13,6 +13,7 @@
  * the unrestricted search key the mobile app ships, will not pass. There is no fallback to either.
  */
 import { unstable_cache } from "next/cache";
+import { countAlgoliaRequest } from "./explore-budget";
 import {
   buildRequests,
   cleanQuery,
@@ -204,6 +205,7 @@ function normalizePage(json: Partial<AlgoliaPage> | undefined, fallbackHitsPerPa
 
 async function runRequests(cfg: Config, requests: AlgoliaRequest[]): Promise<AlgoliaPage[]> {
   if (requests.length === 0) return [];
+  await countAlgoliaRequest(); // one billed request, however many queries it bundles
   if (requests.length === 1) {
     const req = requests[0];
     const res = await algoliaFetch(cfg, `/1/indexes/${encodeURIComponent(cfg.index)}/query`, {
@@ -238,6 +240,7 @@ const LOOK_ATTRIBUTES = [
 ];
 
 async function fetchLookByIdUncached(cfg: Config, id: string): Promise<ExploreLook | null> {
+  await countAlgoliaRequest();
   const res = await algoliaFetch(
     cfg,
     `/1/indexes/${encodeURIComponent(cfg.index)}/${encodeURIComponent(id)}?attributesToRetrieve=${LOOK_ATTRIBUTES.join(",")}`,
