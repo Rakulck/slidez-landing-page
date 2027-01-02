@@ -568,8 +568,8 @@ export default function AIAutumnOutfitGeneratorPage() {
               to={{
                 step: "Step 2",
                 title: "See It On Your Body",
-                img: "/models/brunette-woman.png",
-                alt: "Virtual try-on model preview wearing autumn outfit",
+                img: "/models/autumn-turtleneck-tryon.jpg",
+                alt: "Virtual try-on model preview wearing black knit turtleneck sweater and grey trousers",
                 note: "Realistic fit, drape, and proportion",
               }}
             />
