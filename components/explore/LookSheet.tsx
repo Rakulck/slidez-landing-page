@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -15,6 +16,7 @@ import dynamic from "next/dynamic";
 import { Dialog } from "radix-ui";
 import { lookPrompt, type Look } from "@/lib/explore-looks";
 import type { WtwFlowScreen } from "@/components/features/ai-stylist/wtw";
+import { LoaderDockContext, type LoaderDock } from "@/components/features/ai-stylist/wtw/loader-dock";
 import { useAvatarPicker, type AvatarPickerState } from "./AvatarPicker";
 import "./explore.css";
 import "./look.css";
@@ -211,6 +213,11 @@ function SheetPanel({ look, occasion, contentRef, minimized, onMinimizedChange }
   const [prompt, setPrompt] = useState(() => lookPrompt(look, occasion));
   const [run, setRun] = useState<Run | null>(null);
   const [flow, setFlow] = useState<WtwFlowScreen>("input");
+  const [lookReady, setLookReady] = useState(false);
+  const onLookReady = useCallback(() => setLookReady(true), []);
+  // while the styling animation runs, the minimised card is the animation itself
+  const [loader, setLoader] = useState<Parameters<LoaderDock["register"]>[0]>(null);
+  const dock = useMemo<LoaderDock>(() => ({ docked: minimized, register: setLoader }), [minimized]);
   const picker = useAvatarPicker(look.audience);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -265,6 +272,7 @@ function SheetPanel({ look, occasion, contentRef, minimized, onMinimizedChange }
     const text = prompt.trim() || lookPrompt(look, occasion);
     const sel = picker.selected;
     sawFlow.current = false;
+    setLookReady(false);
     setFlow("input");
     setRun({
       key: (run?.key ?? 0) + 1,
@@ -297,7 +305,7 @@ function SheetPanel({ look, occasion, contentRef, minimized, onMinimizedChange }
 
   const status = !running
     ? "Pick a model to style it"
-    : flow === "result"
+    : flow === "result" || lookReady
       ? "Your look is ready"
       : flow === "loading"
         ? "Styling your look…"
@@ -306,8 +314,18 @@ function SheetPanel({ look, occasion, contentRef, minimized, onMinimizedChange }
   return (
     <>
       {minimized && (
-        <div className="ls-mini">
-          <button ref={expandRef} className="ls-mini-open" type="button" onClick={() => onMinimizedChange(false)} aria-label={`Expand AI Stylist. ${status}`}>
+        <div className={loader ? "ls-mini is-dock" : "ls-mini"}>
+          <button
+            ref={expandRef}
+            className="ls-mini-open"
+            type="button"
+            onClick={() => {
+              // on "See my look" this also opens the result
+              loader?.press();
+              onMinimizedChange(false);
+            }}
+            aria-label={`Expand AI Stylist. ${status}`}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={look.src} alt="" width={look.w} height={look.h} />
             <span>
@@ -375,21 +393,24 @@ function SheetPanel({ look, occasion, contentRef, minimized, onMinimizedChange }
               </p>
             )}
             <div className="ls-tool">
-              <StylistTool
-                key={run.key}
-                lightTheme
-                alwaysShowPicker
-                heroStage
-                persistResult={false}
-                autoStart
-                externalPrompt={run.prompt}
-                externalPromptKey={run.key}
-                externalGender={run.gender}
-                externalModelId={run.modelId}
-                externalPhoto={run.photo}
-                submitLabel="Style me"
-                onFlowScreenChange={onFlow}
-              />
+              <LoaderDockContext.Provider value={dock}>
+                <StylistTool
+                  key={run.key}
+                  lightTheme
+                  alwaysShowPicker
+                  heroStage
+                  persistResult={false}
+                  autoStart
+                  externalPrompt={run.prompt}
+                  externalPromptKey={run.key}
+                  externalGender={run.gender}
+                  externalModelId={run.modelId}
+                  externalPhoto={run.photo}
+                  submitLabel="Style me"
+                  onFlowScreenChange={onFlow}
+                  onLookReady={onLookReady}
+                />
+              </LoaderDockContext.Provider>
             </div>
           </div>
         )}

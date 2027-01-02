@@ -64,6 +64,14 @@ const nextConfig: NextConfig = {
             : []),
         ],
       },
+      // the styling animation is framed by our own pages; the last match wins over DENY above
+      {
+        source: "/stylist-loader/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
     ];
   },
 

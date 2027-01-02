@@ -625,6 +625,8 @@ type StylistToolProps = {
   alwaysShowPicker?: boolean;
   /** Notifies parent of WTW light-flow screen changes (input / loading / result). */
   onFlowScreenChange?: (screen: WtwFlowScreen) => void;
+  /** The result has arrived while the loading screen is still up, waiting on "See my look". */
+  onLookReady?: () => void;
   /** Render the V-shape hero stage (models, glass toggle, prompt pill) instead of the compact picker. */
   heroStage?: boolean;
 };
@@ -703,6 +705,7 @@ export default function StylistTool({
   lightTheme = false,
   alwaysShowPicker = false,
   onFlowScreenChange,
+  onLookReady,
   heroStage = false,
 }: StylistToolProps = {}) {
   const [gender, setGender] = useState<Gender>("Women");
@@ -912,7 +915,7 @@ export default function StylistTool({
     setTryOnFinalImageUrl(finalImageUrl);
     setTryOnItems(cards);
     setTryOnStage(null);
-    setWtwCinematicActive(false);
+    // the loading screen stays up until "See my look" is pressed
     setResults(true);
 
     setShowAuthGate(false);
@@ -1480,6 +1483,11 @@ export default function StylistTool({
     else onFlowScreenChange("input");
   }, [wtwLightFlow, wtwShowResult, wtwShowLoading, onFlowScreenChange]);
 
+  const lookReady = wtwShowLoading && results && !loading;
+  useEffect(() => {
+    if (lookReady) onLookReady?.();
+  }, [lookReady, onLookReady]);
+
   /* ── Hero stage (V-shape models + prompt pill) ─────────────── */
   const stageModels: StageModel[] = [
     ...STAGE_MODELS[gender],
@@ -1871,14 +1879,9 @@ export default function StylistTool({
               >
                 <WtwLoading
                   query={query || input}
-                  gender={gender}
-                  sessionActive={wtwCinematicActive}
-                  apiDone={!loading}
+                  apiDone={results && !loading}
                   productItems={productItems}
-                  compliment={stylistCompliment}
-                  megaText={stylistMega}
-                  closingLine={stylistClosing}
-                  onSequenceComplete={handleWtwSequenceComplete}
+                  onSeeLook={handleWtwSequenceComplete}
                 />
               </motion.div>
             )}

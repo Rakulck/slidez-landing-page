@@ -1,269 +1,122 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createLoaderDock, LoaderDockContext } from "./loader-dock";
 import type { WtwProductItem } from "./wtw-utils";
-import { useInfoScreenTimeline } from "./useInfoScreenTimeline";
-import { pickPrimaryLayer } from "./info-screen-timeline";
-import AlmostDoneDots from "./AlmostDoneDots";
-import InfoScreenChips from "./InfoScreenChips";
-import FitConfidenceMeter from "./FitConfidenceMeter";
-import {
-  WTW_PHRASE_VARIANTS,
-  WTW_EASE_IN,
-  WTW_REVEAL_TRANSITION,
-} from "./wtw-motion";
+
+/*
+ * The styling animation is a self-contained page (public/stylist-loader/index.html) with its own
+ * avatar, outfits, font and script. It runs in a same-origin iframe so its global styles stay out
+ * of the site, and is driven through its `SlidezLoader` API. Replace that file to update it.
+ */
+
+type SlidezLoader = {
+  onSeeLook: (() => void) | null;
+  onViewProduct: ((piece: { productLink?: string | null }) => void) | null;
+  play: (seconds: number, waitForResult: boolean) => void;
+  done: () => void;
+  closeSheet: () => boolean;
+  setPieces: (pieces: object[]) => void;
+};
+
+/* how long the steps take before it holds on "Final touches" for the result */
+const RUN_SECONDS = 23;
+
+/* first match wins, so the specific occasions come before the seasons and "casual" */
+const OCCASIONS: [RegExp, string][] = [
+  [/\b(office|work|interview|meeting|business)\b/, "office"],
+  [/\b(date|romantic|anniversary)\b/, "date"],
+  [/\b(brunch|coffee)\b/, "brunch"],
+  [/\b(party|club|night out|concert|wedding|new year)/, "party"],
+  [/\b(gym|sport|sporty|workout|running)\b/, "sporty"],
+  [/\b(hike|hiking|trail|camping)\b/, "hike"],
+  [/\b(beach|pool)\b/, "beach"],
+  [/\b(vacation|holiday|travel|trip|airport)\b/, "vacation"],
+  [/\b(summer)\b/, "summer"],
+  [/\b(fall|autumn)\b/, "fall"],
+  [/\b(winter|cold|snow)\b/, "winter"],
+  [/\b(casual|everyday|relaxed|weekend)\b/, "casual"],
+];
 
 type WtwLoadingProps = {
   query: string;
-  gender: string;
-  sessionActive: boolean;
+  /** True once the result is here. */
   apiDone: boolean;
   productItems?: WtwProductItem[];
-  compliment?: string;
-  megaText?: string;
-  closingLine?: string;
-  onSequenceComplete?: () => void;
+  /** "See my look" was pressed. */
+  onSeeLook: () => void;
 };
 
-function AnimatedPhrase({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      variants={WTW_PHRASE_VARIANTS}
-      initial="initial"
-      animate="animate"
-      exit="exit"
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export default function WtwLoading({
-  query,
-  sessionActive,
-  apiDone,
-  productItems = [],
-  compliment,
-  megaText,
-  closingLine,
-  onSequenceComplete,
-}: WtwLoadingProps) {
-  const timeline = useInfoScreenTimeline({
-    sessionActive,
-    apiDone,
-    userPrompt: query,
-    productItems,
-    compliment,
-    megaText,
-    closingLine,
-    onSequenceComplete,
+export default function WtwLoading({ query, apiDone, productItems, onSeeLook }: WtwLoadingProps) {
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const [api, setApi] = useState<SlidezLoader | null>(null);
+  const dockRef = useRef<ReturnType<typeof createLoaderDock> | null>(null);
+  const dock = useContext(LoaderDockContext);
+  const docked = !!dock?.docked;
+  const register = dock?.register;
+  // fixed for the run: a changing src would reload the animation
+  const [src] = useState(() => {
+    const occasion = OCCASIONS.find(([re]) => re.test(query.toLowerCase()))?.[1];
+    return `/stylist-loader/index.html?preview=0${occasion ? `&occasion=${occasion}` : ""}`;
   });
 
-  const {
-    elapsed,
-    activeLayers,
-    numberLayer,
-    chipsVisible,
-    chipList,
-    fitVisible,
-    fitPct,
-    progressPct,
-    showHalo,
-  } = timeline;
+  const connect = () => {
+    const win = frameRef.current?.contentWindow as (Window & { SlidezLoader?: SlidezLoader }) | null | undefined;
+    const loader = win?.SlidezLoader;
+    if (!win || !loader) return;
+    // there is nowhere to go back to from here; the page around it has its own navigation
+    const style = win.document.createElement("style");
+    style.textContent = ".sl-back{display:none}";
+    win.document.head.appendChild(style);
+    loader.onViewProduct = (piece) => {
+      if (piece.productLink) window.open(piece.productLink, "_blank", "noopener,noreferrer");
+    };
+    // key presses stay inside the frame: pass Escape on, unless it closes a product's details
+    win.document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key !== "Escape" || loader.closeSheet()) return;
+        frameRef.current?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+      },
+      true,
+    );
+    loader.play(RUN_SECONDS, true);
+    dockRef.current = createLoaderDock(win);
+    setApi(loader);
+  };
 
-  const eyebrow = pickPrimaryLayer(activeLayers, "eyebrow");
-  const hero = pickPrimaryLayer(activeLayers, "hero");
-  const sub = pickPrimaryLayer(activeLayers, "sub");
-  const almostDone = pickPrimaryLayer(activeLayers, "almostDone");
-  const mega = pickPrimaryLayer(activeLayers, "mega");
-  const closing = pickPrimaryLayer(activeLayers, "closing");
+  useEffect(() => {
+    if (!api || !register) return;
+    register({ press: () => dockRef.current?.press() });
+    return () => register(null);
+  }, [api, register]);
 
-  const showAlmostOnly = Boolean(almostDone && elapsed < 56);
-  const showMega = Boolean(mega && elapsed >= 56);
-  const showClosingLine = Boolean(closing && elapsed >= 57.5);
-  const showHeroWithSub = Boolean(hero && sub && !numberLayer && !showAlmostOnly && !showMega);
+  useLayoutEffect(() => {
+    if (api) dockRef.current?.set(docked);
+  }, [api, docked]);
 
-  const tryOnStack = eyebrow?.text === "TRYING IT ON YOU";
-  const megaSize =
-    mega && mega.text.length <= 15
-      ? "text-5xl md:text-[72px]"
-      : "text-3xl md:text-[44px]";
+  useEffect(() => {
+    if (api) api.onSeeLook = onSeeLook;
+  }, [api, onSeeLook]);
+
+  useEffect(() => {
+    if (!api || !productItems?.length) return;
+    api.setPieces(
+      productItems.map(({ imageUrl, name, brand, productLink }) => ({ image: imageUrl, name, brand, productLink })),
+    );
+  }, [api, productItems]);
+
+  useEffect(() => {
+    if (api && apiDone) api.done();
+  }, [api, apiDone]);
 
   return (
-    <div className="w-full">
-      <div className="relative w-full h-full min-h-[480px] md:min-h-[520px] flex flex-col px-4 overflow-hidden bg-white rounded-2xl">
-        {/* Radial glow background */}
-        <motion.div
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          aria-hidden
-        >
-          <motion.div
-            className="w-[min(120%,480px)] aspect-square rounded-full opacity-40"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(199,181,155,0.35) 0%, rgba(255,255,255,0) 70%)",
-            }}
-            animate={{ scale: [1, 1.08, 1.02, 1.06, 1] }}
-            transition={{ duration: 45, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </motion.div>
-
-        {/* Reveal halo */}
-        <AnimatePresence>
-          {showHalo && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 2.2, ease: WTW_EASE_IN }}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
-              aria-hidden
-            >
-              <div
-                className="w-[min(90%,400px)] aspect-square rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(circle, rgba(10,10,10,0.04) 0%, transparent 65%)",
-                }}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Main copy stack — centered in space above footer */}
-        <div
-          className={`relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-[540px] mx-auto text-center ${
-            tryOnStack ? "gap-3.5" : "gap-4"
-          }`}
-        >
-          <AnimatePresence mode="sync">
-            {eyebrow && (
-              <AnimatedPhrase key={eyebrow.id} className="w-full">
-                <p
-                  className={`m-0 text-[11px] font-medium uppercase tracking-[0.2em] text-[#6b6b6b]`}
-                >
-                  {eyebrow.text}
-                </p>
-              </AnimatedPhrase>
-            )}
-          </AnimatePresence>
-
-          <div className="w-full min-h-[120px] md:min-h-[140px] flex flex-col items-center justify-center">
-            <AnimatePresence mode="sync">
-              {numberLayer && (
-                <AnimatedPhrase key={`num-${numberLayer.label}`} className="w-full">
-                  <div className="flex flex-col items-center gap-2">
-                    <span
-                      className={`font-semibold text-[#0a0a0a] text-6xl md:text-[96px] leading-none tracking-[-0.05em] tabular-nums`}
-                    >
-                      {numberLayer.value.toLocaleString()}
-                    </span>
-                    <span
-                      className={`font-medium text-[11px] uppercase tracking-[0.14em] text-[#6b6b6b]`}
-                    >
-                      {numberLayer.label}
-                    </span>
-                  </div>
-                </AnimatedPhrase>
-              )}
-
-              {showAlmostOnly && almostDone && (
-                <AnimatedPhrase key={almostDone.id} className="w-full">
-                  <h2
-                    className={`m-0 font-semibold text-[#0a0a0a] text-3xl md:text-[44px] leading-none tracking-[-0.05em] inline-flex items-center justify-center flex-wrap`}
-                  >
-                    {almostDone.text}
-                    <AlmostDoneDots />
-                  </h2>
-                </AnimatedPhrase>
-              )}
-
-              {showMega && mega && (
-                <AnimatedPhrase key={mega.id} className="w-full">
-                  <motion.h2
-                    className={`m-0 font-semibold text-[#0a0a0a] leading-none tracking-[-0.05em] ${megaSize} max-w-full`}
-                    initial={{ scale: 0.97, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={WTW_REVEAL_TRANSITION}
-                  >
-                    {mega.text}
-                  </motion.h2>
-                </AnimatedPhrase>
-              )}
-
-              {!numberLayer && !showAlmostOnly && !showMega && hero && (
-                <AnimatedPhrase key={hero.id} className="w-full">
-                  <h2
-                    className={`m-0 font-semibold text-[#0a0a0a] text-3xl md:text-[44px] leading-none tracking-[-0.05em]`}
-                  >
-                    {hero.text}
-                  </h2>
-                </AnimatedPhrase>
-              )}
-
-              {showClosingLine && closing && (
-                <AnimatedPhrase key={closing.id} className="w-full mt-3">
-                  <p
-                    className={`m-0 text-base font-normal text-[#6b6b6b] leading-[1.4] tracking-[-0.02em]`}
-                  >
-                    {closing.text}
-                  </p>
-                </AnimatedPhrase>
-              )}
-            </AnimatePresence>
-
-            <AnimatePresence mode="sync">
-              {showHeroWithSub && sub && (
-                <AnimatedPhrase key={`${sub.id}-below`} className="w-full mt-4">
-                  <p
-                    className={`m-0 text-xl md:text-[22px] font-normal text-[#6b6b6b] leading-none tracking-[-0.03em]`}
-                  >
-                    {sub.text}
-                  </p>
-                </AnimatedPhrase>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {chipsVisible && (
-            <div className="w-full mt-4">
-              <InfoScreenChips chips={chipList} elapsed={elapsed} />
-            </div>
-          )}
-
-          {fitVisible && <FitConfidenceMeter fitPct={fitPct} />}
-        </div>
-
-        {/* Persistent footer progress */}
-        <div className="relative z-10 w-full max-w-[540px] mx-auto shrink-0 pt-6 pb-2">
-          <div className="flex items-center justify-between mb-2">
-            <span
-              className={`font-medium text-[9.5px] uppercase tracking-[0.14em] text-[#6b6b6b]`}
-            >
-              COMPOSING YOUR LOOK
-            </span>
-            <span
-              className={`font-medium text-[9.5px] uppercase tracking-[0.14em] text-[#6b6b6b] tabular-nums`}
-            >
-              {progressPct}%
-            </span>
-          </div>
-          <div className="relative h-[3px] rounded-sm bg-[#ececec] overflow-hidden">
-            <motion.div
-              className="absolute inset-y-0 left-0 bg-[#0a0a0a]"
-              animate={{ width: `${progressPct}%` }}
-              transition={{ duration: 0.85, ease: WTW_EASE_IN }}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+    <iframe
+      ref={frameRef}
+      src={src}
+      onLoad={connect}
+      title="Creating your look"
+      className="wtw-loader block h-[calc(100dvh-160px)] max-h-[760px] min-h-[560px] w-full border-0 bg-white"
+    />
   );
 }
