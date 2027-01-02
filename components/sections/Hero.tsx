@@ -632,7 +632,7 @@ export default function Hero() {
   const { user, loading: authLoading } = useAuth();
   const [narrowNav, setNarrowNav] = useState(false);
   const [narrowActive, setNarrowActive] = useState<"ai" | "how" | "explore" | null>(null);
-  // The nav slides away while scrolling down and returns on any scroll up.
+  // Narrow widths: the nav slides away while scrolling down and returns on any scroll up.
   const [navHidden, setNavHidden] = useState(false);
   const navHoldUntilRef = useRef(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1400,11 +1400,8 @@ export default function Hero() {
     navHoldUntilRef.current = performance.now() + 1200;
     const onNavScroll = () => {
       const y = window.scrollY;
-      // Desktop keeps it for the whole first step, while the download button docks into it.
-      const keepUntil = window.innerWidth > 1100 ? 1100 : 80;
-      // ...and it stays up through Explore, whose header leaves room for it.
-      const onExplore = window.innerWidth > 1100 && stepRef.current === 4;
-      if (onExplore || y <= keepUntil || performance.now() < navHoldUntilRef.current) {
+      // Desktop keeps it through the whole pinned scene: every section header leaves room for it.
+      if (window.innerWidth > 1100 || y <= 80 || performance.now() < navHoldUntilRef.current) {
         setNavHidden(false);
         lastY = y;
       } else if (Math.abs(y - lastY) > 6) {
