@@ -412,3 +412,26 @@ html:not([data-perf="high"]) .na-menu {
     background: rgba(255, 255, 255, 0.97);
   }
 }
+
+/* Without <html data-js> (see app/layout.tsx) nothing may wait for a script to appear.
+   data-reveal marks elements framer-motion renders transparent until they scroll into view. */
+.nojs-only {
+  display: none;
+}
+
+html:not([data-js]) .nojs-only {
+  display: block;
+}
+
+html:not([data-js]) .js-only {
+  display: none !important;
+}
+
+html:not([data-js]) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html:not([data-js]) [data-reveal="expand"] {
+  height: auto !important;
+}

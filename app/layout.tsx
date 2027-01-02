@@ -163,6 +163,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Marks that scripts run, before first paint. Layouts that need JavaScript apply only under
+            html[data-js]; without it (JavaScript off, or an app bundle that fails to load) pages stack
+            and show everything. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;d.setAttribute('data-js','');function f(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&String(t.src).indexOf('/_next/static/')>-1)d.removeAttribute('data-js')}addEventListener('error',f,true);addEventListener('load',function(){removeEventListener('error',f,true)})})()",
+          }}
+        />
         {/* Device tier, set before first paint (override with ?perf=high, ?perf=low or ?perf=auto): "high" keeps the glass blur and custom cursor, everything else gets the cheap path. */}
         <script
           dangerouslySetInnerHTML={{

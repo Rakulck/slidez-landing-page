@@ -24,6 +24,7 @@ export default function CTA() {
       <div className="max-w-3xl mx-auto text-center relative z-10">
         {/* Headline */}
         <motion.h2
+          data-reveal
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -36,6 +37,7 @@ export default function CTA() {
         </motion.h2>
 
         <motion.p
+          data-reveal
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -47,6 +49,7 @@ export default function CTA() {
 
         {/* Style goal pills */}
         <motion.div
+          data-reveal
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -69,6 +72,7 @@ export default function CTA() {
 
         {/* Main CTA */}
         <motion.div
+          data-reveal
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
