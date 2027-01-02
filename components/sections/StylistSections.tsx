@@ -36,7 +36,7 @@ export interface StylistSectionsProps {
     prompt: string;
     model: { src: string; alt: string };
     piecesLabel: string;
-    pieces: { name: string; image: string }[];
+    pieces: { name: string; image: string; alt: string }[];
     whyLabel: string;
     why: string;
     ctaLabel: string;
@@ -224,7 +224,7 @@ export function Example(example: NonNullable<StylistSectionsProps["example"]>) {
             {example.pieces.map((piece) => (
               <li key={piece.name}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={piece.image} alt="" width={627} height={627} loading="lazy" />
+                <img src={piece.image} alt={piece.alt} width={627} height={627} loading="lazy" />
                 {piece.name}
               </li>
             ))}

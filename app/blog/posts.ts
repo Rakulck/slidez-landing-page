@@ -31,7 +31,7 @@ export const POSTS: BlogPost[] = [
     title: "New Year's Eve Outfit Ideas: What to Wear",
     excerpt: "New Year's Eve outfit ideas for women and men: glamorous party looks, casual house party outfits, dinner date ideas, and the best colors and fabrics.",
     image: "/new-years-eve-outfit-ideas.jpg",
-    alt: "New Year's Eve Outfit Ideas: What to Wear",
+    alt: "Friends in party outfits, including a red tuxedo jacket and a patterned shirt, celebrating New Year's Eve under falling confetti",
   },
   {
     href: "/blog/create-multiple-outfits-from-few-pieces",

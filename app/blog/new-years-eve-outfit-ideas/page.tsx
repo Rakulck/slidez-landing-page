@@ -180,7 +180,7 @@ export default function BlogPost() {
         dek="Outfits for every kind of NYE celebration—glamorous parties, house gatherings, and dinner dates—plus the colors, fabrics, and accessories that hold up past midnight."
         category="Style Guide"
         date="December 2026"
-        image={{ src: "/new-years-eve-outfit-ideas.jpg", alt: "New Year's Eve Outfit Ideas: What to Wear" }}
+        image={{ src: "/new-years-eve-outfit-ideas.jpg", alt: "Friends in party outfits, including a red tuxedo jacket and a patterned shirt, celebrating New Year's Eve under falling confetti" }}
         toc={[
           { id: "what-to-wear-on-new-years-eve", label: "What to Wear on NYE" },
           { id: "new-years-eve-outfit-ideas-for-women", label: "Outfit Ideas for Women" },

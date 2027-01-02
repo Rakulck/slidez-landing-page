@@ -41,10 +41,10 @@ export const AI_STYLIST_EXAMPLE = {
     alt: "Woman in a black polo with a white collar, white wide-leg trousers, a brown belt and a brown leather bag",
   },
   pieces: [
-    { name: "Contrast polo", image: "/ai-stylist/brunch/polo.webp" },
-    { name: "Leather bag", image: "/ai-stylist/brunch/bag.webp" },
-    { name: "Wide-leg trousers", image: "/ai-stylist/brunch/trousers.webp" },
-    { name: "Leather belt", image: "/ai-stylist/brunch/belt.webp" },
+    { name: "Contrast polo", image: "/ai-stylist/brunch/polo.webp", alt: "Black ribbed short-sleeve polo with a white collar and cuffs" },
+    { name: "Leather bag", image: "/ai-stylist/brunch/bag.webp", alt: "Brown leather top-handle bag with a gold clasp" },
+    { name: "Wide-leg trousers", image: "/ai-stylist/brunch/trousers.webp", alt: "White pleated wide-leg trousers" },
+    { name: "Leather belt", image: "/ai-stylist/brunch/belt.webp", alt: "Brown leather belt with a gold buckle" },
   ],
   why: "The white collar picks up the trousers. A brown belt and matching bag soften the black-and-white contrast.",
 };

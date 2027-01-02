@@ -59,7 +59,7 @@ export function StylistFigure({
   className: string;
   act?: number;
   lazy?: boolean;
-  /** Give the image on screen its description, where the figure is not decoration. */
+  /** Describe the images, where the figure is not decoration. */
   labelled?: boolean;
   ref?: Ref<HTMLDivElement>;
 }) {
@@ -85,7 +85,7 @@ export function StylistFigure({
           className={i === shown ? "on" : undefined}
           style={boxStyle(example.box)}
           src={example.src}
-          alt={labelled && i === shown ? example.alt : ""}
+          alt={labelled ? example.alt : ""}
           aria-hidden={i !== shown}
           loading={lazy ? "lazy" : undefined}
           fetchPriority="low"
