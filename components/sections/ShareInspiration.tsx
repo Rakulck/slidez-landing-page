@@ -11,7 +11,7 @@ import {
   type TikTokPost,
 } from "./ShareSources";
 import { AVATAR_LOOKS, type AvatarId, type FeatureFigure, type SharePiece } from "@/lib/avatar-looks";
-import { boxStyle } from "./outfit-image";
+import { boxStyle, slotX, slotY } from "./outfit-image";
 import "./share-inspiration.css";
 
 const DOWNLOAD_URL = "/download";
@@ -625,8 +625,8 @@ export const ShareInspirationOverlay = forwardRef<
               pathLength={1}
               x1="892"
               y1={326 + i * 92}
-              x2={x}
-              y2={y}
+              x2={slotX(x)}
+              y2={slotY(y)}
             />
           ))}
           {content.dots.map(([x, y], i) => (
@@ -636,8 +636,8 @@ export const ShareInspirationOverlay = forwardRef<
                 dotRefs.current[i] = el;
               }}
               className="shi-dot"
-              cx={x}
-              cy={y}
+              cx={slotX(x)}
+              cy={slotY(y)}
               r="4.5"
             />
           ))}

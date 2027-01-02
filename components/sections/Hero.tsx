@@ -49,7 +49,7 @@ import HeroMobileStory, {
 import { BROWSE_HREF, BROWSE_LABEL } from "@/lib/features";
 import { AVATAR_LOOKS, type AvatarId, type FeatureFigure } from "@/lib/avatar-looks";
 import { DATE_NIGHT, StylistFigure, useDecodedOccasion } from "./stylist-examples";
-import { boxStyle, OUTFIT_READY, outfitReady, slotClip, watchDecode } from "./outfit-image";
+import { boxStyle, OUTFIT_READY, outfitReady, slotClip, slotX, slotY, watchDecode } from "./outfit-image";
 import "./hero-v4.css";
 
 type Gender = "w" | "m";
@@ -575,9 +575,9 @@ const LOOKS: Record<Gender, LookAsset[]> = {
 const DEFAULT_LOOK: Record<Gender, LookKey> = { w: "office", m: "errands" };
 const FEATURE_LOOK = LOOKS.w.find((look) => look.key === DEFAULT_LOOK.w)!;
 
-/** An outfit's place in the 1440x900 frame (`.feat-model` is 174px down, 650px tall). */
+/** An outfit's place in the 1440x900 frame (`.feat-model` is 190px down, 611px tall). */
 const figureStyle = ({ box }: FeatureFigure) =>
-  box && { top: 174 + box.top * 650, height: box.height * 650 };
+  box && { top: 190 + box.top * 611, height: box.height * 611 };
 
 /** Scroll range over which each section's outfit wipes in, top to bottom. */
 const FIGURE_WIPES = [
@@ -1738,20 +1738,22 @@ export default function Hero() {
                     >
                       {look.tags.map((tag, idx) => {
                         const isRight = tag.side === "R";
+                        const dotX = slotX(tag.dotX);
+                        const top = slotY(tag.top);
                         const lineLeft = isRight
-                          ? tag.dotX
-                          : tag.dotX - TAG_LINE_LENGTH;
+                          ? dotX
+                          : dotX - TAG_LINE_LENGTH;
                         const tagPosStyle = isRight
                           ? {
-                              left: tag.dotX + TAG_LINE_LENGTH + TAG_GAP,
-                              top: tag.top,
+                              left: dotX + TAG_LINE_LENGTH + TAG_GAP,
+                              top,
                               transform: "translateY(-50%)",
                             }
                           : {
                               right:
                                 STAGE_WIDTH -
-                                (tag.dotX - TAG_LINE_LENGTH - TAG_GAP),
-                              top: tag.top,
+                                (dotX - TAG_LINE_LENGTH - TAG_GAP),
+                              top,
                               transform: "translateY(-50%)",
                             };
 
@@ -1778,7 +1780,7 @@ export default function Hero() {
                               className="tline"
                               style={{
                                 left: lineLeft,
-                                top: tag.top,
+                                top,
                                 width: TAG_LINE_LENGTH,
                                 transform: "translateY(-50%)",
                               }}
@@ -1786,13 +1788,13 @@ export default function Hero() {
                             <div
                               className={`tarrow ${tag.side}`}
                               style={{
-                                left: isRight ? tag.dotX + 3 : tag.dotX - 3,
-                                top: tag.top,
+                                left: isRight ? dotX + 3 : dotX - 3,
+                                top,
                               }}
                             />
                             <div
                               className="dot"
-                              style={{ left: tag.dotX, top: tag.top }}
+                              style={{ left: dotX, top: top }}
                             />
                           </div>
                         );

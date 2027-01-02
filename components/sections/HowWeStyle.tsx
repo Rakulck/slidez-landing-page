@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import Link from "next/link";
 import "./how-we-style.css";
+import { slotX, slotY } from "./outfit-image";
 
 const SWATCHES = ["#10100f", "#595858", "#9a8d84"] as const;
 const EXPLORE_HREF = "/ai-stylist";
@@ -150,6 +151,10 @@ const HWS_LOOKS: Record<string, HwsLook> = {
 
 const bracket = ([x, end]: readonly [number, number], [a, b]: Span) =>
   `M${end} ${a}H${x}V${b}H${end}`;
+
+/** `bracket`, moved onto the desktop overlay's trimmed figure. */
+const slotBracket = ([x, end]: readonly [number, number], [a, b]: Span) =>
+  bracket([slotX(x), slotX(end)], [slotY(a), slotY(b)]);
 
 type RevealKind = "fade" | "draw" | "show" | "rise" | "left" | "right";
 type TimelineEntry = readonly [
@@ -378,8 +383,8 @@ export const HowWeStyleOverlay = forwardRef<
             pathLength={1}
             x1="536"
             y1="424"
-            x2={look.colorDot[0]}
-            y2={look.colorDot[1]}
+            x2={slotX(look.colorDot[0])}
+            y2={slotY(look.colorDot[1])}
           />
           <path
             ref={(el) => {
@@ -387,7 +392,7 @@ export const HowWeStyleOverlay = forwardRef<
             }}
             className="hws-draw"
             pathLength={1}
-            d={bracket(look.fitX, look.fits[0])}
+            d={slotBracket(look.fitX, look.fits[0])}
           />
           <path
             ref={(el) => {
@@ -395,7 +400,7 @@ export const HowWeStyleOverlay = forwardRef<
             }}
             className="hws-draw"
             pathLength={1}
-            d={bracket(look.fitX, look.fits[1])}
+            d={slotBracket(look.fitX, look.fits[1])}
           />
           <line
             ref={(el) => {
@@ -405,8 +410,8 @@ export const HowWeStyleOverlay = forwardRef<
             pathLength={1}
             x1={look.layerFrom[0]}
             y1={look.layerFrom[1]}
-            x2={look.layerDot[0]}
-            y2={look.layerDot[1]}
+            x2={slotX(look.layerDot[0])}
+            y2={slotY(look.layerDot[1])}
           />
         </svg>
 
@@ -461,8 +466,8 @@ export const HowWeStyleOverlay = forwardRef<
               dotRefs.current[0] = el;
             }}
             className="hws-dot"
-            cx={look.colorDot[0]}
-            cy={look.colorDot[1]}
+            cx={slotX(look.colorDot[0])}
+            cy={slotY(look.colorDot[1])}
             r="4.5"
           />
           <circle
@@ -470,8 +475,8 @@ export const HowWeStyleOverlay = forwardRef<
               dotRefs.current[1] = el;
             }}
             className="hws-dot"
-            cx={look.layerDot[0]}
-            cy={look.layerDot[1]}
+            cx={slotX(look.layerDot[0])}
+            cy={slotY(look.layerDot[1])}
             r="4.5"
           />
         </svg>

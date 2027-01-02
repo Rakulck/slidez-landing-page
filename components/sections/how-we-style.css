@@ -420,9 +420,9 @@
 /* Fallback character aligned 1:1 with Hero's .stage (used only when user switched Hero look) */
 .hws-overlay .hws-ov-model {
   left: 510px;
-  top: 174px;
+  top: 190px;
   width: 420px;
-  height: 650px;
+  height: 611px;
   object-fit: contain;
   object-position: bottom center;
   opacity: 0;

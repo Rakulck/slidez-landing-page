@@ -353,10 +353,10 @@
 .hs .stage {
   position: absolute;
   left: 50%;
-  bottom: 76px;
+  bottom: 99px;
   transform: translateX(-50%);
   width: 420px;
-  height: 650px;
+  height: 611px;
   z-index: 2;
 }
 
@@ -407,7 +407,7 @@
 .hs .floor {
   position: absolute;
   left: 50%;
-  bottom: 94px;
+  bottom: 117px;
   transform: translateX(-50%);
   width: 300px;
   height: 28px;
@@ -1089,9 +1089,9 @@
 .pg .feat-model {
   position: absolute;
   left: 510px;
-  top: 174px;
+  top: 190px;
   width: 420px;
-  height: 650px;
+  height: 611px;
   object-fit: contain;
   object-position: bottom center;
   z-index: 8;

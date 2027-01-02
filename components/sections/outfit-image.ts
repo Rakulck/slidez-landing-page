@@ -1,6 +1,16 @@
 import { useLayoutEffect, useRef, type CSSProperties, type RefObject } from "react";
 import type { FigureBox } from "@/lib/avatar-looks";
 
+/*
+ * The desktop model slot in the 1440×900 frame is 420×611 at (510, 190): the original
+ * 650px slot at 174px, trimmed 2.5% off the top and 3.5% off the bottom so the head
+ * clears the section copy and the feet clear the gender toggle. Dots and leader lines
+ * are measured on the original slot; these carry them onto the trimmed figure.
+ */
+const SLOT_SCALE = 0.94;
+export const slotX = (x: number) => 720 + (x - 720) * SLOT_SCALE;
+export const slotY = (y: number) => 190 + (y - 174) * SLOT_SCALE;
+
 /** Fired on an outfit image once it can be painted; bubbles. */
 export const OUTFIT_READY = "outfit-ready";
 

@@ -817,12 +817,12 @@
   height: 900px;
 }
 
-/* Per-occasion figure in the same slot as Hero's centered .stage (bottom: 76px) */
+/* Per-occasion figure in the same slot as Hero's centered .stage (bottom: 99px) */
 .ais-overlay .ais-figs {
   left: 510px;
-  top: 174px;
+  top: 190px;
   width: 420px;
-  height: 650px;
+  height: 611px;
   pointer-events: none;
 }
 

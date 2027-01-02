@@ -12,6 +12,7 @@ import Link from "next/link";
 import { AVATAR_LOOKS, type StylistTag } from "@/lib/avatar-looks";
 import { OCCASION_LABELS, StylistFigure, type StylistSelection } from "./stylist-examples";
 import "./ai-stylist.css";
+import { slotX, slotY } from "./outfit-image";
 
 const CREATE_HREF = "/ai-outfit-generator";
 
@@ -289,7 +290,8 @@ function useStylistPrompt({
 
 /** One garment tag (logo, label, line, arrow, dot) in 1440×900 frame coordinates. */
 function renderOverlayTag(tag: StylistTag) {
-  const { dotX, top } = tag;
+  const dotX = slotX(tag.dotX);
+  const top = slotY(tag.top);
   const isRight = tag.side === "R";
   const line = tag.aisLine ?? OV_TAG_LINE;
   const lineLeft = isRight ? dotX : dotX - line;
