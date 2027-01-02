@@ -4,7 +4,6 @@ import {
   forwardRef,
   useImperativeHandle,
   useRef,
-  useState,
   type Ref,
 } from "react";
 import Link from "next/link";
@@ -14,18 +13,6 @@ import { boxStyle, useFigureWipe, watchDecode } from "./outfit-image";
 import "./explore-stage.css";
 
 type Gender = "w" | "m";
-
-const TABS = ["For you", "Work", "Date night", "Casual", "Travel"] as const;
-type Tab = (typeof TABS)[number];
-
-/** Matching tab on /explore (see OCCASION_FACETS). */
-const TAB_PARAM: Record<Tab, string | null> = {
-  "For you": null,
-  Work: "Work",
-  "Date night": "Date Night",
-  Casual: "Casual",
-  Travel: "Travel",
-};
 
 export const EXPLORE_COPY = {
   eyebrow: "EXPLORE",
@@ -39,12 +26,13 @@ export type ExploreLook = {
   name: string;
   /** Card photo. */
   src: string;
+  /** Describes the card photo. */
+  alt?: string;
   /** Card height in the desktop columns. */
   h: number;
-  tabs: readonly Tab[];
   /**
    * Cutout for the centre stage. With one, the card previews the outfit on the
-   * model; without one, the card opens a search for it on /explore.
+   * model; without one, `id` is a /explore record and the card opens that look.
    */
   figure?: string;
   /** Who `figure` shows. The card previews only while that avatar is on stage. */
@@ -52,60 +40,87 @@ export type ExploreLook = {
   figureBox?: FigureBox;
 };
 
+type Card = Omit<ExploreLook, "h">;
+
 const photo = (id: string) => `/explore-home/${id}.webp`;
 const cutout = (file: string) => `/hero-carousel/${file}.webp`;
 
-/** Two looks per column, left to right. Heights differ so the columns stagger like a masonry grid. */
-export const EXPLORE_LOOKS: Record<Gender, readonly ExploreLook[]> = {
+/** A look from the live /explore feed: its record number and Pinterest image path. */
+const feed = (pin: string, name: string, image: string): Card => ({
+  id: `pin:${pin}`,
+  name,
+  src: `https://i.pinimg.com/474x/${image}`,
+});
+
+/** Two cards per column, left to right. Heights differ so the columns stagger like a masonry grid. */
+const HEIGHTS: Record<Gender, readonly number[]> = {
+  w: [190, 380, 356, 300, 228, 340, 366, 300],
+  m: [190, 380, 356, 300, 228, 380, 366, 300],
+};
+
+/** Hand-picked real looks, one per card. An avatar's own previews take their place below. */
+const FEED_LOOKS: Record<Gender, readonly Card[]> = {
   w: [
-    { id: "linen-blazer", name: "Linen blazer", src: photo("linen-blazer"), h: 190, tabs: ["Work"] },
-    { id: "satin-dress", name: "Satin dress", src: photo("satin-dress"), h: 380, tabs: ["Date night"], figure: cutout("look_w_evening"), owner: "w-office" },
-    { id: "striped-shirt", name: "Striped shirt & shorts", src: photo("striped-shirt"), h: 356, tabs: ["Casual", "Travel"], figure: cutout("look_w_coastal"), owner: "w-office" },
-    { id: "yellow-dress", name: "Yellow slip dress", src: photo("yellow-dress"), h: 300, tabs: ["Date night", "Travel"] },
-    { id: "leather-jacket", name: "Leather jacket & jeans", src: photo("leather-jacket"), h: 228, tabs: ["Casual", "Date night"], figure: cutout("look_w_leather"), owner: "w-office" },
-    { id: "olive-jacket", name: "Olive overshirt", src: photo("olive-jacket"), h: 340, tabs: ["Casual"] },
-    { id: "polo-trousers", name: "Polo & wide-leg trousers", src: photo("polo-trousers"), h: 366, tabs: ["Work"] },
-    { id: "striped-knit", name: "Striped knit", src: photo("striped-knit"), h: 300, tabs: ["Casual"] },
+    feed("1117877938784849258", "Polo & wide-leg trousers", "d3/e5/ff/d3e5ff1e0a641394bcc08ab25670c7e7.jpg"),
+    feed("1128785094137644757", "Camel wrap dress", "a4/d5/5b/a4d55be009a4cb8262951d5f97c4ae02.jpg"),
+    feed("1125407394442456943", "Open shirt & linen trousers", "65/68/65/656865fe785a336685bead4b33b58a3e.jpg"),
+    feed("680043612529712350", "Pink linen shirt", "42/cc/71/42cc710af09311dbd81ce1e2fcc7093a.jpg"),
+    feed("4610137985311398208", "Brown cardigan & jeans", "54/50/3b/54503b19e34430dbd8c147d39a4287e7.jpg"),
+    feed("643592603039766356", "Red jacket & cargos", "77/ed/b9/77edb907a6731762e7ec19e49bb12cbc.jpg"),
+    feed("991495674246416999", "Green coat & trousers", "66/89/17/668917a2e66d425db9b034ef24588e65.jpg"),
+    feed("1130685050257175689", "Camel sweater & jeans", "db/38/f7/db38f7402aa0c84af7bbebcca9cbf4cc.jpg"),
   ],
   m: [
-    { id: "bomber", name: "Bomber & trousers", src: cutout("look_m_office"), h: 190, tabs: ["Work"], figure: cutout("look_m_office"), owner: "m-office" },
-    { id: "leather-turtleneck", name: "Leather jacket & turtleneck", src: cutout("paywall_men3_model"), h: 380, tabs: ["Date night"], figure: cutout("paywall_men3_model") },
-    { id: "camp-shirt", name: "Camp shirt & shorts", src: cutout("look_m_vacation"), h: 356, tabs: ["Casual", "Travel"], figure: cutout("look_m_vacation") },
-    { id: "puffer", name: "Puffer jacket", src: cutout("look_m_errands"), h: 300, tabs: ["Casual"], figure: cutout("look_m_errands"), owner: "m-errands" },
-    { id: "moto", name: "Moto jacket & jeans", src: cutout("look_m_weekend"), h: 228, tabs: ["Casual", "Date night"], figure: cutout("look_m_weekend"), owner: "m-weekend" },
-    { id: "striped-shirt", name: "Striped shirt & white trousers", src: cutout("look_m_brunch"), h: 380, tabs: ["Work", "Travel"], figure: cutout("look_m_brunch") },
-    { id: "quarter-zip", name: "Quarter-zip & trousers", src: cutout("paywall_men4_model"), h: 366, tabs: ["Work", "Travel"], figure: cutout("paywall_men4_model") },
-    { id: "palm-shirt", name: "Palm print shirt", src: "/explore/insp-7.webp", h: 300, tabs: ["Casual", "Travel"] },
+    feed("62135669852782561", "Navy sweater & chinos", "b2/20/36/b22036f6ccabdff7619e82b591ea7212.jpg"),
+    feed("1142225524278485503", "Black shirt & cream trousers", "48/0b/41/480b41b2140fb50e6cca22f929160bda.jpg"),
+    feed("81135230779646801", "Navy overshirt & chinos", "1c/8d/63/1c8d637f6e53c6a22051bcd40fd14d65.jpg"),
+    feed("16958936092614791", "Denim sherpa jacket", "e1/75/37/e1753788c72e9aa2a37f6bb4963e3b3a.jpg"),
+    feed("936889528748344641", "Knit polo & trousers", "d3/19/10/d31910183cbcc6ec6d45f03d9ce5851b.jpg"),
+    feed("904660643885355308", "Camel coat & turtleneck", "5f/34/09/5f3409580b8b995d13264be5eb50c4ff.jpg"),
+    feed("645140715412024496", "Navy overcoat", "80/76/0d/80760d0362910ba1bc20dbb51628fbe7.jpg"),
+    feed("909938299730697692", "Linen shirt & shorts", "6a/41/63/6a41631803b8581f933f8bcc44036bef.jpg"),
   ],
 };
 
-/** The card each gender's grid hands over to an avatar's own Travel look. */
-const TRAVEL_SLOT: Record<Gender, string> = {
-  w: "striped-shirt",
-  m: "camp-shirt",
+/** Cards that dress the model, by grid position, for the avatar they were cut out for. */
+const OWN_LOOKS: Partial<Record<AvatarId, Partial<Record<number, Card>>>> = {
+  "w-office": {
+    1: { id: "satin-dress", name: "Satin dress", src: photo("satin-dress"), alt: "Burgundy satin slip dress with a cowl neckline, a small black handbag and sunglasses", figure: cutout("look_w_evening"), owner: "w-office" },
+    2: { id: "striped-shirt", name: "Striped shirt & shorts", src: photo("striped-shirt"), alt: "Blue striped shirt open over a white tank, cream belted shorts, tan sandals and a straw bag", figure: cutout("look_w_coastal"), owner: "w-office" },
+    4: { id: "leather-jacket", name: "Leather jacket & jeans", src: photo("leather-jacket"), alt: "Brown leather jacket over a cream top with blue jeans and a black shoulder bag", figure: cutout("look_w_leather"), owner: "w-office" },
+  },
+  "m-office": {
+    0: { id: "bomber", name: "Bomber & trousers", src: cutout("look_m_office"), figure: cutout("look_m_office"), owner: "m-office" },
+  },
+  "m-errands": {
+    3: { id: "puffer", name: "Puffer jacket", src: cutout("look_m_errands"), figure: cutout("look_m_errands"), owner: "m-errands" },
+  },
+  "m-weekend": {
+    4: { id: "moto", name: "Moto jacket & jeans", src: cutout("look_m_weekend"), figure: cutout("look_m_weekend"), owner: "m-weekend" },
+  },
 };
 
-export const defaultPick = (gender: Gender, avatar: AvatarId) =>
-  AVATAR_LOOKS[avatar]?.travel ? "travel" : TRAVEL_SLOT[gender];
+/** The grid position that shows an avatar's own Travel look, when it has one. */
+const TRAVEL_SLOT = 2;
+
+export const defaultPick = (avatar: AvatarId) =>
+  AVATAR_LOOKS[avatar]?.travel ? "travel" : "striped-shirt";
 
 /** The grid for an avatar. Its Travel look uses the outfit image for the card too. */
 function looksFor(gender: Gender, avatar: AvatarId): readonly ExploreLook[] {
   const travel = AVATAR_LOOKS[avatar]?.travel;
-  if (!travel) return EXPLORE_LOOKS[gender];
-  return EXPLORE_LOOKS[gender].map((look) =>
-    look.id === TRAVEL_SLOT[gender]
-      ? {
-          id: "travel",
-          name: travel.name,
-          src: travel.src,
-          h: look.h,
-          tabs: ["Travel"],
-          figure: travel.src,
-          figureBox: travel.box,
-          owner: avatar,
-        }
-      : look,
-  );
+  const travelCard: Card | undefined = travel && {
+    id: "travel",
+    name: travel.name,
+    src: travel.src,
+    figure: travel.src,
+    figureBox: travel.box,
+    owner: avatar,
+  };
+  return FEED_LOOKS[gender].map((look, i) => ({
+    ...((i === TRAVEL_SLOT ? travelCard : undefined) ?? OWN_LOOKS[avatar]?.[i] ?? look),
+    h: HEIGHTS[gender][i],
+  }));
 }
 
 const previews = (look: ExploreLook, avatar: AvatarId) => !!look.figure && look.owner === avatar;
@@ -172,21 +187,17 @@ type PickProps = {
   onPick: (id: string) => void;
 };
 
-const searchHref = (look: ExploreLook, gender: Gender) =>
-  EXPLORE_FEED_ENABLED
-    ? `/explore?q=${encodeURIComponent(look.name.toLowerCase()).replace(/%20/g, "+")}&a=${gender === "w" ? "women" : "men"}`
-    : BROWSE_HREF;
+const lookHref = (look: ExploreLook) =>
+  EXPLORE_FEED_ENABLED ? `/explore?look=${encodeURIComponent(look.id)}` : BROWSE_HREF;
 
 export function ExploreCard({
   look,
-  gender,
   avatar,
   pick,
   onPick,
-  dim = false,
-}: PickProps & { look: ExploreLook; dim?: boolean }) {
+}: PickProps & { look: ExploreLook }) {
   const on = look.id === pick;
-  const className = `xp-card${on ? " on" : ""}${dim && !on ? " dim" : ""}`;
+  const className = `xp-card${on ? " on" : ""}`;
   const inner = (
     <>
       <span
@@ -194,7 +205,7 @@ export function ExploreCard({
         style={{ ["--h" as string]: `${look.h}px` }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={look.src} src={look.src} alt="" loading="lazy" decoding="async" />
+        <img key={look.src} src={look.src} alt={look.alt ?? ""} loading="lazy" decoding="async" />
         {on && (
           <svg className="xp-tick" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M6 12.5l4 4 8-9" />
@@ -209,30 +220,17 @@ export function ExploreCard({
       {inner}
     </button>
   ) : (
-    <Link className={className} href={searchHref(look, gender)} prefetch={false}>
+    <Link className={className} href={lookHref(look)} prefetch={false}>
       {inner}
     </Link>
   );
 }
 
-function ExploreTabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
-  return (
-    <div className="xp-tabs" role="group" aria-label="Filter outfits by occasion">
-      {TABS.map((t) => (
-        <button key={t} type="button" aria-pressed={t === tab} onClick={() => onTab(t)}>
-          {t}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function ExploreCta({ tab }: { tab: Tab }) {
-  const occasion = EXPLORE_FEED_ENABLED ? TAB_PARAM[tab] : null;
+function ExploreCta() {
   return (
     <Link
       className="xp-cta"
-      href={occasion ? `${BROWSE_HREF}?o=${occasion.replace(" ", "+")}` : BROWSE_HREF}
+      href={BROWSE_HREF}
       data-track="home_explore_cta_clicked"
       aria-label={EXPLORE_COPY.cta}
     >
@@ -250,9 +248,6 @@ function ExploreCta({ tab }: { tab: Tab }) {
     </Link>
   );
 }
-
-const isDim = (look: ExploreLook, tab: Tab) =>
-  tab !== "For you" && !look.tabs.includes(tab);
 
 /** First scroll: the top card of every column. Second scroll: the bottom ones. */
 const CARD_STEP = [0, 1, 0, 1, 0, 1, 0, 1] as const;
@@ -272,7 +267,6 @@ export const ExploreOverlay = forwardRef<ExploreOverlayHandle, PickProps>(
   function ExploreOverlay({ gender, avatar, pick, onPick }, ref) {
     const rootRef = useRef<HTMLElement>(null);
     const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-    const [tab, setTab] = useState<Tab>("For you");
     const looks = looksFor(gender, avatar);
 
     useImperativeHandle(
@@ -312,7 +306,6 @@ export const ExploreOverlay = forwardRef<ExploreOverlayHandle, PickProps>(
           <p className="xp-eyebrow">{EXPLORE_COPY.eyebrow}</p>
           <h2 className="xp-h" id="xp-h-desktop">{EXPLORE_COPY.title}</h2>
           <p className="xp-desc">{EXPLORE_COPY.desc}</p>
-          <ExploreTabs tab={tab} onTab={setTab} />
         </header>
         <div className="xp-cols">
           {[0, 1, 2, 3].map((c) => (
@@ -325,13 +318,13 @@ export const ExploreOverlay = forwardRef<ExploreOverlayHandle, PickProps>(
                   }}
                   className="xp-item"
                 >
-                  <ExploreCard look={look} gender={gender} avatar={avatar} pick={pick} onPick={onPick} dim={isDim(look, tab)} />
+                  <ExploreCard look={look} gender={gender} avatar={avatar} pick={pick} onPick={onPick} />
                 </div>
               ))}
             </div>
           ))}
         </div>
-        <ExploreCta tab={tab} />
+        <ExploreCta />
       </section>
     );
   },
@@ -367,7 +360,7 @@ export default function ExploreStage(props: PickProps) {
       </header>
       <ExploreFigure gender={props.gender} avatar={props.avatar} pick={props.pick} className="xp-inline" lazy />
       <ExploreStrip {...props} />
-      <ExploreCta tab="For you" />
+      <ExploreCta />
     </section>
   );
 }

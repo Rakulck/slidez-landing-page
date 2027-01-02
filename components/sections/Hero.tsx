@@ -832,7 +832,7 @@ export default function Hero() {
   // The hero's look is the avatar every later section is about.
   const avatar = `${gender}-${activeLook}` as AvatarId;
   const avatarLooks = AVATAR_LOOKS[avatar];
-  const explorePick = explorePicks[avatar] ?? defaultPick(gender, avatar);
+  const explorePick = explorePicks[avatar] ?? defaultPick(avatar);
 
   // The AI Stylist's occasion carries over from one avatar to the next.
   const [occasion, setOccasion] = useState(DATE_NIGHT);
